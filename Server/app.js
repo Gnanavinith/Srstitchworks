@@ -18,19 +18,34 @@ export function createApp() {
 
   app.use(helmet());
 
-  const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  const defaultOrigins = [
+    'http://localhost:5173',
+    'https://srstitchworks.in',
+    'https://www.srstitchworks.in',
+  ];
+
+  const envOrigins = (process.env.CLIENT_URL || '')
     .split(',')
     .map((o) => o.trim().replace(/\/+$/, ''))
     .filter(Boolean);
+
+  const allowedOrigins = new Set([...defaultOrigins, ...envOrigins]);
+  const netlifyOriginPattern = /^https:\/\/[a-z0-9-]+(?:--[a-z0-9-]+)?\.netlify\.app$/i;
 
   app.use(
     cors({
       origin(origin, callback) {
         const cleanOrigin = origin ? origin.replace(/\/+$/, '') : '';
-        if (!cleanOrigin || allowedOrigins.includes(cleanOrigin)) {
+        if (
+          !cleanOrigin ||
+          allowedOrigins.has(cleanOrigin) ||
+          netlifyOriginPattern.test(cleanOrigin)
+        ) {
           return callback(null, true);
         }
-        return callback(new Error('Origin not allowed by CORS'));
+        const err = new Error('Origin not allowed by CORS');
+        err.status = 403;
+        return callback(err);
       },
       credentials: true,
     })
