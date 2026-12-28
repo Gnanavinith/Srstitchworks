@@ -1,4 +1,7 @@
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+const DEFAULT_API_BASE = import.meta.env.PROD
+  ? 'https://srstitchworks.onrender.com/api'
+  : 'http://localhost:5000/api';
+const API_BASE = (import.meta.env.VITE_API_URL || DEFAULT_API_BASE).replace(/\/+$/, '');
 const ADMIN_TOKEN_KEY = 'sr_stitch_admin_token';
 const CUSTOMER_TOKEN_KEY = 'sr_stitch_customer_token';
 
