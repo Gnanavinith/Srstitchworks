@@ -106,10 +106,32 @@
   }
   textarea.input { @apply py-3; }
 
-  /* Filter chips */
-  .chip-row { @apply flex gap-2 overflow-x-auto pb-2; }
-  .chip { @apply min-h-11 shrink-0 rounded-full border border-wine/30 px-5 text-wine; }
-  .chip[aria-pressed="true"] { @apply bg-wine text-cream; }
+  /* Horizontal scroll helpers & filter chips */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .chip-row {
+    @apply flex items-center gap-2 overflow-x-auto pb-1;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chip-row::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    @apply min-h-11 shrink-0 rounded-full border border-wine/30 px-5 text-wine transition-colors duration-200 hover:border-wine hover:bg-blush/50;
+    scroll-snap-align: start;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-wine bg-wine text-cream hover:bg-wine-dark;
+  }
 
   /* Mobile sticky CTA bar and floating WhatsApp */
   .mobile-cta {

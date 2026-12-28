@@ -178,7 +178,7 @@ export function ProductPage() {
           )}
 
           {images.length > 1 && (
-            <div className="flex gap-3 overflow-x-auto pb-1">
+            <div className="no-scrollbar flex snap-x gap-3 overflow-x-auto pb-1">
               {images.map((img, idx) => (
                 <button
                   key={idx}

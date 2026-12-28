@@ -4,6 +4,7 @@ import { MagnifyingGlass, FunnelSimple, X } from '@phosphor-icons/react';
 import { apiRequest } from '../lib/api.js';
 import { ProductCard } from '../components/ProductCard.jsx';
 import { ProductGridSkeleton } from '../components/Skeletons.jsx';
+import { ChipScrollRow } from '../components/ChipScrollRow.jsx';
 import { SEO } from '../components/SEO.jsx';
 
 const SIZE_OPTIONS = ['all', 'Free Size', 'Unstitched', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
@@ -213,7 +214,11 @@ export function ShopPage() {
         </div>
 
         {/* Category Chips */}
-        <div className="chip-row !pb-0" role="group" aria-label="Filter by category">
+        <ChipScrollRow
+          activeKey={activeCategory}
+          role="group"
+          aria-label="Filter by category"
+        >
           <button
             type="button"
             aria-pressed={activeCategory === 'all'}
@@ -233,7 +238,7 @@ export function ShopPage() {
               {cat.name}
             </button>
           ))}
-        </div>
+        </ChipScrollRow>
 
         {hasFilters && (
           <div className="flex items-center justify-between text-xs text-muted pt-2 border-t border-gold/20">

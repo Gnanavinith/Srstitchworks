@@ -3,6 +3,7 @@ import { WhatsappLogo, Trash, PaperPlaneTilt } from '@phosphor-icons/react';
 import { apiRequest } from '../../lib/api.js';
 import { formatINR } from '../../config/business.js';
 import { SEO } from '../../components/SEO.jsx';
+import { ChipScrollRow } from '../../components/ChipScrollRow.jsx';
 
 const STATUSES = ['New', 'Contacted', 'In Progress', 'Completed'];
 
@@ -105,18 +106,20 @@ export function AdminEnquiriesPage() {
       </div>
 
       <div className="flex flex-wrap items-end justify-between gap-4 rounded-md bg-white p-4 border border-gold/30">
-        <div className="chip-row !pb-0">
-          {['all', ...STATUSES].map((st) => (
-            <button
-              key={st}
-              type="button"
-              aria-pressed={statusFilter === st}
-              onClick={() => setStatusFilter(st)}
-              className="chip text-sm font-medium"
-            >
-              {st === 'all' ? 'All Statuses' : st}
-            </button>
-          ))}
+        <div className="min-w-0 flex-1">
+          <ChipScrollRow activeKey={statusFilter} role="group" aria-label="Filter enquiries by status">
+            {['all', ...STATUSES].map((st) => (
+              <button
+                key={st}
+                type="button"
+                aria-pressed={statusFilter === st}
+                onClick={() => setStatusFilter(st)}
+                className="chip text-sm font-medium"
+              >
+                {st === 'all' ? 'All Statuses' : st}
+              </button>
+            ))}
+          </ChipScrollRow>
         </div>
 
         <form
