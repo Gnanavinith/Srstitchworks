@@ -8,7 +8,7 @@ export function ProductCard({ product }) {
   const isOutOfStock = product.stockStatus === 'out_of_stock';
 
   return (
-    <Link to={`/product/${product.slug}`} className="product-card group">
+    <Link to={`/product/${product.slug}`} className="product-card group h-full">
       <div className="product-media relative">
         <ImageWithSkeleton
           src={mainImage}
@@ -28,22 +28,30 @@ export function ProductCard({ product }) {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 pt-1">
-        {product.category?.name && (
-          <span className="text-xs font-medium text-muted">{product.category.name}</span>
-        )}
-        {product.stitchingAvailable && (
-          <span className="tag text-xs py-0.5 px-2.5">+ Stitching</span>
-        )}
-      </div>
+      <div className="flex flex-1 flex-col gap-1.5 pt-1">
+        <div className="flex min-h-6 flex-wrap items-center justify-between gap-1.5">
+          {product.category?.name && (
+            <span className="truncate text-[11px] sm:text-xs font-medium text-muted">
+              {product.category.name}
+            </span>
+          )}
+          {product.stitchingAvailable && (
+            <span className="inline-flex shrink-0 items-center rounded-full bg-blush px-2.5 py-0.5 text-[11px] font-medium text-wine">
+              + Stitching
+            </span>
+          )}
+        </div>
 
-      <h3 className="product-title group-hover:text-wine transition-colors">
-        {product.title}
-      </h3>
+        <h3 className="product-title !text-lg sm:!text-xl line-clamp-2 group-hover:text-wine transition-colors">
+          {product.title}
+        </h3>
 
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="price">{formatINR(product.price)}</span>
-        <span className="text-xs text-muted">{product.productCode}</span>
+        <div className="mt-auto flex items-baseline justify-between gap-2 border-t border-gold/20 pt-1.5">
+          <span className="price text-base sm:text-lg tabular-nums">{formatINR(product.price)}</span>
+          <span className="shrink-0 whitespace-nowrap font-mono text-[11px] tracking-wide text-muted">
+            {product.productCode}
+          </span>
+        </div>
       </div>
     </Link>
   );

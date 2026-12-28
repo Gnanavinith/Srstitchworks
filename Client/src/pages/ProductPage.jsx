@@ -204,10 +204,14 @@ export function ProductPage() {
         <div className="space-y-6">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              {product.category?.name && <span className="tag">{product.category.name}</span>}
-              <span className="text-xs font-medium text-muted">Code: {product.productCode}</span>
+              {product.category?.name && (
+                <span className="tag inline-flex items-center">{product.category.name}</span>
+              )}
+              <span className="inline-flex items-center rounded-full border border-gold/30 bg-white px-2.5 py-0.5 font-mono text-xs font-medium text-muted">
+                Code: {product.productCode}
+              </span>
               <span
-                className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                className={`inline-flex items-center text-xs font-semibold px-2.5 py-0.5 rounded-full ${
                   isOutOfStock ? 'bg-ink text-cream' : 'bg-white border border-gold/40 text-wine'
                 }`}
               >
