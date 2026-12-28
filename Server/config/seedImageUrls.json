@@ -1,0 +1,66 @@
+{
+  "/images/hero-blouse.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798462526/sr-stitch-works/seed/hero-blouse.jpg",
+    "publicId": "sr-stitch-works/seed/hero-blouse"
+  },
+  "/images/hero-boutique.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436098/sr-stitch-works/seed/hero-boutique.jpg",
+    "publicId": "sr-stitch-works/seed/hero-boutique"
+  },
+  "/images/hero-chudithar.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798462541/sr-stitch-works/seed/hero-chudithar.jpg",
+    "publicId": "sr-stitch-works/seed/hero-chudithar"
+  },
+  "/images/hero-nighties.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798462546/sr-stitch-works/seed/hero-nighties.jpg",
+    "publicId": "sr-stitch-works/seed/hero-nighties"
+  },
+  "/images/hero-sarees.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798462548/sr-stitch-works/seed/hero-sarees.jpg",
+    "publicId": "sr-stitch-works/seed/hero-sarees"
+  },
+  "/images/prod-blouse-zari.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436100/sr-stitch-works/seed/prod-blouse-zari.jpg",
+    "publicId": "sr-stitch-works/seed/prod-blouse-zari"
+  },
+  "/images/prod-chudithar-mustard.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436101/sr-stitch-works/seed/prod-chudithar-mustard.jpg",
+    "publicId": "sr-stitch-works/seed/prod-chudithar-mustard"
+  },
+  "/images/prod-chudithar-wine.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436103/sr-stitch-works/seed/prod-chudithar-wine.jpg",
+    "publicId": "sr-stitch-works/seed/prod-chudithar-wine"
+  },
+  "/images/prod-nighty-frog.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436106/sr-stitch-works/seed/prod-nighty-frog.jpg",
+    "publicId": "sr-stitch-works/seed/prod-nighty-frog"
+  },
+  "/images/prod-nighty-plus.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436108/sr-stitch-works/seed/prod-nighty-plus.jpg",
+    "publicId": "sr-stitch-works/seed/prod-nighty-plus"
+  },
+  "/images/prod-panties-cotton.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798462578/sr-stitch-works/seed/prod-panties-cotton.jpg",
+    "publicId": "sr-stitch-works/seed/prod-panties-cotton"
+  },
+  "/images/prod-saree-emerald.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436111/sr-stitch-works/seed/prod-saree-emerald.jpg",
+    "publicId": "sr-stitch-works/seed/prod-saree-emerald"
+  },
+  "/images/prod-saree-maroon.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436114/sr-stitch-works/seed/prod-saree-maroon.jpg",
+    "publicId": "sr-stitch-works/seed/prod-saree-maroon"
+  },
+  "/images/story-fabric.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436118/sr-stitch-works/seed/story-fabric.jpg",
+    "publicId": "sr-stitch-works/seed/story-fabric"
+  },
+  "/images/story-outfit.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436121/sr-stitch-works/seed/story-outfit.jpg",
+    "publicId": "sr-stitch-works/seed/story-outfit"
+  },
+  "/images/story-stitching.jpg": {
+    "url": "https://res.cloudinary.com/pmp8dxrb/image/upload/v1798436126/sr-stitch-works/seed/story-stitching.jpg",
+    "publicId": "sr-stitch-works/seed/story-stitching"
+  }
+}

@@ -1,0 +1,139 @@
+/* SR Stitch Works: Tailwind CSS v4 */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-wine: #5a1a3a;
+  --color-wine-dark: #3d0f27;
+  --color-cream: #fbf6f2;
+  --color-blush: #f1e2e0;
+  --color-gold: #b8903f;      /* lines and ornament */
+  --color-gold-ink: #7a5a1e;  /* readable gold text */
+  --color-ink: #2b1b22;
+  --color-muted: #6d5a62;
+  --color-whatsapp: #17703f;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream text-ink font-body antialiased;
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    @apply font-display text-wine;
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); }
+  h2 { font-size: clamp(2rem, 5vw, 3.25rem); }
+  h3 { font-size: 1.5rem; }
+  p  { max-width: 65ch; text-wrap: pretty; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+  ::selection { background: var(--color-wine); color: var(--color-cream); }
+}
+
+@layer components {
+  /* Layout */
+  .container-x { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+  .section { padding-block: clamp(3.5rem, 9vw, 7rem); }
+
+  /* Header */
+  .site-header {
+    @apply sticky top-0 z-40 border-b border-gold/30;
+    background: color-mix(in srgb, var(--color-cream) 92%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .nav-link { @apply inline-flex min-h-11 items-center font-medium text-ink hover:text-wine; }
+
+  /* Editorial hero: stacked on mobile, image-led split on desktop */
+  .hero { @apply grid items-center gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16; }
+  .hero-image {
+    @apply w-full object-cover;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px 4px 4px; /* boutique arch */
+  }
+  .lead { @apply text-lg text-muted; }
+
+  /* Signature running stitch */
+  .stitch {
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--color-gold) 0 10px, transparent 10px 18px);
+  }
+  .stitch-frame,
+  .service-card {
+    outline: 1.5px dashed var(--color-gold);
+    outline-offset: -10px;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 font-medium
+           transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary  { @apply bg-wine text-cream hover:bg-wine-dark; }
+  .btn-outline  { @apply border border-wine text-wine hover:bg-wine hover:text-cream; }
+  .btn-whatsapp { @apply bg-whatsapp text-white hover:brightness-90; }
+  .cta-row { @apply flex flex-col gap-3 sm:flex-row sm:flex-wrap; }
+
+  /* Products */
+  .product-grid { @apply grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4; }
+  .product-card { @apply flex flex-col gap-2; }
+  .product-media { @apply overflow-hidden rounded-sm bg-blush; aspect-ratio: 3 / 4; }
+  .product-media img { @apply h-full w-full object-cover transition-transform duration-500; }
+  .product-card:hover .product-media img { transform: scale(1.04); }
+  .product-title { @apply font-display text-xl leading-tight text-ink; }
+  .price { @apply font-semibold text-wine; }
+  .tag { @apply inline-block rounded-full bg-blush px-3 py-1 text-sm text-wine; }
+
+  /* Stitching services */
+  .service-card { @apply flex flex-col gap-3 rounded-md bg-white p-7; }
+  .band-wine { @apply bg-wine text-cream; }
+  .band-wine :is(h2, h3) { color: var(--color-cream); }
+
+  /* Forms */
+  .field { @apply flex flex-col gap-1.5 text-sm font-medium; }
+  .input {
+    @apply min-h-12 w-full rounded-md border border-muted/50 bg-white px-4 text-base
+           focus:border-wine;
+  }
+  textarea.input { @apply py-3; }
+
+  /* Filter chips */
+  .chip-row { @apply flex gap-2 overflow-x-auto pb-2; }
+  .chip { @apply min-h-11 shrink-0 rounded-full border border-wine/30 px-5 text-wine; }
+  .chip[aria-pressed="true"] { @apply bg-wine text-cream; }
+
+  /* Mobile sticky CTA bar and floating WhatsApp */
+  .mobile-cta {
+    @apply fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-gold/40 bg-cream p-3 md:hidden;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  .has-mobile-cta { @apply pb-24 md:pb-0; }
+  .fab-whatsapp {
+    @apply fixed right-5 bottom-5 z-30 hidden size-14 place-items-center rounded-full bg-whatsapp text-white shadow-lg md:grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    height: calc(100svh - var(--header-h, 140px));
+    min-height: 480px;
+    padding-block: 1.5rem;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .hero h1 { font-size: clamp(2.5rem, min(4.5vw, 8vh), 4.75rem); }
+  .hero-image { height: 100%; min-height: 0; aspect-ratio: auto; }
+}

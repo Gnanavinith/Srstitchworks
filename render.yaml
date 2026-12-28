@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: sr-stitch-works-api
+    runtime: node
+    rootDir: Server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ADMIN_NAME
+        value: SR Stitch Works Admin
+      - key: ADMIN_EMAIL
+        value: srstitchworks@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "true"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: ADMIN_RECEIVE_EMAIL
+        value: srstitchworks@gmail.com
+      - key: WHATSAPP_NUMBER
+        value: "919514721664"
+      - key: WHATSAPP_DISPLAY
+        value: "+91 95147 21664"
+      - key: MAPS_URL
+        value: https://maps.app.goo.gl/ovrNU8TDhHYJjx8FA
