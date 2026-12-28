@@ -14,6 +14,14 @@ const links = [
   ['Contact', '/contact'],
 ];
 
+const tickerItems = [
+  'Order on WhatsApp (+91 95147 21664)',
+  'Custom Boutique Stitching Available',
+  'Frog-Model & 3XL–5XL Cotton Nighties',
+  'Sarees, Chudithar & Designer Blouse Materials',
+  'Coimbatore Ladies Tailoring Studio',
+];
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -48,9 +56,24 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-sm">
-      <p className="!max-w-none bg-wine px-3 py-1.5 text-center text-sm font-medium text-cream">
-        Order on WhatsApp · Custom stitching available · Nighties up to 5XL
-      </p>
+      <div className="topbar-marquee overflow-hidden bg-wine py-1.5 text-xs sm:text-sm font-medium text-cream">
+        <div className="topbar-marquee-track motion-reduce:w-full motion-reduce:justify-center">
+          {[0, 1].map((dupIndex) => (
+            <div
+              key={dupIndex}
+              aria-hidden={dupIndex === 1 ? 'true' : undefined}
+              className={`flex shrink-0 items-center ${dupIndex === 1 ? 'hidden motion-safe:flex' : ''}`}
+            >
+              {tickerItems.map((text) => (
+                <span key={`${dupIndex}-${text}`} className="inline-flex shrink-0 items-center whitespace-nowrap">
+                  <span className="px-4">{text}</span>
+                  <span aria-hidden="true" className="text-gold">•</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       <div className="container-x grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3 lg:h-20">
         <div>

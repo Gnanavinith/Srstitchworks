@@ -106,6 +106,21 @@
   }
   textarea.input { @apply py-3; }
 
+  /* Topbar infinite marquee */
+  @keyframes topbar-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .topbar-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: topbar-marquee 28s linear infinite;
+    will-change: transform;
+  }
+  .topbar-marquee:hover .topbar-marquee-track {
+    animation-play-state: paused;
+  }
+
   /* Horizontal scroll helpers & filter chips */
   .no-scrollbar {
     scrollbar-width: none;
