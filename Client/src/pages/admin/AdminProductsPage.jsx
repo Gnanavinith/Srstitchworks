@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Plus, PencilSimple, Trash, UploadSimple, X } from '@phosphor-icons/react';
 import { apiRequest } from '../../lib/api.js';
+import { convertImageToWebp } from '../../lib/imageConvert.js';
 import { formatINR } from '../../config/business.js';
 import { SEO } from '../../components/SEO.jsx';
 
@@ -110,8 +111,9 @@ export function AdminProductsPage() {
     setUploading(true);
     setFormError('');
     try {
+      const webpFiles = await Promise.all(files.slice(0, 5).map((f) => convertImageToWebp(f)));
       const fd = new FormData();
-      files.slice(0, 5).forEach((f) => fd.append('images', f));
+      webpFiles.forEach((f) => fd.append('images', f));
       const res = await apiRequest('/products/upload', {
         method: 'POST',
         body: fd,

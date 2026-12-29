@@ -5,6 +5,8 @@ import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import { ensureAdminSeeded } from '../utils/seedAdmin.js';
 import { createApp } from '../app.js';
+import sharp from 'sharp';
+import { convertImageBufferToWebp } from '../config/cloudinary.js';
 
 let server;
 let baseUrl;
@@ -321,3 +323,15 @@ test('Customer register, login, recently added products, and enquiry messages wo
 function customerEmailSafe() {
   return createdCustomerEmail;
 }
+
+test('convertImageBufferToWebp converts JPEG buffers into valid WebP before Cloudinary upload', async () => {
+  const sampleJpg = await sharp({
+    create: { width: 120, height: 80, channels: 3, background: { r: 90, g: 26, b: 58 } },
+  })
+    .jpeg({ quality: 90 })
+    .toBuffer();
+
+  const webp = await convertImageBufferToWebp(sampleJpg);
+  assert.equal(webp.subarray(0, 4).toString('ascii'), 'RIFF');
+  assert.equal(webp.subarray(8, 12).toString('ascii'), 'WEBP');
+});

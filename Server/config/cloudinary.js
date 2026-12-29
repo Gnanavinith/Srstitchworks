@@ -1,4 +1,23 @@
 import { v2 as cloudinary } from 'cloudinary';
+import sharp from 'sharp';
+
+/**
+ * Convert an incoming image buffer (JPG, PNG, AVIF, WebP) to an optimized WebP buffer
+ * before uploading to Cloudinary.
+ */
+export async function convertImageBufferToWebp(buffer) {
+  try {
+    return await sharp(buffer)
+      .rotate()
+      .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 82 })
+      .toBuffer();
+  } catch {
+    const err = new Error('Invalid or unsupported image file. Please upload a valid JPG, PNG, WebP, or AVIF image.');
+    err.statusCode = 400;
+    throw err;
+  }
+}
 
 export function isCloudinaryConfigured() {
   return Boolean(
@@ -19,7 +38,7 @@ export function initCloudinary() {
   }
 }
 
-export function uploadBufferToCloudinary(buffer, folder = 'sr-stitch-works/products') {
+export async function uploadBufferToCloudinary(buffer, folder = 'sr-stitch-works/products') {
   initCloudinary();
   if (!isCloudinaryConfigured()) {
     const err = new Error(
@@ -29,12 +48,15 @@ export function uploadBufferToCloudinary(buffer, folder = 'sr-stitch-works/produ
     throw err;
   }
 
+  const webpBuffer = await convertImageBufferToWebp(buffer);
+
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
       {
         folder,
         resource_type: 'image',
-        transformation: [{ quality: 'auto', fetch_format: 'auto' }],
+        format: 'webp',
+        transformation: [{ quality: 'auto' }],
       },
       (error, result) => {
         if (error) return reject(error);
@@ -44,7 +66,7 @@ export function uploadBufferToCloudinary(buffer, folder = 'sr-stitch-works/produ
         });
       }
     );
-    stream.end(buffer);
+    stream.end(webpBuffer);
   });
 }
 

@@ -31,6 +31,7 @@ export function createApp() {
 
   const allowedOrigins = new Set([...defaultOrigins, ...envOrigins]);
   const netlifyOriginPattern = /^https:\/\/[a-z0-9-]+(?:--[a-z0-9-]+)?\.netlify\.app$/i;
+  const vercelOriginPattern = /^https:\/\/[a-z0-9-]+\.vercel\.app$/i;
 
   app.use(
     cors({
@@ -39,7 +40,8 @@ export function createApp() {
         if (
           !cleanOrigin ||
           allowedOrigins.has(cleanOrigin) ||
-          netlifyOriginPattern.test(cleanOrigin)
+          netlifyOriginPattern.test(cleanOrigin) ||
+          vercelOriginPattern.test(cleanOrigin)
         ) {
           return callback(null, true);
         }
