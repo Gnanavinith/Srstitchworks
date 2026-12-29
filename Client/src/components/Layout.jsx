@@ -20,11 +20,11 @@ export function Layout() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream text-ink">
+    <div className="min-h-screen w-full min-w-0 overflow-x-clip flex flex-col bg-cream text-ink">
       <Header />
       <CartDrawer />
 
-      <main className={isCartPage ? 'flex-1' : 'flex-1 has-mobile-cta'}>
+      <main className={`${isCartPage ? 'flex-1' : 'flex-1 has-mobile-cta'} w-full min-w-0`}>
         <motion.div
           key={location.pathname}
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}

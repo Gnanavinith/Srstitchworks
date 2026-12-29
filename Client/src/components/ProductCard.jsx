@@ -28,7 +28,7 @@ export function ProductCard({ product }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 pt-1">
+      <div className="flex flex-1 min-w-0 flex-col gap-1.5 pt-1">
         <div className="flex min-h-6 flex-wrap items-center justify-between gap-1.5">
           {product.category?.name && (
             <span className="truncate text-[11px] sm:text-xs font-medium text-muted">
@@ -42,7 +42,7 @@ export function ProductCard({ product }) {
           )}
         </div>
 
-        <h3 className="product-title !text-lg sm:!text-xl line-clamp-2 group-hover:text-wine transition-colors">
+        <h3 className="product-title !text-lg sm:!text-xl line-clamp-2 break-words group-hover:text-wine transition-colors">
           {product.title}
         </h3>
 

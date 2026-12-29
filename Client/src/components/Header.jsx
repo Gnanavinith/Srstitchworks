@@ -55,7 +55,7 @@ export default function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-40 bg-white shadow-sm">
+    <header className="sticky top-0 z-40 w-full overflow-x-clip bg-white shadow-sm">
       <div className="topbar-marquee overflow-hidden bg-wine py-1.5 text-xs sm:text-sm font-medium text-cream">
         <div className="topbar-marquee-track motion-reduce:w-full motion-reduce:justify-center">
           {[0, 1].map((dupIndex) => (

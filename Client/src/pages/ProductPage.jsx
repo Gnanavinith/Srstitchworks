@@ -161,7 +161,7 @@ export function ProductPage() {
 
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-14 items-start">
         {/* Image Gallery */}
-        <div className="space-y-3">
+        <div className="space-y-3 min-w-0">
           <div className="product-media rounded-sm relative">
             <img
               src={currentImg.url}
@@ -178,14 +178,14 @@ export function ProductPage() {
           )}
 
           {images.length > 1 && (
-            <div className="no-scrollbar flex snap-x gap-3 overflow-x-auto pb-1">
+            <div className="no-scrollbar flex w-full max-w-full min-w-0 snap-x gap-3 overflow-x-auto pb-1">
               {images.map((img, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setActiveImageIdx(idx)}
                   aria-label={`View photo ${idx + 1}`}
-                  className={`size-20 shrink-0 overflow-hidden rounded-sm border-2 transition-colors ${
+                  className={`size-20 shrink-0 snap-start overflow-hidden rounded-sm border-2 transition-colors ${
                     idx === activeImageIdx ? 'border-wine' : 'border-transparent opacity-75 hover:opacity-100'
                   }`}
                 >
@@ -201,7 +201,7 @@ export function ProductPage() {
         </div>
 
         {/* Details & Stitching Add-on */}
-        <div className="space-y-6">
+        <div className="space-y-6 min-w-0">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               {product.category?.name && (
@@ -219,7 +219,7 @@ export function ProductPage() {
               </span>
             </div>
 
-            <h1 className="!text-3xl md:!text-5xl">{product.title}</h1>
+            <h1 className="!text-3xl md:!text-5xl break-words">{product.title}</h1>
 
             <div className="flex items-baseline gap-3 pt-1">
               <span className="font-display text-3xl font-semibold text-wine">

@@ -18,12 +18,17 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
   body {
     @apply bg-cream text-ink font-body antialiased;
     font-size: 1rem;
     line-height: 1.65;
     overflow-x: clip;
+    max-width: 100%;
   }
   h1, h2, h3 {
     @apply font-display text-wine;
@@ -85,7 +90,7 @@
 
   /* Products */
   .product-grid { @apply grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4; }
-  .product-card { @apply flex flex-col gap-2; }
+  .product-card { @apply flex min-w-0 flex-col gap-2; }
   .product-media { @apply overflow-hidden rounded-sm bg-blush; aspect-ratio: 3 / 4; }
   .product-media img { @apply h-full w-full object-cover transition-transform duration-500; }
   .product-card:hover .product-media img { transform: scale(1.04); }
