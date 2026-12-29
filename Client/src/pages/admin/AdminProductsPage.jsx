@@ -71,7 +71,7 @@ export function AdminProductsPage() {
     setEditingId(null);
     setForm({
       ...EMPTY_FORM,
-      category: categories[0]?._id || '',
+      category: catFilter !== 'all' ? catFilter : '',
     });
     setFormError('');
     setManualImageUrl('');

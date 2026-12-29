@@ -76,7 +76,11 @@ export function ShopPage() {
   const [searchInput, setSearchInput] = useState(initialQuery);
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -85,9 +89,7 @@ export function ShopPage() {
       .catch(() => {});
   }, []);
 
-  useEffect(() => {
-    setLoading(true);
-    setError('');
+  function buildProductsQuery(pageNum) {
     const params = new URLSearchParams();
     if (activeCategory !== 'all') params.set('category', activeCategory);
     if (activeSize !== 'all') params.set('size', activeSize);
@@ -97,11 +99,57 @@ export function ShopPage() {
     if (priceCfg?.min) params.set('minPrice', priceCfg.min);
     if (priceCfg?.max) params.set('maxPrice', priceCfg.max);
 
-    apiRequest(`/products?${params.toString()}`)
-      .then((res) => setProducts(res.products || []))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+    params.set('page', String(pageNum));
+    params.set('limit', '24');
+    return params.toString();
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setError('');
+
+    apiRequest(`/products?${buildProductsQuery(1)}`)
+      .then((res) => {
+        if (cancelled) return;
+        setProducts(res.products || []);
+        setPage(res.page || 1);
+        setTotal(res.total ?? (res.products?.length || 0));
+        setTotalPages(res.totalPages || 1);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err.message);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeCategory, activeSize, activePriceId, initialQuery]);
+
+  async function handleLoadMore() {
+    if (loadingMore || page >= totalPages) return;
+    const nextPage = page + 1;
+    setLoadingMore(true);
+    try {
+      const res = await apiRequest(`/products?${buildProductsQuery(nextPage)}`);
+      setProducts((prev) => {
+        const seen = new Set(prev.map((item) => item._id));
+        const incoming = (res.products || []).filter((item) => !seen.has(item._id));
+        return [...prev, ...incoming];
+      });
+      setPage(res.page || nextPage);
+      setTotal(res.total ?? total);
+      setTotalPages(res.totalPages || totalPages);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoadingMore(false);
+    }
+  }
 
   function updateFilter(key, value) {
     const next = new URLSearchParams(searchParams);
@@ -244,7 +292,7 @@ export function ShopPage() {
           <div className="flex items-center justify-between text-xs text-muted pt-2 border-t border-gold/20">
             <span className="inline-flex items-center gap-1.5">
               <FunnelSimple size={14} />
-              Showing {products.length} matching item(s)
+              Showing {products.length} of {total} matching item(s)
             </span>
             <button
               type="button"
@@ -278,11 +326,31 @@ export function ShopPage() {
           </button>
         </div>
       ) : (
-        <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard key={product._id} product={product} />
-          ))}
-        </div>
+        <>
+          <div className="product-grid">
+            {products.map((product) => (
+              <ProductCard key={product._id} product={product} />
+            ))}
+          </div>
+
+          {products.length < total && (
+            <div className="mt-8 flex flex-col items-center gap-2 text-center">
+              <p className="text-xs text-muted">
+                Showing {products.length} of {total} products
+              </p>
+              <button
+                type="button"
+                onClick={handleLoadMore}
+                disabled={loadingMore}
+                className="btn btn-outline"
+              >
+                {loadingMore
+                  ? 'Loading more...'
+                  : `Load more products (${total - products.length} more)`}
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
