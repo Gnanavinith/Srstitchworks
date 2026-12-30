@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function ImageWithSkeleton({
   src,
@@ -7,7 +7,16 @@ export function ImageWithSkeleton({
   containerClassName = '',
   loading = 'lazy',
 }) {
-  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef(null);
+  const [loadedSrc, setLoadedSrc] = useState('');
+  const loaded = loadedSrc === src;
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img || !img.complete || img.naturalWidth <= 0) return undefined;
+    const raf = requestAnimationFrame(() => setLoadedSrc(src));
+    return () => cancelAnimationFrame(raf);
+  }, [src]);
 
   return (
     <div className={`relative overflow-hidden bg-blush/75 ${containerClassName}`}>
@@ -18,12 +27,14 @@ export function ImageWithSkeleton({
         />
       )}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         loading={loading}
-        onLoad={() => setLoaded(true)}
-        onError={() => setLoaded(true)}
-        className={`transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
+        decoding="async"
+        onLoad={() => setLoadedSrc(src)}
+        onError={() => setLoadedSrc(src)}
+        className={`transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
       />
     </div>
   );
@@ -46,16 +57,24 @@ export function CategoryGridSkeleton({ count = 5 }) {
   );
 }
 
+export function ProductCardSkeleton() {
+  return (
+    <div className="product-card h-full animate-pulse" aria-hidden="true">
+      <div className="product-media bg-blush/80" />
+      <div className="flex flex-1 flex-col gap-1.5 pt-1">
+        <div className="h-6 w-24 rounded-full bg-blush" />
+        <div className="h-10 w-4/5 rounded bg-blush" />
+        <div className="mt-auto h-5 w-1/2 rounded bg-blush pt-1.5" />
+      </div>
+    </div>
+  );
+}
+
 export function ProductGridSkeleton({ count = 4 }) {
   return (
     <div className="product-grid" aria-busy="true" aria-label="Loading products">
       {Array.from({ length: count }).map((_, idx) => (
-        <div key={idx} className="product-card animate-pulse">
-          <div className="product-media bg-blush/80" />
-          <div className="mt-1 h-4 w-20 rounded-full bg-blush" />
-          <div className="h-5 w-4/5 rounded bg-blush" />
-          <div className="h-4 w-1/3 rounded bg-blush" />
-        </div>
+        <ProductCardSkeleton key={idx} />
       ))}
     </div>
   );

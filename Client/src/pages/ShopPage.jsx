@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { MagnifyingGlass, FunnelSimple, X } from '@phosphor-icons/react';
 import { apiRequest } from '../lib/api.js';
 import { ProductCard } from '../components/ProductCard.jsx';
-import { ProductGridSkeleton } from '../components/Skeletons.jsx';
+import { ProductCardSkeleton, ProductGridSkeleton } from '../components/Skeletons.jsx';
 import { ChipScrollRow } from '../components/ChipScrollRow.jsx';
 import { SEO } from '../components/SEO.jsx';
 
@@ -82,6 +82,7 @@ export function ShopPage() {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
+  const loadMoreRef = useRef(null);
 
   useEffect(() => {
     apiRequest('/categories')
@@ -89,20 +90,23 @@ export function ShopPage() {
       .catch(() => {});
   }, []);
 
-  function buildProductsQuery(pageNum) {
-    const params = new URLSearchParams();
-    if (activeCategory !== 'all') params.set('category', activeCategory);
-    if (activeSize !== 'all') params.set('size', activeSize);
-    if (initialQuery.trim()) params.set('search', initialQuery.trim());
+  const buildProductsQuery = useCallback(
+    (pageNum) => {
+      const params = new URLSearchParams();
+      if (activeCategory !== 'all') params.set('category', activeCategory);
+      if (activeSize !== 'all') params.set('size', activeSize);
+      if (initialQuery.trim()) params.set('search', initialQuery.trim());
 
-    const priceCfg = PRICE_RANGES.find((p) => p.id === activePriceId);
-    if (priceCfg?.min) params.set('minPrice', priceCfg.min);
-    if (priceCfg?.max) params.set('maxPrice', priceCfg.max);
+      const priceCfg = PRICE_RANGES.find((p) => p.id === activePriceId);
+      if (priceCfg?.min) params.set('minPrice', priceCfg.min);
+      if (priceCfg?.max) params.set('maxPrice', priceCfg.max);
 
-    params.set('page', String(pageNum));
-    params.set('limit', '24');
-    return params.toString();
-  }
+      params.set('page', String(pageNum));
+      params.set('limit', '24');
+      return params.toString();
+    },
+    [activeCategory, activeSize, activePriceId, initialQuery]
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -127,10 +131,9 @@ export function ShopPage() {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeCategory, activeSize, activePriceId, initialQuery]);
+  }, [buildProductsQuery]);
 
-  async function handleLoadMore() {
+  const handleLoadMore = useCallback(async () => {
     if (loadingMore || page >= totalPages) return;
     const nextPage = page + 1;
     setLoadingMore(true);
@@ -149,7 +152,24 @@ export function ShopPage() {
     } finally {
       setLoadingMore(false);
     }
-  }
+  }, [loadingMore, page, totalPages, total, buildProductsQuery]);
+
+  useEffect(() => {
+    if (loading || loadingMore || products.length >= total) return undefined;
+    const target = loadMoreRef.current;
+    if (!target || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          handleLoadMore();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [loading, loadingMore, products.length, total, handleLoadMore]);
 
   function updateFilter(key, value) {
     const next = new URLSearchParams(searchParams);
@@ -331,10 +351,14 @@ export function ShopPage() {
             {products.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
+            {loadingMore &&
+              Array.from({ length: 4 }).map((_, idx) => (
+                <ProductCardSkeleton key={`more-skeleton-${idx}`} />
+              ))}
           </div>
 
           {products.length < total && (
-            <div className="mt-8 flex flex-col items-center gap-2 text-center">
+            <div ref={loadMoreRef} className="mt-8 flex flex-col items-center gap-2 text-center">
               <p className="text-xs text-muted">
                 Showing {products.length} of {total} products
               </p>

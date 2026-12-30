@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { formatINR } from '../config/business.js';
-import { assetUrl } from '../config/cloudinaryAssets.js';
+import { assetUrl, optimizeCloudinaryUrl } from '../config/cloudinaryAssets.js';
 import { ImageWithSkeleton } from './Skeletons.jsx';
 
 export function ProductCard({ product }) {
-  const mainImage = product.images?.[0]?.url || assetUrl('/images/prod-saree-maroon.jpg');
+  const rawImage = product.images?.[0]?.url || assetUrl('/images/prod-saree-maroon.jpg');
+  const mainImage = optimizeCloudinaryUrl(rawImage, 640);
   const isOutOfStock = product.stockStatus === 'out_of_stock';
 
   return (
@@ -29,7 +30,7 @@ export function ProductCard({ product }) {
       </div>
 
       <div className="flex flex-1 min-w-0 flex-col gap-1.5 pt-1">
-        <div className="flex min-h-6 flex-wrap items-center justify-between gap-1.5">
+        <div className="flex min-h-6 flex-nowrap items-center justify-between gap-1.5">
           {product.category?.name && (
             <span className="truncate text-[11px] sm:text-xs font-medium text-muted">
               {product.category.name}
@@ -42,7 +43,7 @@ export function ProductCard({ product }) {
           )}
         </div>
 
-        <h3 className="product-title !text-lg sm:!text-xl line-clamp-2 break-words group-hover:text-wine transition-colors">
+        <h3 className="product-title !text-lg sm:!text-xl min-h-[2.6em] line-clamp-2 break-words group-hover:text-wine transition-colors">
           {product.title}
         </h3>
 

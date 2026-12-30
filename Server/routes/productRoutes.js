@@ -84,7 +84,7 @@ router.get('/', async (req, res, next) => {
     const [products, total] = await Promise.all([
       Product.find(filter)
         .populate('category', 'name slug')
-        .sort({ isNewArrival: -1, createdAt: -1 })
+        .sort({ isNewArrival: -1, createdAt: -1, _id: -1 })
         .skip(skip)
         .limit(limitNum)
         .lean(),

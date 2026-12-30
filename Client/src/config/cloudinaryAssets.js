@@ -21,3 +21,19 @@ export const CLOUDINARY_ASSETS = {
 export function assetUrl(localPath) {
   return CLOUDINARY_ASSETS[localPath] || localPath;
 }
+
+/**
+ * Add responsive Cloudinary delivery transformations (auto format, auto quality, max width)
+ * so product grids load fast and evenly on mobile connections.
+ */
+export function optimizeCloudinaryUrl(url, width = 640) {
+  if (!url || typeof url !== 'string') return url;
+  if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
+    return url;
+  }
+  const [prefix, rest] = url.split('/image/upload/');
+  if (!rest || rest.startsWith('f_') || rest.startsWith('w_') || rest.startsWith('q_')) {
+    return url;
+  }
+  return `${prefix}/image/upload/f_auto,q_auto,w_${width},c_limit/${rest}`;
+}
