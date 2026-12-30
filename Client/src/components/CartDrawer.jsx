@@ -13,6 +13,7 @@ export default function CartDrawer() {
     drawerOpen,
     setDrawerOpen,
     updateQuantity,
+    getLineMaxQuantity,
     removeItem,
     buildCartWhatsAppMessage,
   } = useCart();
@@ -123,27 +124,34 @@ export default function CartDrawer() {
                         )}
 
                         <div className="flex items-center justify-between pt-1.5">
-                          <div className="inline-flex items-center rounded-full border border-wine/30">
-                            <button
-                              type="button"
-                              aria-label="Decrease quantity"
-                              onClick={() => updateQuantity(item.key, item.quantity - 1)}
-                              className="size-7 grid place-items-center text-wine"
-                            >
-                              <Minus size={12} />
-                            </button>
-                            <span className="w-6 text-center text-xs font-semibold">
-                              {item.quantity}
-                            </span>
-                            <button
-                              type="button"
-                              aria-label="Increase quantity"
-                              onClick={() => updateQuantity(item.key, item.quantity + 1)}
-                              className="size-7 grid place-items-center text-wine"
-                            >
-                              <Plus size={12} />
-                            </button>
-                          </div>
+                          {(() => {
+                            const maxQty = getLineMaxQuantity(item);
+                            return (
+                              <div className="inline-flex items-center rounded-full border border-wine/30">
+                                <button
+                                  type="button"
+                                  aria-label="Decrease quantity"
+                                  disabled={item.quantity <= 1}
+                                  onClick={() => updateQuantity(item.key, item.quantity - 1)}
+                                  className="size-7 grid place-items-center text-wine disabled:opacity-35 disabled:cursor-not-allowed"
+                                >
+                                  <Minus size={12} />
+                                </button>
+                                <span className="w-6 text-center text-xs font-semibold">
+                                  {item.quantity}
+                                </span>
+                                <button
+                                  type="button"
+                                  aria-label="Increase quantity"
+                                  disabled={item.quantity >= maxQty}
+                                  onClick={() => updateQuantity(item.key, item.quantity + 1)}
+                                  className="size-7 grid place-items-center text-wine disabled:opacity-35 disabled:cursor-not-allowed"
+                                >
+                                  <Plus size={12} />
+                                </button>
+                              </div>
+                            );
+                          })()}
                           <span className="font-semibold text-wine text-sm">
                             {formatINR(lineTotal)}
                           </span>

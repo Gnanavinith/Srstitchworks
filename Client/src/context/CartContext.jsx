@@ -40,25 +40,72 @@ export function CartProvider({ children }) {
     ].join('|');
   }
 
+  function getProductCartQuantity(productId, excludeKey = '') {
+    return items.reduce((sum, item) => {
+      if (item.productId === productId && item.key !== excludeKey) {
+        return sum + (item.quantity || 1);
+      }
+      return sum;
+    }, 0);
+  }
+
+  function getLineMaxQuantity(item) {
+    const rawStock = Number(item?.stockQty);
+    const maxStock = Number.isFinite(rawStock) && rawStock > 0 ? Math.min(50, rawStock) : 50;
+    const otherQty = getProductCartQuantity(item?.productId, item?.key);
+    return Math.max(1, maxStock - otherQty);
+  }
+
   function addItem(entry, { openCartDrawer = true } = {}) {
     const key = makeLineKey(entry);
+    const rawStock = Number(entry.stockQty);
+    const maxStock = Number.isFinite(rawStock) && rawStock > 0 ? Math.min(50, rawStock) : 50;
+
     setItems((prev) => {
+      const totalForProduct = prev.reduce(
+        (sum, item) => (item.productId === entry.productId ? sum + (item.quantity || 1) : sum),
+        0
+      );
+      const remaining = Math.max(0, maxStock - totalForProduct);
+      if (remaining <= 0) {
+        return prev;
+      }
+
+      const addQty = Math.min(remaining, Math.max(1, Number(entry.quantity || 1)));
       const idx = prev.findIndex((i) => i.key === key);
       if (idx >= 0) {
         return prev.map((item, i) =>
-          i === idx ? { ...item, quantity: Math.min(50, item.quantity + (entry.quantity || 1)) } : item
+          i === idx
+            ? { ...item, stockQty: entry.stockQty ?? item.stockQty, quantity: item.quantity + addQty }
+            : item
         );
       }
-      return [...prev, { ...entry, key, quantity: entry.quantity || 1 }];
+      return [...prev, { ...entry, key, quantity: addQty }];
     });
+
     if (openCartDrawer) {
       setDrawerOpen(true);
     }
   }
 
   function updateQuantity(key, quantity) {
-    const qty = Math.max(1, Math.min(50, Number(quantity) || 1));
-    setItems((prev) => prev.map((item) => (item.key === key ? { ...item, quantity: qty } : item)));
+    setItems((prev) =>
+      prev.map((item) => {
+        if (item.key !== key) return item;
+        const otherQty = prev.reduce(
+          (sum, other) =>
+            other.productId === item.productId && other.key !== key
+              ? sum + (other.quantity || 1)
+              : sum,
+          0
+        );
+        const rawStock = Number(item.stockQty);
+        const maxStock = Number.isFinite(rawStock) && rawStock > 0 ? Math.min(50, rawStock) : 50;
+        const maxForLine = Math.max(1, maxStock - otherQty);
+        const qty = Math.max(1, Math.min(maxForLine, Number(quantity) || 1));
+        return { ...item, quantity: qty };
+      })
+    );
   }
 
   function removeItem(key) {
@@ -132,6 +179,8 @@ export function CartProvider({ children }) {
         setDrawerOpen,
         addItem,
         updateQuantity,
+        getProductCartQuantity,
+        getLineMaxQuantity,
         removeItem,
         clearCart,
         buildCartWhatsAppMessage,

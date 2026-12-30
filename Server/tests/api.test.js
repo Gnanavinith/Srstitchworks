@@ -240,6 +240,18 @@ test('Enquiry submission validates input and recalculates price from DB', async 
   assert.equal(patchRes.status, 200);
   const patched = await patchRes.json();
   assert.equal(patched.enquiry.status, 'In Progress');
+
+  const overStockRes = await fetch(`${baseUrl}/enquiries`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      type: 'cart',
+      customerName: 'Kavitha Raman',
+      phone: '+91 98765 43210',
+      items: [{ productId: createdProductId, quantity: 11 }],
+    }),
+  });
+  assert.equal(overStockRes.status, 400);
 });
 
 test('Customer register, login, recently added products, and enquiry messages work', async () => {

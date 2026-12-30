@@ -19,7 +19,7 @@ import { buildProductJsonLd } from '../config/seoSchemas.js';
 
 export function ProductPage() {
   const { idOrSlug } = useParams();
-  const { addItem } = useCart();
+  const { addItem, getProductCartQuantity } = useCart();
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -80,19 +80,25 @@ export function ProductPage() {
       ? product.images
       : [{ url: assetUrl('/images/prod-saree-maroon.jpg'), caption: product.title }];
   const currentImg = images[activeImageIdx] || images[0];
-  const isOutOfStock = product.stockStatus === 'out_of_stock';
+  const isOutOfStock = product.stockStatus === 'out_of_stock' || Number(product.stockQty) <= 0;
+  const maxStock = isOutOfStock ? 0 : Math.min(20, Math.max(1, Number(product.stockQty ?? 20)));
+  const inCartQty = getProductCartQuantity(product._id);
+  const remainingAvailable = Math.max(0, maxStock - inCartQty);
+  const effectiveQty = remainingAvailable > 0 ? Math.min(quantity, remainingAvailable) : 1;
+
   const stitchFee = stitchingAdded && product.stitchingAvailable ? Number(product.stitchingCharge || 0) : 0;
   const unitTotal = Number(product.price || 0) + stitchFee;
-  const totalEstimate = unitTotal * quantity;
+  const totalEstimate = unitTotal * effectiveQty;
 
   const stockLabel =
-    product.stockStatus === 'out_of_stock'
+    isOutOfStock
       ? 'Out of Stock'
-      : product.stockStatus === 'low_stock'
-      ? `Low Stock (${product.stockQty} left)`
+      : product.stockStatus === 'low_stock' || product.stockQty <= 3
+      ? `Only ${product.stockQty} left`
       : 'In Stock';
 
   function handleAddToCart() {
+    if (isOutOfStock || remainingAvailable <= 0) return;
     addItem({
       productId: product._id,
       slug: product.slug,
@@ -100,9 +106,10 @@ export function ProductPage() {
       title: product.title,
       image: images[0]?.url || '',
       price: product.price,
+      stockQty: product.stockQty,
       size: selectedSize,
       colour: selectedColour,
-      quantity,
+      quantity: effectiveQty,
       stitchingAdded: Boolean(stitchingAdded && product.stitchingAvailable),
       stitchingCharge: product.stitchingAvailable ? Number(product.stitchingCharge || 0) : 0,
       stitchingStyle: stitchingAdded ? stitchingStyle : '',
@@ -110,6 +117,7 @@ export function ProductPage() {
       measurements: stitchingAdded && measurementMode === 'measurements' ? measurements.trim() : '',
       stitchingNotes: stitchingAdded ? stitchingNotes.trim() : '',
     });
+    setQuantity(1);
     setAddedFeedback(true);
   }
 
@@ -120,7 +128,7 @@ export function ProductPage() {
       `Price: ${formatINR(product.price)}`,
       selectedSize ? `Size: ${selectedSize}` : '',
       selectedColour ? `Colour: ${selectedColour}` : '',
-      `Quantity: ${quantity}`,
+      `Quantity: ${effectiveQty}`,
     ].filter(Boolean);
 
     if (stitchingAdded && product.stitchingAvailable) {
@@ -297,26 +305,43 @@ export function ProductPage() {
 
           {/* Quantity */}
           <div className="space-y-2">
-            <span className="text-sm font-medium block">Quantity</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-medium">Quantity</span>
+              {!isOutOfStock && product.stockQty > 0 && product.stockQty <= 5 && (
+                <span className="text-xs text-muted">
+                  ({product.stockQty === 1 ? 'Only 1 available' : `Max ${product.stockQty} available`}
+                  {inCartQty > 0 ? ` · ${inCartQty} already in cart` : ''})
+                </span>
+              )}
+            </div>
             <div className="inline-flex items-center rounded-full border border-wine/30 bg-white">
               <button
                 type="button"
                 aria-label="Decrease quantity"
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="size-11 grid place-items-center text-wine"
+                disabled={effectiveQty <= 1 || remainingAvailable === 0}
+                onClick={() => setQuantity((q) => Math.max(1, Math.min(q, remainingAvailable) - 1))}
+                className="size-11 grid place-items-center text-wine disabled:opacity-35 disabled:cursor-not-allowed"
               >
                 <Minus size={16} />
               </button>
-              <span className="w-10 text-center font-semibold">{quantity}</span>
+              <span className="w-10 text-center font-semibold">{effectiveQty}</span>
               <button
                 type="button"
                 aria-label="Increase quantity"
-                onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-                className="size-11 grid place-items-center text-wine"
+                disabled={effectiveQty >= remainingAvailable || remainingAvailable === 0}
+                onClick={() =>
+                  setQuantity((q) => Math.min(remainingAvailable, Math.max(1, q) + 1))
+                }
+                className="size-11 grid place-items-center text-wine disabled:opacity-35 disabled:cursor-not-allowed"
               >
                 <Plus size={16} />
               </button>
             </div>
+            {!isOutOfStock && remainingAvailable === 0 && (
+              <p className="text-xs font-medium text-wine">
+                You already have the maximum available quantity ({maxStock}) in your cart.
+              </p>
+            )}
           </div>
 
           {/* Stitching Add-on for Chudithar, Sarees (blouse stitching), Designer Blouse Material */}
@@ -418,7 +443,7 @@ export function ProductPage() {
             <div className="cta-row">
               <button
                 type="button"
-                disabled={isOutOfStock}
+                disabled={isOutOfStock || remainingAvailable === 0}
                 onClick={handleAddToCart}
                 className="btn btn-primary flex-1"
               >
@@ -426,6 +451,8 @@ export function ProductPage() {
                 <span>
                   {isOutOfStock
                     ? 'Currently Out of Stock'
+                    : remainingAvailable === 0
+                    ? `Max ${maxStock} Already in Cart`
                     : `Add to Cart · ${formatINR(totalEstimate)}`}
                 </span>
               </button>

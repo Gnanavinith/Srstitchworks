@@ -43,12 +43,25 @@ router.post('/', optionalCustomer, enquiryLimiter, validateBody(enquirySchema), 
 
       const products = await Product.find({ _id: { $in: productIds } }).lean();
       const productMap = new Map(products.map((p) => [String(p._id), p]));
+      const requestedTotals = new Map();
 
       for (const item of data.items) {
         const dbProduct = productMap.get(item.productId);
         if (!dbProduct) {
           return res.status(400).json({ message: 'One or more products could not be found' });
         }
+
+        if (dbProduct.stockStatus === 'out_of_stock' || Number(dbProduct.stockQty) <= 0) {
+          return res.status(400).json({ message: `${dbProduct.title} is currently out of stock` });
+        }
+
+        const nextRequested = (requestedTotals.get(item.productId) || 0) + item.quantity;
+        if (dbProduct.stockQty > 0 && nextRequested > dbProduct.stockQty) {
+          return res.status(400).json({
+            message: `Only ${dbProduct.stockQty} unit(s) available in stock for ${dbProduct.title}`,
+          });
+        }
+        requestedTotals.set(item.productId, nextRequested);
 
         const canStitch = Boolean(dbProduct.stitchingAvailable);
         const stitchingAdded = Boolean(item.stitchingAdded && canStitch);
