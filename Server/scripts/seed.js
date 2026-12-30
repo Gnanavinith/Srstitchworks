@@ -183,6 +183,7 @@ async function runSeed() {
         'Sample listing: Deep wine-maroon festive silk weave finished with an antique gold temple zari border and unstitched matching blouse piece. Optional custom blouse stitching available.',
       fabricDetails: 'Pure Silk Blend · 6.2m with unstitched blouse piece',
       price: 4250,
+      originalPrice: 5200,
       images: [
         imgObj('/images/prod-saree-maroon.jpg', 'Draped wine silk saree with antique gold border'),
         imgObj('/images/story-fabric.jpg', 'Close-up of woven zari border texture'),
@@ -207,6 +208,7 @@ async function runSeed() {
         'Sample listing: Lightweight emerald green silk-cotton saree woven for all-day temple and family occasions. Comes with a contrast gold-trimmed blouse piece.',
       fabricDetails: 'Coimbatore Silk Cotton · 6.2m',
       price: 2450,
+      originalPrice: 2950,
       images: [
         imgObj('/images/prod-saree-emerald.jpg', 'Folded emerald silk-cotton saree with blouse fabric'),
       ],
@@ -230,6 +232,7 @@ async function runSeed() {
         'Sample listing: Unstitched 3-piece mustard chudithar material with gold yoke embroidery, soft bottom fabric, and sheer gold-bordered dupatta. Order unstitched or add custom boutique stitching.',
       fabricDetails: 'Chanderi Cotton-Silk Top · Cotton Bottom · Organza Dupatta',
       price: 1650,
+      originalPrice: 2200,
       images: [
         imgObj('/images/prod-chudithar-mustard.jpg', 'Mustard unstitched top, bottom, and dupatta set'),
       ],
@@ -253,6 +256,7 @@ async function runSeed() {
         'Sample listing: Signature SR maroon and blush floral unstitched chudithar set suited for office and festive wear. Add custom tailoring with your measurements or a sample garment.',
       fabricDetails: 'Pure Cotton-Silk · 2.5m Top, 2.2m Bottom, 2.25m Dupatta',
       price: 1480,
+      originalPrice: 2050,
       images: [
         imgObj('/images/prod-chudithar-wine.jpg', 'Wine floral unstitched chudithar fabric set'),
         imgObj('/images/story-outfit.jpg', 'Example of finished tailored maroon silhouette'),
@@ -277,6 +281,7 @@ async function runSeed() {
         'Sample listing: 1-metre rich wine brocade designer blouse material woven with antique gold motifs. Pairs effortlessly with plain Kanchipuram or silk-cotton sarees.',
       fabricDetails: 'Banarasi Brocade Silk · 1.0m cut',
       price: 680,
+      originalPrice: 940,
       images: [
         imgObj('/images/prod-blouse-zari.jpg', 'Wine brocade fabric with antique gold zari weave'),
         imgObj('/images/story-stitching.jpg', 'Tailoring craft on maroon silk fabric'),
@@ -301,6 +306,7 @@ async function runSeed() {
         'Sample listing: Breathable Coimbatore cotton frog-model nighty featuring a soft gathered front yoke, roomy pleats, and side pocket for warm South Indian nights.',
       fabricDetails: '100% Pure Combed Cotton · Pre-shrunk',
       price: 590,
+      originalPrice: 720,
       images: [
         imgObj('/images/prod-nighty-frog.jpg', 'Maroon & cream block-print frog-model cotton nighty'),
       ],
@@ -324,6 +330,7 @@ async function runSeed() {
         'Sample listing: Generously proportioned 3XL, 4XL, and 5XL full-length pure cotton nighty with soft piped neckline, relaxed armholes, and durable double-stitched seams.',
       fabricDetails: '100% Soft Spun Cotton · 56" length',
       price: 690,
+      originalPrice: 930,
       images: [
         imgObj('/images/prod-nighty-plus.jpg', 'Relaxed fit dusty rose floral pure cotton nighty'),
       ],
@@ -347,6 +354,7 @@ async function runSeed() {
         'Sample listing: Pack of 3 mid-rise everyday women’s panties in breathable combed cotton with gentle covered waistband elastic.',
       fabricDetails: '95% Combed Cotton, 5% Elastane',
       price: 390,
+      originalPrice: 490,
       images: [
         imgObj('/images/prod-panties-cotton.jpg', 'Trio pack of combed cotton everyday panties in rose, cream, and wine'),
       ],
