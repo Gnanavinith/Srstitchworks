@@ -45,19 +45,42 @@ export function HomePage() {
   const [categories, setCategories] = useState([]);
   const [newArrivals, setNewArrivals] = useState([]);
   const [services, setServices] = useState([]);
+  const [startingPrices, setStartingPrices] = useState({});
   const [loading, setLoading] = useState(true);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     Promise.all([
       apiRequest('/categories'),
-      apiRequest('/products?newArrival=true&limit=4'),
+      apiRequest('/products?limit=100'),
       apiRequest('/services'),
     ])
       .then(([catRes, prodRes, svcRes]) => {
+        const allProducts = prodRes.products || [];
+        const svcList = svcRes.services || [];
+
+        const pricesByKey = {};
+        for (const p of allProducts) {
+          const slug = p.category?.slug;
+          const price = Number(p.price);
+          if (!slug || !Number.isFinite(price)) continue;
+          if (pricesByKey[slug] === undefined || price < pricesByKey[slug]) {
+            pricesByKey[slug] = price;
+          }
+        }
+        const minServicePrice = svcList.reduce((min, s) => {
+          const base = Number(s.basePrice);
+          if (!Number.isFinite(base) || base <= 0) return min;
+          return min === null || base < min ? base : min;
+        }, null);
+        if (minServicePrice !== null) {
+          pricesByKey.tailoring = minServicePrice;
+        }
+
         setCategories(catRes.categories || []);
-        setNewArrivals(prodRes.products || []);
-        setServices(svcRes.services || []);
+        setNewArrivals(allProducts.filter((p) => p.isNewArrival).slice(0, 4));
+        setServices(svcList);
+        setStartingPrices(pricesByKey);
       })
       .catch(() => {})
       .finally(() => setLoading(false));
@@ -73,7 +96,7 @@ export function HomePage() {
       />
 
       {/* Boutique Hero */}
-      <Hero />
+      <Hero startingPrices={startingPrices} />
 
       {/* Categories Showcase */}
       <section className="section">

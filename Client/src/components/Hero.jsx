@@ -2,19 +2,22 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CaretLeft, CaretRight } from '@phosphor-icons/react';
 import { assetUrl } from '../config/cloudinaryAssets.js';
+import { formatINR } from '../config/business.js';
 
 const slides = [
   {
+    priceKey: 'sarees',
     image: '/images/hero-sarees.jpg',
     alt: 'Deep maroon Kanchipuram silk saree with antique gold zari border and folded emerald silk-cotton saree',
     tag: 'New arrivals · Coimbatore',
     title: 'Saree Collection',
     description: 'Handpicked silk and silk-cotton drapes with optional custom blouse stitching.',
-    price: '₹2,450',
+    price: '₹300',
     cta: 'Shop sarees',
     to: '/shop?category=sarees',
   },
   {
+    priceKey: 'chudithar-material',
     image: '/images/hero-chudithar.jpg',
     alt: 'Unstitched wine floral cotton-silk and mustard embroidered chudithar dress material sets with dupattas',
     tag: 'Ready to stitch',
@@ -25,6 +28,7 @@ const slides = [
     to: '/shop?category=chudithar-material',
   },
   {
+    priceKey: 'designer-blouse-material',
     image: '/images/hero-blouse.jpg',
     alt: 'Maroon brocade and antique gold zari designer blouse fabric with tailor chalk and brass shears',
     tag: 'Designer picks',
@@ -35,6 +39,7 @@ const slides = [
     to: '/shop?category=designer-blouse-material',
   },
   {
+    priceKey: 'nighties',
     image: '/images/hero-nighties.jpg',
     alt: 'Pure cotton maroon block-print frog-model nighty and dusty-rose floral relaxed-fit nighty',
     tag: 'Frog model · 3XL, 4XL & 5XL',
@@ -45,16 +50,18 @@ const slides = [
     to: '/shop?category=nighties',
   },
   {
+    priceKey: 'panties',
     image: '/images/prod-panties-cotton.jpg',
     alt: 'Folded trio of soft combed cotton everyday panties in dusty rose, cream, and deep wine',
     tag: 'Soft combed cotton',
     title: 'Everyday Cotton Panties',
-    description: 'Gentle, breathable mid-rise cotton multipacks in sizes M to 3XL for daily comfort.',
-    price: '₹390',
+    description: 'Gentle, breathable everyday cotton panties in comfortable fits for daily wear.',
+    price: '₹40',
     cta: 'Shop panties',
     to: '/shop?category=panties',
   },
   {
+    priceKey: 'tailoring',
     image: '/images/hero-boutique.jpg',
     alt: 'SR Stitch Works Coimbatore tailoring table with draped sarees, fabrics, and measuring tape',
     tag: 'Ladies tailor in Coimbatore',
@@ -66,7 +73,7 @@ const slides = [
   },
 ];
 
-export default function Hero() {
+export default function Hero({ startingPrices = {} }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -114,7 +121,12 @@ export default function Hero() {
                 {s.description}
               </p>
               <p className="!max-w-none mt-3 text-lg sm:text-xl">
-                Starting at <strong className="font-display text-4xl sm:text-5xl">{s.price}</strong>
+                Starting at{' '}
+                <strong className="font-display text-4xl sm:text-5xl">
+                  {Number.isFinite(startingPrices?.[s.priceKey])
+                    ? formatINR(startingPrices[s.priceKey])
+                    : s.price}
+                </strong>
               </p>
               <Link
                 to={s.to}
