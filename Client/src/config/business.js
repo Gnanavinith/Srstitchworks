@@ -27,3 +27,14 @@ export function formatINR(value) {
     maximumFractionDigits: 0,
   }).format(num);
 }
+
+export function getDiscountInfo(price, originalPrice) {
+  const sell = Number(price || 0);
+  const orig = Number(originalPrice || 0);
+  if (orig > sell && orig > 0) {
+    const savings = orig - sell;
+    const percent = Math.round((savings / orig) * 100);
+    return { hasDiscount: true, originalPrice: orig, savings, percent };
+  }
+  return { hasDiscount: false, originalPrice: orig, savings: 0, percent: 0 };
+}

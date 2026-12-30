@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatINR } from '../config/business.js';
+import { formatINR, getDiscountInfo } from '../config/business.js';
 import { assetUrl, optimizeCloudinaryUrl } from '../config/cloudinaryAssets.js';
 import { ImageWithSkeleton } from './Skeletons.jsx';
 
@@ -7,6 +7,7 @@ export function ProductCard({ product }) {
   const rawImage = product.images?.[0]?.url || assetUrl('/images/prod-saree-maroon.jpg');
   const mainImage = optimizeCloudinaryUrl(rawImage, 640);
   const isOutOfStock = product.stockStatus === 'out_of_stock';
+  const discount = getDiscountInfo(product.price, product.originalPrice);
 
   return (
     <Link to={`/product/${product.slug}`} className="product-card group h-full">
@@ -22,10 +23,17 @@ export function ProductCard({ product }) {
             Sample
           </span>
         )}
-        {isOutOfStock && (
+        {isOutOfStock ? (
           <span className="absolute top-2.5 right-2.5 rounded-full bg-ink/85 px-2.5 py-0.5 text-xs font-medium text-cream">
             Out of Stock
           </span>
+        ) : (
+          discount.hasDiscount &&
+          discount.percent > 0 && (
+            <span className="absolute top-2.5 right-2.5 rounded-full bg-wine px-2.5 py-0.5 text-xs font-semibold text-cream shadow-xs">
+              {discount.percent}% OFF
+            </span>
+          )
         )}
       </div>
 
@@ -48,7 +56,14 @@ export function ProductCard({ product }) {
         </h3>
 
         <div className="mt-auto flex items-baseline justify-between gap-2 border-t border-gold/20 pt-1.5">
-          <span className="price text-base sm:text-lg tabular-nums">{formatINR(product.price)}</span>
+          <div className="flex flex-wrap items-baseline gap-1.5 min-w-0">
+            <span className="price text-base sm:text-lg tabular-nums">{formatINR(product.price)}</span>
+            {discount.hasDiscount && (
+              <span className="text-xs text-muted line-through tabular-nums">
+                {formatINR(discount.originalPrice)}
+              </span>
+            )}
+          </div>
           <span className="shrink-0 whitespace-nowrap font-mono text-[11px] tracking-wide text-muted">
             {product.productCode}
           </span>

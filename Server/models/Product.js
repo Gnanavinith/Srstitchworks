@@ -54,6 +54,11 @@ const productSchema = new mongoose.Schema(
       required: true,
       min: 0,
     },
+    originalPrice: {
+      type: Number,
+      min: 0,
+      default: 0,
+    },
     images: {
       type: [productImageSchema],
       default: [],

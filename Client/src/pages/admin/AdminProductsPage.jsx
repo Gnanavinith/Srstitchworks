@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Plus, PencilSimple, Trash, UploadSimple, X } from '@phosphor-icons/react';
 import { apiRequest } from '../../lib/api.js';
 import { convertImageToWebp } from '../../lib/imageConvert.js';
-import { formatINR } from '../../config/business.js';
+import { formatINR, getDiscountInfo } from '../../config/business.js';
 import { SEO } from '../../components/SEO.jsx';
 
 const EMPTY_FORM = {
@@ -12,6 +12,7 @@ const EMPTY_FORM = {
   description: '',
   fabricDetails: '',
   price: '',
+  originalPrice: '',
   images: [],
   sizesText: 'S, M, L, XL',
   coloursText: '',
@@ -87,6 +88,7 @@ export function AdminProductsPage() {
       description: product.description || '',
       fabricDetails: product.fabricDetails || '',
       price: product.price ?? '',
+      originalPrice: product.originalPrice > 0 ? product.originalPrice : '',
       images: product.images || [],
       sizesText: (product.sizes || []).join(', '),
       coloursText: (product.colours || []).join(', '),
@@ -167,6 +169,7 @@ export function AdminProductsPage() {
       description: form.description.trim(),
       fabricDetails: form.fabricDetails.trim(),
       price: Number(form.price),
+      originalPrice: form.originalPrice === '' ? 0 : Number(form.originalPrice),
       images: form.images,
       sizes: splitCsv(form.sizesText).length ? splitCsv(form.sizesText) : ['Free Size'],
       colours: splitCsv(form.coloursText),
@@ -298,6 +301,15 @@ export function AdminProductsPage() {
                   <p className="text-sm text-muted">
                     {prod.productCode} · {prod.category?.name || 'Uncategorized'} ·{' '}
                     <strong className="text-wine">{formatINR(prod.price)}</strong>
+                    {(() => {
+                      const d = getDiscountInfo(prod.price, prod.originalPrice);
+                      return d.hasDiscount ? (
+                        <span className="ml-1.5 text-xs">
+                          <span className="line-through text-muted/80">{formatINR(d.originalPrice)}</span>{' '}
+                          <span className="font-semibold text-wine">({d.percent}% OFF)</span>
+                        </span>
+                      ) : null;
+                    })()}
                     {prod.stitchingAvailable ? ` (+${formatINR(prod.stitchingCharge)} stitching)` : ''}
                   </p>
                   <p className="text-xs text-muted">
@@ -399,7 +411,7 @@ export function AdminProductsPage() {
               </label>
 
               <label className="field">
-                <span>Price (INR) *</span>
+                <span>Discount / Selling Price (INR) *</span>
                 <input
                   type="number"
                   min="0"
@@ -407,6 +419,28 @@ export function AdminProductsPage() {
                   className="input"
                   value={form.price}
                   onChange={(e) => setForm({ ...form, price: e.target.value })}
+                />
+              </label>
+
+              <label className="field">
+                <span className="flex items-center justify-between gap-2">
+                  <span>Original Price / MRP (INR)</span>
+                  {(() => {
+                    const preview = getDiscountInfo(form.price, form.originalPrice);
+                    return preview.hasDiscount ? (
+                      <span className="text-xs font-semibold text-wine">
+                        {preview.percent}% OFF · Save {formatINR(preview.savings)}
+                      </span>
+                    ) : null;
+                  })()}
+                </span>
+                <input
+                  type="number"
+                  min="0"
+                  className="input"
+                  value={form.originalPrice}
+                  onChange={(e) => setForm({ ...form, originalPrice: e.target.value })}
+                  placeholder="Optional (leave blank if no discount)"
                 />
               </label>
 

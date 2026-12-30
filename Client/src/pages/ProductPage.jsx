@@ -10,7 +10,7 @@ import {
   ArrowLeft,
 } from '@phosphor-icons/react';
 import { apiRequest } from '../lib/api.js';
-import { BUSINESS_CONFIG, buildWhatsAppUrl, formatINR } from '../config/business.js';
+import { BUSINESS_CONFIG, buildWhatsAppUrl, formatINR, getDiscountInfo } from '../config/business.js';
 import { assetUrl } from '../config/cloudinaryAssets.js';
 import { useCart } from '../context/CartContext.jsx';
 import { ProductDetailSkeleton } from '../components/Skeletons.jsx';
@@ -221,10 +221,24 @@ export function ProductPage() {
 
             <h1 className="!text-3xl md:!text-5xl break-words">{product.title}</h1>
 
-            <div className="flex items-baseline gap-3 pt-1">
-              <span className="font-display text-3xl font-semibold text-wine">
+            <div className="flex flex-wrap items-baseline gap-3 pt-1">
+              <span className="font-display text-3xl font-semibold text-wine tabular-nums">
                 {formatINR(product.price)}
               </span>
+              {(() => {
+                const discount = getDiscountInfo(product.price, product.originalPrice);
+                return discount.hasDiscount ? (
+                  <>
+                    <span className="text-lg text-muted line-through tabular-nums">
+                      {formatINR(discount.originalPrice)}
+                    </span>
+                    <span className="rounded-full bg-blush px-3 py-0.5 text-xs font-semibold text-wine">
+                      Save {formatINR(discount.savings)}
+                      {discount.percent > 0 ? ` (${discount.percent}% OFF)` : ''}
+                    </span>
+                  </>
+                ) : null;
+              })()}
               {stitchFee > 0 && (
                 <span className="text-sm text-gold-ink font-medium">
                   + {formatINR(stitchFee)} stitching = {formatINR(unitTotal)} each

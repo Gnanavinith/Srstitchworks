@@ -150,6 +150,7 @@ test('Admin CRUD works for categories, services, and products', async () => {
       productCode: 'SR-TST-999',
       category: createdCategoryId,
       price: 900,
+      originalPrice: 1200,
       sizes: ['Free Size'],
       colours: ['Wine'],
       stitchingAvailable: true,
@@ -159,7 +160,24 @@ test('Admin CRUD works for categories, services, and products', async () => {
   });
   assert.equal(prodRes.status, 201);
   const prodData = await prodRes.json();
+  assert.equal(prodData.product.originalPrice, 1200);
   createdProductId = prodData.product._id;
+
+  const badPriceRes = await fetch(`${baseUrl}/products`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${adminToken}`,
+    },
+    body: JSON.stringify({
+      title: 'Invalid Discount Item',
+      productCode: 'SR-TST-BAD',
+      category: createdCategoryId,
+      price: 900,
+      originalPrice: 500,
+    }),
+  });
+  assert.equal(badPriceRes.status, 400);
 
   const svcRes = await fetch(`${baseUrl}/services`, {
     method: 'POST',

@@ -19,25 +19,37 @@ const imageEntrySchema = z.object({
   caption: z.string().trim().max(200).optional().default(''),
 });
 
-export const productSchema = z.object({
-  title: z.string().trim().min(2, 'Product title is required').max(140),
-  productCode: z.string().trim().min(2, 'Product code is required').max(40),
-  category: z.string().trim().min(1, 'Category is required'),
-  description: z.string().trim().max(2000).optional().default(''),
-  fabricDetails: z.string().trim().max(300).optional().default(''),
-  price: z.coerce.number().min(0, 'Price cannot be negative').max(500000),
-  images: z.array(imageEntrySchema).max(10).optional().default([]),
-  sizes: z.array(z.string().trim().min(1).max(40)).max(20).optional().default(['Free Size']),
-  colours: z.array(z.string().trim().min(1).max(40)).max(20).optional().default([]),
-  stockStatus: z.enum(['in_stock', 'low_stock', 'out_of_stock']).optional().default('in_stock'),
-  stockQty: z.coerce.number().int().min(0).max(10000).optional().default(10),
-  stitchingAvailable: z.boolean().optional().default(false),
-  stitchingCharge: z.coerce.number().min(0).max(100000).optional().default(0),
-  stitchingStyles: z.array(z.string().trim().min(1).max(80)).max(20).optional().default([]),
-  isNewArrival: z.boolean().optional().default(false),
-  isSample: z.boolean().optional().default(false),
-  isActive: z.boolean().optional().default(true),
-});
+export const productSchema = z
+  .object({
+    title: z.string().trim().min(2, 'Product title is required').max(140),
+    productCode: z.string().trim().min(2, 'Product code is required').max(40),
+    category: z.string().trim().min(1, 'Category is required'),
+    description: z.string().trim().max(2000).optional().default(''),
+    fabricDetails: z.string().trim().max(300).optional().default(''),
+    price: z.coerce.number().min(0, 'Price cannot be negative').max(500000),
+    originalPrice: z
+      .preprocess(
+        (v) => (v === '' || v === null || v === undefined ? 0 : v),
+        z.coerce.number().min(0, 'Original price cannot be negative').max(500000)
+      )
+      .optional()
+      .default(0),
+    images: z.array(imageEntrySchema).max(10).optional().default([]),
+    sizes: z.array(z.string().trim().min(1).max(40)).max(20).optional().default(['Free Size']),
+    colours: z.array(z.string().trim().min(1).max(40)).max(20).optional().default([]),
+    stockStatus: z.enum(['in_stock', 'low_stock', 'out_of_stock']).optional().default('in_stock'),
+    stockQty: z.coerce.number().int().min(0).max(10000).optional().default(10),
+    stitchingAvailable: z.boolean().optional().default(false),
+    stitchingCharge: z.coerce.number().min(0).max(100000).optional().default(0),
+    stitchingStyles: z.array(z.string().trim().min(1).max(80)).max(20).optional().default([]),
+    isNewArrival: z.boolean().optional().default(false),
+    isSample: z.boolean().optional().default(false),
+    isActive: z.boolean().optional().default(true),
+  })
+  .refine((data) => !data.originalPrice || data.originalPrice >= data.price, {
+    message: 'Original price must be greater than or equal to discount/selling price',
+    path: ['originalPrice'],
+  });
 
 export const serviceSchema = z.object({
   name: z.string().trim().min(2, 'Service name is required').max(100),
