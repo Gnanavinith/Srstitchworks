@@ -6,7 +6,8 @@ import { BUSINESS_CONFIG, buildWhatsAppUrl, formatINR } from '../config/business
 import { useCustomerAuth } from '../context/CustomerAuthContext.jsx';
 import { ServiceGridSkeleton } from '../components/Skeletons.jsx';
 import { FaqSection, TAILORING_FAQS } from '../components/FaqSection.jsx';
-import { buildFaqJsonLd } from '../config/seoSchemas.js';
+import { STATIC_PAGE_SEO } from '../config/seoConfig.js';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from '../config/seoSchemas.js';
 import { SEO } from '../components/SEO.jsx';
 
 export function TailoringPage() {
@@ -116,14 +117,20 @@ export function TailoringPage() {
   return (
     <div className="container-x section space-y-12">
       <SEO
-        title="Ladies Tailor & Blouse Stitching Coimbatore | SR"
-        description="Custom chudithar, pattern & designer blouse, pattu pavadai, and school uniform stitching in Coimbatore. Enquiries from Tiruppur & nearby."
+        title={STATIC_PAGE_SEO.tailoring.title}
+        description={STATIC_PAGE_SEO.tailoring.description}
         canonicalPath="/tailoring"
-        jsonLd={buildFaqJsonLd(TAILORING_FAQS)}
+        jsonLd={[
+          buildFaqJsonLd(TAILORING_FAQS),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Tailoring', path: '/tailoring' },
+          ]),
+        ]}
       />
 
       <div className="max-w-2xl space-y-3">
-        <h1>Boutique Tailoring Services</h1>
+        <h1>{STATIC_PAGE_SEO.tailoring.h1}</h1>
         <p className="text-muted">
           Choose a stitching service below to prefill your enquiry. Every request is saved to our
           studio queue and opens WhatsApp so we can confirm final measurements and fabric details.

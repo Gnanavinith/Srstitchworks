@@ -311,7 +311,7 @@ export function CartPage() {
                     className="input text-sm"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Message or delivery note for the store (optional)"
+                    placeholder="Message or stitching note for the store (optional)"
                   />
                   <button
                     type="submit"

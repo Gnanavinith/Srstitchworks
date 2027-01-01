@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { formatINR, getDiscountInfo } from '../config/business.js';
 import { assetUrl, optimizeCloudinaryUrl } from '../config/cloudinaryAssets.js';
+import { buildProductAlt } from '../config/seoConfig.js';
 import { ImageWithSkeleton } from './Skeletons.jsx';
 
 export function ProductCard({ product }) {
@@ -14,7 +15,7 @@ export function ProductCard({ product }) {
       <div className="product-media relative">
         <ImageWithSkeleton
           src={mainImage}
-          alt={`${product.title} — ${product.category?.name || 'SR Stitch Works'} (${product.productCode})`}
+          alt={buildProductAlt(product)}
           containerClassName="h-full w-full"
           className="h-full w-full object-cover"
         />

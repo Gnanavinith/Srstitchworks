@@ -7,6 +7,8 @@ import { ProductCard } from '../components/ProductCard.jsx';
 import { ProductCardSkeleton, ProductGridSkeleton } from '../components/Skeletons.jsx';
 import { ChipScrollRow } from '../components/ChipScrollRow.jsx';
 import { SEO } from '../components/SEO.jsx';
+import { STATIC_PAGE_SEO, getCategorySeo } from '../config/seoConfig.js';
+import { buildBreadcrumbJsonLd } from '../config/seoSchemas.js';
 
 const SIZE_OPTIONS = ['all', 'Free Size', 'Unstitched', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
 
@@ -16,71 +18,6 @@ const PRICE_RANGES = [
   { id: '750-2000', label: '₹750 – ₹2,000', min: '750', max: '2000' },
   { id: 'above-2000', label: '₹2,000+', min: '2000', max: '' },
 ];
-
-const DEFAULT_SHOP_TITLE = 'Boutique Shop';
-const DEFAULT_SHOP_SEO_TITLE = 'Boutique Shop | Sarees, Chudithar & Nighties | SR';
-const DEFAULT_SHOP_DESC =
-  'Explore sarees, unstitched chudithar & blouse materials (with optional custom stitching), comfortable frog-model & 3XL–5XL nighties, and everyday cotton innerwear.';
-const DEFAULT_SHOP_META_DESC =
-  'Shop sarees, chudithar material, blouse pieces, frog-model & 3XL–5XL nighties at SR Stitch Works Coimbatore. Order via WhatsApp.';
-
-const CATEGORY_FALLBACKS = {
-  sarees: {
-    name: 'Sarees',
-    seoTitle: 'Saree Shop in Coimbatore | SR Stitch Works',
-    seoDescription:
-      'Shop silk & silk-cotton sarees in Coimbatore with optional blouse stitching. Enquiries welcome from Salem & Sathyamangalam via WhatsApp.',
-    description:
-      'Handpicked silk, soft silk-cotton, and festive drapes curated in Coimbatore with optional blouse stitching.',
-  },
-  'chudithar-material': {
-    name: 'Chudithar Material',
-    seoTitle: 'Chudithar Material Coimbatore | SR Stitch Works',
-    seoDescription:
-      'Unstitched chudithar material in Coimbatore with custom stitching option. Enquiries welcome from Salem, Tiruppur & Sathyamangalam.',
-    description:
-      'Breathable cotton, silk-cotton, and embroidered unstitched sets with dupatta — ready to tailor to your fit.',
-  },
-  'designer-blouse-material': {
-    name: 'Designer Blouse Material',
-    seoTitle: 'Designer Blouse Material Coimbatore | SR Stitch',
-    seoDescription:
-      'Zari & brocade blouse material in Coimbatore with custom stitching. Enquiries welcome from Salem & Sathyamangalam on WhatsApp.',
-    description:
-      'Rich brocade, zari woven, and patterned blouse fabrics paired with custom boutique tailoring.',
-  },
-  nighties: {
-    name: 'Nighties',
-    seoTitle: '3XL 4XL 5XL & Frog Nighties Coimbatore | SR Stitch',
-    seoDescription:
-      'Pure cotton frog-model and 3XL, 4XL, 5XL plus-size nighties in Coimbatore. Enquire from Tiruppur, Salem & Sathyamangalam on WhatsApp.',
-    description:
-      'Pure cotton everyday comfort including frog-model pleated nighties and extended 3XL, 4XL & 5XL sizes.',
-  },
-  'frock-nighties': {
-    name: 'Frock Nighties',
-    seoTitle: 'Cotton Frock Nighties Coimbatore | SR Stitch Works',
-    seoDescription:
-      'Shop breathable pure cotton frock-model pleated nighties in XL and XXL at SR Stitch Works Coimbatore. Order via WhatsApp.',
-    description:
-      'Breezy front-pleated pure cotton frock-model nighties in vibrant floral and ikat prints.',
-  },
-  'designer-nighties': {
-    name: 'Designer Nighties',
-    seoTitle: 'Designer Cotton Nighties 5XL Coimbatore | SR Stitch',
-    seoDescription:
-      'Shop designer yoke and motif-patch pure cotton nighties up to 5XL at SR Stitch Works Coimbatore. Order directly on WhatsApp.',
-    description:
-      'Embroidered yoke, floral patch, and motif cotton nighties tailored for generous all-day comfort.',
-  },
-  panties: {
-    name: 'Panties',
-    seoTitle: 'Cotton Women’s Panties Coimbatore | SR Stitch',
-    seoDescription:
-      'Soft combed cotton everyday women’s panties at SR Stitch Works in Coimbatore. Confirm sizes and colours directly on WhatsApp.',
-    description: 'Soft combed cotton everyday innerwear multipacks in gentle breathable fabrics.',
-  },
-};
 
 export function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -313,29 +250,45 @@ export function ShopPage() {
   const hasFilters =
     activeCategory !== 'all' || activeSize !== 'all' || activePriceId !== 'all' || Boolean(initialQuery);
 
-  const categoryFallback =
-    activeCategory !== 'all' ? CATEGORY_FALLBACKS[activeCategory] : null;
+  const categorySeo = activeCategory !== 'all' ? getCategorySeo(activeCategory) : null;
   const activeCategoryDoc =
     activeCategory !== 'all'
-      ? categories.find((cat) => cat.slug === activeCategory) || categoryFallback
+      ? categories.find((cat) => cat.slug === activeCategory) || null
       : null;
 
-  const pageTitle = activeCategoryDoc?.name || DEFAULT_SHOP_TITLE;
-  const pageDescription = activeCategoryDoc?.description || DEFAULT_SHOP_DESC;
+  const pageTitle = categorySeo?.h1 || activeCategoryDoc?.name || STATIC_PAGE_SEO.shop.h1;
+  const pageDescription =
+    categorySeo?.intro || activeCategoryDoc?.description || STATIC_PAGE_SEO.shop.intro;
   const seoTitle =
-    activeCategoryDoc
-      ? categoryFallback?.seoTitle || `${activeCategoryDoc.name} in Coimbatore | SR Stitch Works`
-      : DEFAULT_SHOP_SEO_TITLE;
+    categorySeo?.title ||
+    (activeCategoryDoc ? `${activeCategoryDoc.name} | SR Stitch Works` : STATIC_PAGE_SEO.shop.title);
   const seoDescription =
-    activeCategoryDoc
-      ? categoryFallback?.seoDescription || activeCategoryDoc.description || DEFAULT_SHOP_META_DESC
-      : DEFAULT_SHOP_META_DESC;
+    categorySeo?.description ||
+    activeCategoryDoc?.description ||
+    STATIC_PAGE_SEO.shop.description;
   const canonicalPath =
     activeCategory !== 'all' ? `/shop?category=${activeCategory}` : '/shop';
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(
+    activeCategory !== 'all'
+      ? [
+          { name: 'Home', path: '/' },
+          { name: 'Shop', path: '/shop' },
+          { name: pageTitle, path: canonicalPath },
+        ]
+      : [
+          { name: 'Home', path: '/' },
+          { name: 'Shop', path: '/shop' },
+        ]
+  );
 
   return (
     <div className="container-x pb-8 md:pb-10">
-      <SEO title={seoTitle} description={seoDescription} canonicalPath={canonicalPath} />
+      <SEO
+        title={seoTitle}
+        description={seoDescription}
+        canonicalPath={canonicalPath}
+        jsonLd={breadcrumbJsonLd}
+      />
 
       {/* Heading: compact with item count on mobile, unchanged on desktop */}
       <div className="pt-3 pb-2 md:pt-6 md:pb-4">

@@ -5,7 +5,8 @@ import { MapPin, Phone, WhatsappLogo, ArrowRight, Scissors } from '@phosphor-ico
 import { apiRequest } from '../lib/api.js';
 import { BUSINESS_CONFIG, buildWhatsAppUrl, formatINR } from '../config/business.js';
 import { assetUrl } from '../config/cloudinaryAssets.js';
-import { buildClothingStoreJsonLd, buildFaqJsonLd } from '../config/seoSchemas.js';
+import { STATIC_PAGE_SEO } from '../config/seoConfig.js';
+import { buildBreadcrumbJsonLd, buildClothingStoreJsonLd, buildFaqJsonLd } from '../config/seoSchemas.js';
 import Hero from '../components/Hero.jsx';
 import { CategoryRow } from '../components/CategoryRow.jsx';
 import { FaqSection, HOME_FAQS } from '../components/FaqSection.jsx';
@@ -19,11 +20,11 @@ import {
 import { SEO } from '../components/SEO.jsx';
 
 const CATEGORY_SHOWCASE_ROWS = [
-  { slug: 'sarees', title: 'Sarees', subtitle: 'Festive drapes & soft everyday cotton-silks' },
-  { slug: 'nighties', title: 'Nighties', subtitle: 'Breathable combed cotton up to 5XL', tinted: true },
-  { slug: 'frock-nighties', title: 'Frock Nighties', subtitle: 'Front-pleated breezy cotton comfort' },
-  { slug: 'designer-nighties', title: 'Designer Nighties', subtitle: 'Embroidered yoke & motif styles', tinted: true },
-  { slug: 'panties', title: 'Panties', subtitle: 'Soft everyday combed cotton essentials' },
+  { slug: 'sarees', title: 'Sarees', subtitle: 'Chettinad cotton, mulmul, tissue kora silk & soft silk drapes' },
+  { slug: 'nighties', title: 'Nighties', subtitle: 'Comfortable cotton & plus-size 3XL–5XL styles', tinted: true },
+  { slug: 'frock-nighties', title: 'Frock Nighties', subtitle: 'Front-pleated breezy frock-model comfort' },
+  { slug: 'designer-nighties', title: 'Designer Nighties', subtitle: 'Embroidered yoke & contrast motif styles', tinted: true },
+  { slug: 'panties', title: 'Panties', subtitle: 'Everyday floral, high-waist & seamless fits' },
 ];
 
 export function HomePage() {
@@ -66,10 +67,14 @@ export function HomePage() {
   return (
     <>
       <SEO
-        title="SR Stitch Works | Saree & Ladies Tailor in Coimbatore"
-        description="Saree shop & ladies tailor in Coimbatore for chudithar material, designer blouse stitching & 3XL–5XL nighties. Enquiries welcome from Salem & nearby."
+        title={STATIC_PAGE_SEO.home.title}
+        description={STATIC_PAGE_SEO.home.description}
         canonicalPath="/"
-        jsonLd={[buildClothingStoreJsonLd(), buildFaqJsonLd(HOME_FAQS)]}
+        jsonLd={[
+          buildClothingStoreJsonLd(),
+          buildFaqJsonLd(HOME_FAQS),
+          buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }]),
+        ]}
       />
 
       {/* 1. Boutique Hero */}
@@ -110,7 +115,7 @@ export function HomePage() {
                     <div className="product-media rounded-sm">
                       <ImageWithSkeleton
                         src={cat.image || assetUrl('/images/prod-saree-maroon.jpg')}
-                        alt={`${cat.name} collection at SR Stitch Works Coimbatore`}
+                        alt={`${cat.name} collection in Coimbatore — SR Stitch Works`}
                         containerClassName="h-full w-full"
                         className="h-full w-full object-cover"
                       />
@@ -134,7 +139,7 @@ export function HomePage() {
               <div>
                 <h2>New Arrivals</h2>
                 <p className="text-muted mt-2">
-                  Freshly added sarees, cotton nighties, and boutique favourites in Coimbatore.
+                  Freshly added sarees, chudithar sets, nighties, and boutique favourites in Coimbatore.
                 </p>
               </div>
               <Link to="/shop" className="btn btn-outline !min-h-10 !px-5 text-sm">

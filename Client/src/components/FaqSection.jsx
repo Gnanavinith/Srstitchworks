@@ -16,7 +16,7 @@ export const HOME_FAQS = [
   {
     question: 'Do you stock frog-model and 3XL, 4XL, 5XL plus-size nighties?',
     answer:
-      'Yes. We carry breathable pure cotton frog-model nighties as well as comfortable 3XL, 4XL, and 5XL nighties (பெரிய அளவு நைட்டி). Customers from Coimbatore, Tiruppur, Salem, and Sathyamangalam can check available prints and sizes on WhatsApp.',
+      'Yes. We carry breathable cotton frog-model nighties as well as comfortable 3XL, 4XL, and 5XL nighties (பெரிய அளவு நைட்டி). Customers from Coimbatore, Tiruppur, Salem, and Sathyamangalam can check available prints and sizes on WhatsApp.',
   },
   {
     question: 'Can I give a sample garment instead of typing measurements?',
@@ -31,7 +31,7 @@ export const HOME_FAQS = [
   {
     question: 'How do I confirm my order without online payment?',
     answer:
-      'Add your items to the cart and click “Order on WhatsApp” to send your product codes, sizes, colours, and stitching preferences to +91 95147 21664. Stock, final stitching rate, and pickup or dispatch options are confirmed directly in chat.',
+      'Add your items to the cart and click “Order on WhatsApp” to send your product codes, sizes, colours, and stitching preferences to +91 95147 21664. Stock availability, final stitching rate, and shop collection details are confirmed directly in chat.',
   },
 ];
 

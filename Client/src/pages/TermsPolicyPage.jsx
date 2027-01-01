@@ -1,14 +1,21 @@
 import { Link } from 'react-router-dom';
 import { WhatsappLogo, ShieldCheck, FileText } from '@phosphor-icons/react';
 import { BUSINESS_CONFIG, buildWhatsAppUrl } from '../config/business.js';
+import { STATIC_PAGE_SEO } from '../config/seoConfig.js';
+import { buildBreadcrumbJsonLd } from '../config/seoSchemas.js';
 import { SEO } from '../components/SEO.jsx';
 
 export function TermsPolicyPage() {
   return (
     <div className="container-x section space-y-10 max-w-4xl">
       <SEO
-        title="Terms & Privacy Policy"
-        description="Read the Terms of Service and Privacy Policy for SR Stitch Works, Coimbatore — WhatsApp order confirmation, tailoring measurements, and customer data care."
+        title={STATIC_PAGE_SEO.terms.title}
+        description={STATIC_PAGE_SEO.terms.description}
+        canonicalPath="/terms"
+        jsonLd={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Terms & Privacy Policy', path: '/terms' },
+        ])}
       />
 
       <div className="space-y-3">

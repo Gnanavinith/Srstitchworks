@@ -213,7 +213,7 @@ export function AdminCatalogPage() {
 
   return (
     <div className="space-y-6">
-      <SEO title="Categories & Tailoring Services" />
+      <SEO title="Categories & Tailoring Services" noIndex />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl text-wine">Categories &amp; Tailoring Services</h1>

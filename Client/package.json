@@ -8,6 +8,7 @@
     "generate-seo": "node scripts/generate-seo.mjs",
     "prebuild": "node scripts/generate-seo.mjs",
     "build": "vite build",
+    "postbuild": "node scripts/postbuild-seo.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

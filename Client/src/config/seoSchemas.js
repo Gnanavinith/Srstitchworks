@@ -1,80 +1,90 @@
-import { BUSINESS_CONFIG } from './business.js';
+import { AREA_SERVED, SHOP_DETAILS, SITE_URL } from './seoConfig.js';
 
-export function getSiteUrl() {
-  const envUrl = import.meta.env.VITE_SITE_URL;
-  if (envUrl) return envUrl.replace(/\/+$/, '');
-  if (typeof window !== 'undefined') return window.location.origin;
-  return 'https://srstitchworks.in';
-}
-
-export function buildClothingStoreJsonLd() {
-  const siteUrl = getSiteUrl();
-
-  // TODO: Add verified streetAddress and postalCode once finalized.
-  // TODO: Add verified openingHoursSpecification once shop hours are finalized.
+export function buildClothingStoreJsonLd(siteUrl = SITE_URL) {
+  const origin = siteUrl.replace(/\/$/, '');
   return {
     '@context': 'https://schema.org',
     '@type': 'ClothingStore',
-    name: BUSINESS_CONFIG.shopName,
-    url: siteUrl,
-    telephone: BUSINESS_CONFIG.whatsappDisplay,
-    hasMap: BUSINESS_CONFIG.mapsUrl,
-    image: `${siteUrl}/sr-brand-kit/logo-1024.png`,
-    priceRange: '₹₹',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Coimbatore',
-      addressRegion: 'TN',
-      addressCountry: 'IN',
-    },
-    areaServed: [
-      { '@type': 'City', name: 'Coimbatore' },
-      { '@type': 'City', name: 'Salem' },
-      { '@type': 'City', name: 'Tiruppur' },
-      { '@type': 'City', name: 'Sathyamangalam' },
-    ],
-    sameAs: [BUSINESS_CONFIG.mapsUrl],
+    name: SHOP_DETAILS.name,
+    url: origin,
+    telephone: SHOP_DETAILS.telephone,
+    hasMap: SHOP_DETAILS.hasMap,
+    image: `${origin}${SHOP_DETAILS.defaultImage}`,
+    priceRange: SHOP_DETAILS.priceRange,
+    areaServed: AREA_SERVED.map((city) => ({ '@type': 'City', name: city })),
+    sameAs: [`https://wa.me/${SHOP_DETAILS.whatsappNumber}`],
   };
 }
 
-export function buildProductJsonLd(product) {
-  if (!product) return null;
-  const siteUrl = getSiteUrl();
+export function buildBreadcrumbJsonLd(items = [], siteUrl = SITE_URL) {
+  const origin = siteUrl.replace(/\/$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => {
+      const path = item.path ? (item.path.startsWith('/') ? item.path : `/${item.path}`) : '/';
+      return {
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name,
+        item: `${origin}${path === '/' ? '/' : path}`,
+      };
+    }),
+  };
+}
 
+export function buildProductJsonLd(product, siteUrl = SITE_URL) {
+  if (!product) return null;
+  const origin = siteUrl.replace(/\/$/, '');
   const images = (product.images || [])
-    .map((img) => {
-      if (!img?.url) return '';
-      return img.url.startsWith('http') ? img.url : `${siteUrl}${img.url}`;
-    })
-    .filter(Boolean);
+    .map((img) => img.url)
+    .filter(Boolean)
+    .map((url) => (url.startsWith('http') ? url : `${origin}${url.startsWith('/') ? url : `/${url}`}`));
+
+  const availabilityMap = {
+    in_stock: 'https://schema.org/InStock',
+    low_stock: 'https://schema.org/LimitedAvailability',
+    out_of_stock: 'https://schema.org/OutOfStock',
+  };
 
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.title,
     sku: product.productCode,
-    url: `${siteUrl}/product/${product.slug}`,
+    mpn: product.productCode,
+    description:
+      product.description ||
+      product.fabricDetails ||
+      `${product.title}${product.category?.name ? ` (${product.category.name})` : ''} at ${SHOP_DETAILS.name}, Coimbatore.`,
+    category: product.category?.name || undefined,
+    image: images.length > 0 ? images : undefined,
+    brand: {
+      '@type': 'Brand',
+      name: SHOP_DETAILS.name,
+    },
     offers: {
       '@type': 'Offer',
+      url: `${origin}/product/${product.slug}`,
       priceCurrency: 'INR',
-      price: Number(product.price),
-      availability:
-        product.stockStatus === 'out_of_stock'
-          ? 'https://schema.org/OutOfStock'
-          : 'https://schema.org/InStock',
-      url: `${siteUrl}/product/${product.slug}`,
+      price: Number(product.price || 0),
+      availability: availabilityMap[product.stockStatus] || 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: {
+        '@type': 'Organization',
+        name: SHOP_DETAILS.name,
+      },
     },
   };
 
-  if (images.length > 0) schema.image = images;
-  if (product.description || product.fabricDetails) {
-    schema.description = product.description || product.fabricDetails;
+  if (product.fabricDetails) {
+    schema.material = product.fabricDetails;
   }
-  if (product.category?.name) {
-    schema.category = product.category.name;
-  }
-  if (product.colours?.length) {
+  if (Array.isArray(product.colours) && product.colours.length > 0) {
     schema.color = product.colours.join(', ');
+  }
+  if (Array.isArray(product.sizes) && product.sizes.length > 0) {
+    schema.size = product.sizes.join(', ');
   }
 
   return schema;
@@ -86,10 +96,10 @@ export function buildFaqJsonLd(faqs) {
     '@type': 'FAQPage',
     mainEntity: faqs.map((item) => ({
       '@type': 'Question',
-      name: item.question,
+      name: item.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: item.answer,
+        text: item.a,
       },
     })),
   };

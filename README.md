@@ -148,7 +148,7 @@ npm run dev         # Starts Vite dev server on http://localhost:5173
 
 ---
 
-## Deployment (Backend on Render + Frontend on Netlify)
+## Deployment (Backend on Render + Frontend on Vercel)
 
 ### 1. Database (MongoDB Atlas)
 1. Create a free MongoDB Atlas cluster and database user.
@@ -166,22 +166,21 @@ A root [render.yaml](render.yaml) Blueprint is included for one-click setup, or 
   - `MONGODB_URI` — your MongoDB Atlas URI
   - `JWT_SECRET` — strong random 32+ char secret
   - `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`
-  - `CLIENT_URL` — your Netlify URL (e.g. `https://srstitchworks.netlify.app`, comma-separate if adding a custom domain)
+  - `CLIENT_URL` — your Vercel URL (e.g. `https://srstitchworks.in`, comma-separate preview domains if needed)
   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
   - `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER`, `SMTP_PASS`, `ADMIN_RECEIVE_EMAIL`
   - `WHATSAPP_NUMBER=919514721664`, `WHATSAPP_DISPLAY=+91 95147 21664`, `MAPS_URL=https://maps.app.goo.gl/ovrNU8TDhHYJjx8FA`
 - After first deploy, open Render **Shell** and run `npm run seed` once to populate the 5 categories, 6 tailoring services, and 8 sample products.
 
-### 3. Frontend on Netlify (`/Client`)
-A root [netlify.toml](netlify.toml) and [Client/public/_redirects](Client/public/_redirects) are included for automatic build settings and React Router SPA fallback:
-- **Base directory**: `Client`
-- **Build command**: `npm run build`
-- **Publish directory**: `Client/dist` (or `dist` when base is `Client`)
+### 3. Frontend on Vercel (`/Client` or Repo Root)
+Both root [vercel.json](vercel.json) and [Client/vercel.json](Client/vercel.json) configure SPA rewrites, dynamic per-product SEO/Open Graph rendering via Vercel Serverless Functions ([api/seo.mjs](api/seo.mjs) / [Client/api/seo.mjs](Client/api/seo.mjs)), and `X-Robots-Tag` headers:
+- **Build command**: `cd Client && npm install && npm run build` (or `npm run build` if Root Directory is `Client`)
+- **Output directory**: `Client/dist` (or `dist` if Root Directory is `Client`)
 - **Environment Variables**:
   - `VITE_API_URL=https://<your-render-service>.onrender.com/api`
-  - `VITE_SITE_URL=https://<your-netlify-site>.netlify.app`
-  - `SITE_URL=https://<your-netlify-site>.netlify.app`
+  - `VITE_SITE_URL=https://srstitchworks.in`
+  - `SITE_URL=https://srstitchworks.in`
   - `VITE_WHATSAPP_NUMBER=919514721664`
   - `VITE_WHATSAPP_DISPLAY=+91 95147 21664`
   - `VITE_MAPS_URL=https://maps.app.goo.gl/ovrNU8TDhHYJjx8FA`
-- Re-trigger a Netlify deploy after setting `VITE_API_URL` and `SITE_URL` so `prebuild` generates `sitemap.xml` and `robots.txt` with your live domain and product URLs.
+- Re-trigger a Vercel deploy after setting `VITE_API_URL` and `SITE_URL` so `prebuild` generates `sitemap.xml` (including product `<image:image>` entries) and `robots.txt`, and `postbuild` syncs the built HTML template for `/api/seo`.

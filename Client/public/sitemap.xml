@@ -1,283 +1,1091 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://srstitchworks.in/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://srstitchworks.in/shop</loc>
-    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://srstitchworks.in/shop?category=sarees</loc>
-    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srstitchworks.in/shop?category=chudithar-material</loc>
-    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srstitchworks.in/shop?category=designer-blouse-material</loc>
-    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srstitchworks.in/shop?category=nighties</loc>
-    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/shop?category=frock-nighties</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/shop?category=designer-nighties</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srstitchworks.in/shop?category=panties</loc>
-    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srstitchworks.in/tailoring</loc>
-    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://srstitchworks.in/contact</loc>
-    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srstitchworks.in/terms</loc>
-    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/brown-multicolour-flower-print-cotton-frock-nighty-xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792937/sr-stitch-works/products/y1k3rcojbdal6rkwrngp.webp</image:loc>
+      <image:title>Brown Multicolour Flower Print Cotton Frock Nighty – XL (SR-FRN-006)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/rust-red-floral-bunch-print-cotton-frock-nighty-xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792867/sr-stitch-works/products/luojhdpdi2jcsastmj5k.webp</image:loc>
+      <image:title>Rust Red Floral Bunch Print Cotton Frock Nighty – XL (SR-FRN-005)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/magenta-white-flower-print-cotton-frock-nighty-xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792791/sr-stitch-works/products/s0qphgp4sjipjgmqhkve.webp</image:loc>
+      <image:title>Magenta White Flower Print Cotton Frock Nighty – XL (SR-FRN-004)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/green-designer-motif-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792676/sr-stitch-works/products/srbsuusvmhzxq5kedbif.webp</image:loc>
+      <image:title>Green Designer Motif Cotton Nighty – 5XL (SR-NTY-062)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/red-mustard-designer-motif-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792604/sr-stitch-works/products/byfcajtmqkww91flblml.webp</image:loc>
+      <image:title>Red Mustard Designer Motif Cotton Nighty – 5XL (SR-NTY-061)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/crimson-designer-rose-patch-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792549/sr-stitch-works/products/yrafqrcgxzgdmkzvbras.webp</image:loc>
+      <image:title>Crimson Designer Rose Patch Cotton Nighty – 5XL (SR-NTY-060)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/navy-designer-flower-patch-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792499/sr-stitch-works/products/ytmqonceb22ubnctissi.webp</image:loc>
+      <image:title>Navy Designer Flower Patch Cotton Nighty – 5XL (SR-NTY-059)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/dark-brown-designer-yoke-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792422/sr-stitch-works/products/dfoj2axywyyrhfuopaep.webp</image:loc>
+      <image:title>Dark Brown Designer Yoke Cotton Nighty – 5XL (SR-NTY-058)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/purple-designer-yoke-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792376/sr-stitch-works/products/lys4of2qdor2k1akk3bp.webp</image:loc>
+      <image:title>Purple Designer Yoke Cotton Nighty – 5XL (SR-NTY-057)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/maroon-designer-paisley-patch-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792332/sr-stitch-works/products/wedppsfexytik2k1654o.webp</image:loc>
+      <image:title>Maroon Designer Paisley Patch Cotton Nighty – 5XL (SR-NTY-056)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/olive-green-designer-flower-patch-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792272/sr-stitch-works/products/xwpat4esvggdtyknc20k.webp</image:loc>
+      <image:title>Olive Green Designer Flower Patch Cotton Nighty – 5XL (SR-NTY-055)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/teal-blue-designer-yoke-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792229/sr-stitch-works/products/eayay6rzxht5p7ohsbhf.webp</image:loc>
+      <image:title>Teal Blue Designer Yoke Cotton Nighty – 5XL (SR-NTY-054)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/red-designer-yoke-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792182/sr-stitch-works/products/thhqx9a7gqytxoq4hyeo.webp</image:loc>
+      <image:title>Red Designer Yoke Cotton Nighty – 5XL (SR-NTY-053)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/red-pink-small-paisley-print-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792058/sr-stitch-works/products/linhfcl1qxlc7vq06uak.webp</image:loc>
+      <image:title>Red Pink Small Paisley Print Cotton Nighty – 5XL (SR-NTY-052)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/green-small-paisley-print-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798792003/sr-stitch-works/products/oqhvu9y4chilssts0tpu.webp</image:loc>
+      <image:title>Green Small Paisley Print Cotton Nighty – 5XL (SR-NTY-051)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/black-blue-rose-print-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791927/sr-stitch-works/products/prgedpjwjqffpv2zqucl.webp</image:loc>
+      <image:title>Black Blue Rose Print Cotton Nighty – 5XL (SR-NTY-050)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/royal-blue-paisley-print-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791872/sr-stitch-works/products/qa2rr7ayhwrrqfov3vkl.webp</image:loc>
+      <image:title>Royal Blue Paisley Print Cotton Nighty – 5XL (SR-NTY-049)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/red-floral-vine-print-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791820/sr-stitch-works/products/lit9dyncqwahoyljyndg.webp</image:loc>
+      <image:title>Red Floral Vine Print Cotton Nighty – 5XL (SR-NTY-048)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/maroon-paisley-print-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791768/sr-stitch-works/products/fk8vkc62cise8gfwgig2.webp</image:loc>
+      <image:title>Maroon Paisley Print Cotton Nighty – 5XL (SR-NTY-047)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/dark-green-pink-rose-print-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791707/sr-stitch-works/products/vmbvsxx85u6kj3cjwar2.webp</image:loc>
+      <image:title>Dark Green Pink Rose Print Cotton Nighty – 5XL (SR-NTY-046)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/navy-folk-art-print-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791655/sr-stitch-works/products/irf8h9qgg3jkzcyqqqo4.webp</image:loc>
+      <image:title>Navy Folk Art Print Cotton Nighty – 5XL (SR-NTY-045)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/wine-brown-folk-art-print-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791605/sr-stitch-works/products/e8xxve2hp4rpwbt9kklx.webp</image:loc>
+      <image:title>Wine Brown Folk Art Print Cotton Nighty – 5XL (SR-NTY-044)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/olive-green-folk-art-print-cotton-nighty-5xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791556/sr-stitch-works/products/jv2irmlzc9fgbsd2dpxd.webp</image:loc>
+      <image:title>Olive Green Folk Art Print Cotton Nighty – 5XL (SR-NTY-043)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/thavam-maroon-paisley-cotton-nighty-with-side-pocket-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791270/sr-stitch-works/products/siakzlm1xo05zrjidjmr.webp</image:loc>
+      <image:title>Thavam Maroon Paisley Cotton Nighty with Side Pocket – 3XL (SR-NTY-042)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/thavam-maroon-floral-cotton-nighty-with-side-pocket-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791225/sr-stitch-works/products/ipa8fixrppypheedcdx4.webp</image:loc>
+      <image:title>Thavam Maroon Floral Cotton Nighty with Side Pocket – 3XL (SR-NTY-041)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/thavam-mustard-brown-flower-print-cotton-nighty-with-side-pocket-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791177/sr-stitch-works/products/fsonn4m0bzmrgkerzrju.webp</image:loc>
+      <image:title>Thavam Mustard Brown Flower Print Cotton Nighty with Side Pocket – 3XL (SR-NTY-040)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/thavam-olive-green-floral-cotton-nighty-with-side-pocket-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791127/sr-stitch-works/products/cmpsrho8lk1na8u71wot.webp</image:loc>
+      <image:title>Thavam Olive Green Floral Cotton Nighty with Side Pocket – 3XL (SR-NTY-039)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/thavam-dark-brown-floral-cotton-nighty-with-side-pocket-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798791054/sr-stitch-works/products/mrqpzcfeimlvdopfwfoa.webp</image:loc>
+      <image:title>Thavam Dark Brown Floral Cotton Nighty with Side Pocket – 3XL (SR-NTY-038)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/mustard-brown-pleated-patch-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790933/sr-stitch-works/products/oyobbrlguvfy26milsx8.webp</image:loc>
+      <image:title>Mustard Brown Pleated Patch Print Cotton Nighty – 3XL (SR-NTY-037)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/teal-green-pleated-patch-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790888/sr-stitch-works/products/ucyxpaymrjffzemhvvgf.webp</image:loc>
+      <image:title>Teal Green Pleated Patch Print Cotton Nighty – 3XL (SR-NTY-036)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/maroon-green-patchwork-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790820/sr-stitch-works/products/ra6ekpc8kl0odmjb2oy9.webp</image:loc>
+      <image:title>Maroon Green Patchwork Print Cotton Nighty – 3XL (SR-NTY-035)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/brick-pink-tribal-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790766/sr-stitch-works/products/zeslc4ztrrohqhyfohag.webp</image:loc>
+      <image:title>Brick Pink Tribal Print Cotton Nighty – 3XL (SR-NTY-034)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/navy-blue-leaf-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790709/sr-stitch-works/products/ukyiibujiym88ter7upf.webp</image:loc>
+      <image:title>Navy Blue Leaf Print Cotton Nighty – 3XL (SR-NTY-033)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/crimson-pleated-floral-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790600/sr-stitch-works/products/cdbxgpvxk0kngeh3js4h.webp</image:loc>
+      <image:title>Crimson Pleated Floral Print Cotton Nighty – 3XL (SR-NTY-032)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/dark-maroon-pleated-floral-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790349/sr-stitch-works/products/sjik28xwip5e1qxeybtr.webp</image:loc>
+      <image:title>Dark Maroon Pleated Floral Print Cotton Nighty – 3XL (SR-NTY-031)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/rust-pink-pleated-circle-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790262/sr-stitch-works/products/zxsphrrfnb3ztkwoxcno.webp</image:loc>
+      <image:title>Rust Pink Pleated Circle Print Cotton Nighty – 3XL (SR-NTY-030)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/dark-green-pleated-tie-dye-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790201/sr-stitch-works/products/mpnhly9vygzjgsp1umos.webp</image:loc>
+      <image:title>Dark Green Pleated Tie-Dye Cotton Nighty – 3XL (SR-NTY-029)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/olive-patchwork-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790155/sr-stitch-works/products/ifylnarnro2gtmptgykt.webp</image:loc>
+      <image:title>Olive Patchwork Print Cotton Nighty – 3XL (SR-NTY-028)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/brown-pleated-floral-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790094/sr-stitch-works/products/yr5yznxstfsufof62ok2.webp</image:loc>
+      <image:title>Brown Pleated Floral Print Cotton Nighty – 3XL (SR-NTY-027)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/grey-pleated-blue-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790043/sr-stitch-works/products/inwnuusxybqeohs7b4sm.webp</image:loc>
+      <image:title>Grey Pleated Blue Print Cotton Nighty – 3XL (SR-NTY-026)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/olive-green-paisley-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798790000/sr-stitch-works/products/zdqyeniqgzmprnluuaep.webp</image:loc>
+      <image:title>Olive Green Paisley Print Cotton Nighty – 3XL (SR-NTY-025)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/khaki-brown-circle-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789949/sr-stitch-works/products/txbsmvfk0rodcqvi8p28.webp</image:loc>
+      <image:title>Khaki Brown Circle Print Cotton Nighty – 3XL (SR-NTY-024)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/brown-geometric-floral-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789862/sr-stitch-works/products/bwwox76hxdpflv9qtgxr.webp</image:loc>
+      <image:title>Brown Geometric Floral Print Cotton Nighty – 3XL (SR-NTY-023)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/dusty-pink-star-flower-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789774/sr-stitch-works/products/njwm9ksijxerkvasw0xb.webp</image:loc>
+      <image:title>Dusty Pink Star Flower Print Cotton Nighty – 3XL (SR-NTY-022)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/red-paisley-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789707/sr-stitch-works/products/ass2usjgosj8lst7yg6m.webp</image:loc>
+      <image:title>Red Paisley Print Cotton Nighty – 3XL (SR-NTY-021)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/blue-ikat-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789649/sr-stitch-works/products/mu7alv8xxs1kwirrii9k.webp</image:loc>
+      <image:title>Blue Ikat Print Cotton Nighty – 3XL (SR-NTY-020)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/blue-floral-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789595/sr-stitch-works/products/arl0homqkubu6ba8mggw.webp</image:loc>
+      <image:title>Blue Floral Print Cotton Nighty – 3XL (SR-NTY-019)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/beige-pink-leaf-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789525/sr-stitch-works/products/n9ipt0ph91qf33vmt8q6.webp</image:loc>
+      <image:title>Beige Pink Leaf Print Cotton Nighty – 3XL (SR-NTY-018)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/mustard-paisley-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789462/sr-stitch-works/products/m13wzm5zqqgbl3ylqaq0.webp</image:loc>
+      <image:title>Mustard Paisley Print Cotton Nighty – 3XL (SR-NTY-017)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/maroon-abstract-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789398/sr-stitch-works/products/iq43pssblsa4nreushiq.webp</image:loc>
+      <image:title>Maroon Abstract Print Cotton Nighty – 3XL (SR-NTY-016)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/navy-paisley-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789343/sr-stitch-works/products/wciidkvvfmhx36bodczq.webp</image:loc>
+      <image:title>Navy Paisley Print Cotton Nighty – 3XL (SR-NTY-015)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/plum-paisley-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789288/sr-stitch-works/products/h0m3updooqa7mnaoi8no.webp</image:loc>
+      <image:title>Plum Paisley Print Cotton Nighty – 3XL (SR-NTY-014)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/dark-green-floral-line-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798789183/sr-stitch-works/products/zxbuprlqqkqxjovu59gp.webp</image:loc>
+      <image:title>Dark Green Floral Line Print Cotton Nighty – 3XL (SR-NTY-013)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/kalash-jasmine-purple-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798788655/sr-stitch-works/products/vyucd3ng1lqacjkjevci.webp</image:loc>
+      <image:title>Kalash Jasmine Purple Print Cotton Nighty – 3XL (SR-NTY-012)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/kalash-jasmine-navy-brush-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798788605/sr-stitch-works/products/wv5kxntb6hwibudhs4zq.webp</image:loc>
+      <image:title>Kalash Jasmine Navy Brush Print Cotton Nighty – 3XL (SR-NTY-011)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/kalash-jasmine-brown-floral-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798788546/sr-stitch-works/products/xtvkjjnub7xfeqpiznqr.webp</image:loc>
+      <image:title>Kalash Jasmine Brown Floral Cotton Nighty – 3XL (SR-NTY-010)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/kalash-rose-red-floral-cotton-nighty-with-zip-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798788473/sr-stitch-works/products/hacj5h2kvmwhta2bn1gj.webp</image:loc>
+      <image:title>Kalash Rose Red Floral Cotton Nighty with Zip – 3XL (SR-NTY-009)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/royal-blue-floral-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798788352/sr-stitch-works/products/ngr06vk5ymc6pwfkoedm.webp</image:loc>
+      <image:title>Royal Blue Floral Print Cotton Nighty – 3XL (SR-NTY-008)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/sage-green-floral-print-cotton-nighty-3xl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798788291/sr-stitch-works/products/q9jvlicdxauu3godckkn.webp</image:loc>
+      <image:title>Sage Green Floral Print Cotton Nighty – 3XL (SR-NTY-007)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://srstitchworks.in/product/brown-block-print-cotton-frock-nighty-xxl</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798788059/sr-stitch-works/products/yy9l1azaxcdllktszeeu.webp</image:loc>
+      <image:title>Brown Block Print Cotton Frock Nighty – XXL (SR-FRN-003)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/dark-teal-ikat-print-cotton-frock-nighty-xxl</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798787982/sr-stitch-works/products/hemvbtoanoj6pscqdfut.webp</image:loc>
+      <image:title>Dark Teal Ikat Print Cotton Frock Nighty – XXL (SR-FRN-002)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/maroon-pink-floral-cotton-frock-nighty-xxl</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798787915/sr-stitch-works/products/urrcjxnsjcspfmembo1j.webp</image:loc>
+      <image:title>Maroon Pink Floral Cotton Frock Nighty – XXL (SR-FRN-001)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/navy-blue-motif-print-cotton-nighty-xxl</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798787850/sr-stitch-works/products/zmgmugokr4lsmzmilrsx.webp</image:loc>
+      <image:title>Navy Blue Motif Print Cotton Nighty – XXL (SR-NTY-006)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/indigo-blue-tie-dye-cotton-nighty-xxl</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798787644/sr-stitch-works/products/vftuvkzr6egrhan4rg30.webp</image:loc>
+      <image:title>Indigo Blue Tie-Dye Cotton Nighty – XXL (SR-NTY-005)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/olive-green-tie-dye-cotton-nighty-xxl</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798787579/sr-stitch-works/products/cvxzskbjjnkthd6tcjui.webp</image:loc>
+      <image:title>Olive Green Tie-Dye Cotton Nighty – XXL (SR-NTY-004)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/grey-navy-tie-dye-cotton-nighty-xxl</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798787529/sr-stitch-works/products/o1hfsb1vb9b4iu9sjlbl.webp</image:loc>
+      <image:title>Grey Navy Tie-Dye Cotton Nighty – XXL (SR-NTY-003)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/bottle-green-floral-print-cotton-nighty-xxl</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798787471/sr-stitch-works/products/nrguccstz094yph5qujt.webp</image:loc>
+      <image:title>Bottle Green Floral Print Cotton Nighty – XXL (SR-NTY-002)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/brown-circle-print-cotton-nighty-with-front-zip-xxl</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798787338/sr-stitch-works/products/tjv7iacavoq5t6qc8maa.webp</image:loc>
+      <image:title>Brown Circle Print Cotton Nighty with Front Zip – XXL (SR-NTY-001)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/sky-blue-printed-saree-with-zari-border-2</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798558933/sr-stitch-works/products/vrrime8p4j7lrkmobuoe.jpg</image:loc>
+      <image:title>Sky Blue Printed Saree with Zari Border (SR-SAR-26)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/brown-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798558820/sr-stitch-works/products/ya94cehcta9dvpljeayp.jpg</image:loc>
+      <image:title>Brown Saree (SR-SAR-25)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/white-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798558737/sr-stitch-works/products/lnsqsayckpuqvshabck5.jpg</image:loc>
+      <image:title>White Saree (SR-SAR-24)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/blue-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798558639/sr-stitch-works/products/fvyario9jmykv7lz1s8o.jpg</image:loc>
+      <image:title>Blue Saree (SR-SAR-23)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/rust-elampillai-cotton-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798558561/sr-stitch-works/products/q3hfztegubhcsqfs2kas.jpg</image:loc>
+      <image:title>Rust Elampillai Cotton Saree (SAR-SAR-22)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/green-floral-embroidered-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798558437/sr-stitch-works/products/hnwg22k6x3xvsqtss9aw.jpg</image:loc>
+      <image:title>Green Floral Embroidered Saree (SR-SAR-21)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/violet-and-teal-elampillai-cotton-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798558165/sr-stitch-works/products/dmryqazkhoiaeyqnngh9.jpg</image:loc>
+      <image:title>Violet and Teal Elampillai Cotton Saree (SR-SAR-19)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/violet-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798558052/sr-stitch-works/products/qlpzigbonwucrn2brejj.jpg</image:loc>
+      <image:title>violet Saree (SR-SAR-17)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/sky-blue-printed-saree-with-zari-border</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798557697/sr-stitch-works/products/schb7jzrxhlhmwseokjc.jpg</image:loc>
+      <image:title>Sky Blue Printed Saree with Zari Border (SR-SAR-17:)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/multicolour-checked-saree-with-tassels</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798557647/sr-stitch-works/products/bq8zorptnz9fohkpkpvt.jpg</image:loc>
+      <image:title>Multicolour Checked Saree with Tassels (SR-SAR-16)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/grey-and-wine-ikat-print-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798557493/sr-stitch-works/products/kkubcdi4ycr7w1jv597x.jpg</image:loc>
+      <image:title>Grey and Wine Ikat Print Saree (SR-SAR-15)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/beige-floral-saree-with-honeycomb-embroidery</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798557445/sr-stitch-works/products/epdg6m9ngojdnbywbazp.jpg</image:loc>
+      <image:title>Beige Floral Saree with Honeycomb Embroidery (SR-SAR-14)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/navy-blue-elampillai-cotton-sareenavy-blue-elampillai-cotton-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798557391/sr-stitch-works/products/boxpojisa3ihhitxirsi.jpg</image:loc>
+      <image:title>Navy Blue Elampillai Cotton SareeNavy Blue Elampillai Cotton Saree (SR-SAR-13)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/bottle-green-kolam-print-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798555454/sr-stitch-works/products/pu4tk79vf99m2zuk9xta.jpg</image:loc>
+      <image:title>Bottle Green Kolam Print Saree (SR-SAR-12)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/rani-pink-rose-print-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798555201/sr-stitch-works/products/hmuwc81lklww9asssbsc.jpg</image:loc>
+      <image:title>Rani Pink Rose Print Saree (SR-SAR-11)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/wine-floral-embroidered-saree-with-tassels</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798554912/sr-stitch-works/products/xcuaxnr4jdoutkhajbwj.jpg</image:loc>
+      <image:title>Wine Floral Embroidered Saree with Tassels (SR-SAR-10)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/blue-ikat-print-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798554822/sr-stitch-works/products/s8dc9pa9nm4nlo72xoox.jpg</image:loc>
+      <image:title>Blue Ikat Print Saree (SR-SAR-9)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/beige-and-maroon-traditional-print-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798554743/sr-stitch-works/products/ty06ga1ksdw42vwbg4k1.jpg</image:loc>
+      <image:title>Beige and Maroon Traditional Print Saree (SR-SAR-8)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/blue-abstract-feather-print-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798554689/sr-stitch-works/products/l8vppnfynwtm218qocha.jpg</image:loc>
+      <image:title>Blue Abstract Feather Print Saree (SR-SAR-7)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/indigo-blue-rose-print-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798554630/sr-stitch-works/products/gggor4uvoanptp1cbft4.jpg</image:loc>
+      <image:title>Indigo Blue Rose Print Saree (SR-SAR-6)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/teal-blue-floral-printed-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798554578/sr-stitch-works/products/t5dll7wkxnlszvqmnxxc.jpg</image:loc>
+      <image:title>Teal Blue Floral Printed Saree (SR-SAR-5)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/green-and-black-floral-printed-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798554514/sr-stitch-works/products/gvoxyijcenhmjqbepu4n.jpg</image:loc>
+      <image:title>Green and Black Floral Printed Saree (SR-SAR-4)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/elampillai-cotton-saree-lavender-and-navy</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798554467/sr-stitch-works/products/dzqsheijhiipzihfe72h.jpg</image:loc>
+      <image:title>Elampillai Cotton Saree, Lavender and Navy (SR-SAR-3)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/purple-floral-embroidered-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798554404/sr-stitch-works/products/lmnn7fvfci6tusz7eeyl.jpg</image:loc>
+      <image:title>Purple Floral Embroidered Saree (SR-SAR-2)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/sage-green-floral-saree-with-honeycomb-embroidery</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798554338/sr-stitch-works/products/hpbsyxkteos3pt9nkftg.jpg</image:loc>
+      <image:title>Sage Green Floral Saree with Honeycomb Embroidery (SR-SAR-1)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/lotus-printed-panties-105-cm</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560538/sr-stitch-works/products/gmzsakjxiox0umctzzdi.webp</image:loc>
+      <image:title>Lotus Printed Panties (105 cm) (SR-PAN-03)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560538/sr-stitch-works/products/svnjh5xko50qfephxgck.webp</image:loc>
+      <image:title>Lotus Printed Panties (105 cm) (SR-PAN-03)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560539/sr-stitch-works/products/ltodpf3gptgl0kg8u26q.webp</image:loc>
+      <image:title>Lotus Printed Panties (105 cm) (SR-PAN-03)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560538/sr-stitch-works/products/abkuhclpnsurdrsgxwnk.webp</image:loc>
+      <image:title>Lotus Printed Panties (105 cm) (SR-PAN-03)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560542/sr-stitch-works/products/efxvn9zrpwwdhpjlibaz.webp</image:loc>
+      <image:title>Lotus Printed Panties (105 cm) (SR-PAN-03)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/lotus-printed-panties-100-cm</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560440/sr-stitch-works/products/d8wpfqbhsfl7ibcveeng.webp</image:loc>
+      <image:title>Lotus Printed Panties (100 cm) (SR-PAN-02)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560440/sr-stitch-works/products/cnzxnerhosjo8p3hirvq.webp</image:loc>
+      <image:title>Lotus Printed Panties (100 cm) (SR-PAN-02)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560439/sr-stitch-works/products/catevb1ue9ppqmi6xooz.webp</image:loc>
+      <image:title>Lotus Printed Panties (100 cm) (SR-PAN-02)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560442/sr-stitch-works/products/gswhffadvvhhvk3gvui5.webp</image:loc>
+      <image:title>Lotus Printed Panties (100 cm) (SR-PAN-02)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560443/sr-stitch-works/products/yqu4yiwumlnkrf1xc6fh.webp</image:loc>
+      <image:title>Lotus Printed Panties (100 cm) (SR-PAN-02)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/lotus-women-s-panties-85-and-90-cm</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560219/sr-stitch-works/products/alkbxbluiox9qg0mdqak.webp</image:loc>
+      <image:title>Lotus Women&apos;s Panties (85 and 90 cm) (SR-PAN-01)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560218/sr-stitch-works/products/n8pplyfxdnfpcc7i6aum.webp</image:loc>
+      <image:title>Lotus Women&apos;s Panties (85 and 90 cm) (SR-PAN-01)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560218/sr-stitch-works/products/bbvtbydt9xyiypjawjui.webp</image:loc>
+      <image:title>Lotus Women&apos;s Panties (85 and 90 cm) (SR-PAN-01)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560219/sr-stitch-works/products/hhgeuqmgulkh0x00hz8m.webp</image:loc>
+      <image:title>Lotus Women&apos;s Panties (85 and 90 cm) (SR-PAN-01)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798560222/sr-stitch-works/products/nqkvo25iqd5jxihbmpqm.webp</image:loc>
+      <image:title>Lotus Women&apos;s Panties (85 and 90 cm) (SR-PAN-01)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/pink-floral-embroidered-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798558247/sr-stitch-works/products/cy7fd3fdgrma6slxdar0.jpg</image:loc>
+      <image:title>Pink Floral Embroidered Saree (SR-SAR-20)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://srstitchworks.in/product/lavender-blue-floral-saree</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/pmp8dxrb/image/upload/v1798558103/sr-stitch-works/products/iolwmuk1xpfbkpk5ayzt.jpg</image:loc>
+      <image:title>Lavender Blue Floral Saree (SR-SAR-18)</image:title>
+    </image:image>
   </url>
 </urlset>

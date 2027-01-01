@@ -49,7 +49,7 @@ export function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <SEO title="Admin Dashboard" />
+      <SEO title="Admin Dashboard" noIndex />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl text-wine">Dashboard</h1>

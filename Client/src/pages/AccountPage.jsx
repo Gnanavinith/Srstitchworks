@@ -135,8 +135,8 @@ export function AccountPage() {
               <span>Recently Added Products</span>
             </h2>
             <p className="text-muted mt-1 text-sm">
-              Latest sarees, chudithar sets, designer blouse pieces, and cotton nighties added by
-              our Coimbatore studio.
+              Latest sarees, chudithar sets, designer blouse fabrics, and nighties added by our
+              Coimbatore studio.
             </p>
           </div>
 

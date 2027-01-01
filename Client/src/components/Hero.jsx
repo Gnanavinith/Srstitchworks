@@ -8,10 +8,10 @@ const slides = [
   {
     priceKey: 'sarees',
     image: '/images/hero-sarees.jpg',
-    alt: 'Deep maroon Kanchipuram silk saree with antique gold zari border and folded emerald silk-cotton saree',
-    tag: 'New arrivals · Coimbatore',
-    title: 'Saree Collection',
-    description: 'Handpicked silk and silk-cotton drapes with optional custom blouse stitching.',
+    alt: 'Deep maroon Kanchipuram silk saree with gold zari border and folded emerald cotton-silk saree at SR Stitch Works Coimbatore',
+    tag: 'Coimbatore · Tamil Nadu',
+    title: 'Sarees & Custom Tailoring',
+    description: 'Chettinad cotton, mulmul, tissue kora silk & Kanchipuram sarees with optional custom blouse stitching.',
     price: '₹300',
     cta: 'Shop sarees',
     to: '/shop?category=sarees',
@@ -22,7 +22,7 @@ const slides = [
     alt: 'Unstitched wine floral cotton-silk and mustard embroidered chudithar dress material sets with dupattas',
     tag: 'Ready to stitch',
     title: 'Chudithar Material',
-    description: 'Breathable cotton and cotton-silk 3-piece sets — order unstitched or tailored to your fit.',
+    description: 'Chanderi cotton silk, handloom cotton & Kota dress materials — order unstitched or custom tailored.',
     price: null,
     priceFallbackCopy: 'Custom chudithar stitching available',
     cta: 'Shop chudithar',
@@ -34,7 +34,7 @@ const slides = [
     alt: 'Maroon brocade and antique gold zari designer blouse fabric with tailor chalk and brass shears',
     tag: 'Designer picks',
     title: 'Designer Blouse Material',
-    description: 'Rich brocade and zari weaves paired with boat-neck, princess, and bridal pattern cuts.',
+    description: 'Khun, embroidered, Aari work & contrast blouse fabrics paired with boat-neck and bridal cuts.',
     price: null,
     priceFallbackCopy: 'Brocade & bridal blouse tailoring',
     cta: 'Shop blouses',
@@ -43,10 +43,10 @@ const slides = [
   {
     priceKey: 'nighties',
     image: '/images/hero-nighties.jpg',
-    alt: 'Pure cotton maroon block-print frog-model nighty and dusty-rose floral relaxed-fit nighty',
-    tag: 'Cotton · XL to 5XL',
-    title: 'Pure Cotton Nighties',
-    description: 'Roomy pleated nighties and extended plus-size comfort in breathable combed cotton.',
+    alt: 'Maroon block-print frog-model cotton nighty and dusty-rose floral relaxed-fit nighty',
+    tag: 'XL to 5XL · Tamil Nadu',
+    title: 'Cotton & Plus-Size Nighties',
+    description: 'Comfortable cotton, handloom, frock & designer nighties with extended 3XL, 4XL & 5XL sizes.',
     price: '₹310',
     cta: 'Shop nighties',
     to: '/shop?category=nighties',
@@ -54,10 +54,10 @@ const slides = [
   {
     priceKey: 'panties',
     image: '/images/prod-panties-cotton.jpg',
-    alt: 'Folded trio of soft combed cotton everyday panties in dusty rose, cream, and deep wine',
-    tag: 'Soft combed cotton',
-    title: 'Everyday Cotton Panties',
-    description: 'Gentle, breathable everyday cotton panties in comfortable fits for daily wear.',
+    alt: 'Folded trio of floral, high-waist, and seamless everyday women panties in dusty rose, cream, and deep wine',
+    tag: 'Everyday essentials',
+    title: "Women's Panties",
+    description: 'Comfortable everyday high-waist, floral, and seamless women’s panties in 85 cm to 105 cm sizes.',
     price: '₹40',
     cta: 'Shop panties',
     to: '/shop?category=panties',
@@ -68,7 +68,7 @@ const slides = [
     alt: 'SR Stitch Works Coimbatore tailoring table with draped sarees, fabrics, and measuring tape',
     tag: 'Ladies tailor in Coimbatore',
     title: 'Custom Tailoring',
-    description: 'Chudithar, pattern blouse, school uniforms, and pattu pavadai — share measurements or a sample.',
+    description: 'Chudithar, pattern & designer blouse, school uniforms, and pattu pavadai — share measurements or a sample.',
     price: '₹450',
     cta: 'Enquire stitching',
     to: '/tailoring',
@@ -116,9 +116,15 @@ export default function Hero({ startingPrices = {} }) {
           <div className="absolute inset-0 flex items-end pb-14 lg:items-center lg:pb-0">
             <div className="container-x text-center text-cream lg:text-left">
               <p className="!max-w-none font-display text-2xl italic text-gold">{s.tag}</p>
-              <h1 className="!text-cream !text-4xl sm:!text-5xl lg:!text-7xl mt-1">
-                {s.title}
-              </h1>
+              {i === index ? (
+                <h1 className="!text-cream !text-4xl sm:!text-5xl lg:!text-7xl mt-1">
+                  {s.title}
+                </h1>
+              ) : (
+                <p className="font-display font-semibold !text-cream !text-4xl sm:!text-5xl lg:!text-7xl mt-1 leading-tight">
+                  {s.title}
+                </p>
+              )}
               <p className="!max-w-xl mx-auto lg:mx-0 mt-3 text-base sm:text-lg text-cream/90">
                 {s.description}
               </p>

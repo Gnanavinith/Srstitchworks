@@ -1,7 +1,8 @@
 import { Phone, WhatsappLogo, MapPin, Clock } from '@phosphor-icons/react';
 import { BUSINESS_CONFIG, buildWhatsAppUrl } from '../config/business.js';
 import { assetUrl } from '../config/cloudinaryAssets.js';
-import { buildClothingStoreJsonLd } from '../config/seoSchemas.js';
+import { STATIC_PAGE_SEO } from '../config/seoConfig.js';
+import { buildBreadcrumbJsonLd, buildClothingStoreJsonLd } from '../config/seoSchemas.js';
 import { SEO } from '../components/SEO.jsx';
 
 export function ContactPage() {
@@ -12,14 +13,20 @@ export function ContactPage() {
   return (
     <div className="container-x section space-y-10">
       <SEO
-        title="Contact SR Stitch Works | Coimbatore Boutique & Map"
-        description="Visit SR Stitch Works in Coimbatore or message +91 95147 21664 on WhatsApp. Serving enquiries from Coimbatore, Salem, Tiruppur & Sathy."
+        title={STATIC_PAGE_SEO.contact.title}
+        description={STATIC_PAGE_SEO.contact.description}
         canonicalPath="/contact"
-        jsonLd={buildClothingStoreJsonLd()}
+        jsonLd={[
+          buildClothingStoreJsonLd(),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: '/contact' },
+          ]),
+        ]}
       />
 
       <div className="max-w-2xl space-y-3">
-        <h1>Visit &amp; Contact Us</h1>
+        <h1>{STATIC_PAGE_SEO.contact.h1}</h1>
         <p className="text-muted">
           Drop by our Coimbatore boutique to feel fabrics in person, hand over sample garments for
           stitching, or confirm orders directly on WhatsApp.
@@ -125,8 +132,8 @@ export function ContactPage() {
           customers visit for saree shopping, chudithar material, designer blouse stitching, pattu
           pavadai stitching, and 3XL–5XL cotton nighties. We also welcome WhatsApp enquiries from
           customers in <strong>Salem</strong>, <strong>Tiruppur</strong>, and{' '}
-          <strong>Sathyamangalam (Sathy)</strong> — stock, stitching options, and dispatch or
-          pickup details are confirmed personally in chat.
+          <strong>Sathyamangalam (Sathy)</strong> — stock availability and tailoring details are
+          confirmed personally in chat.
         </p>
         <p className="text-xs text-gold-ink font-medium !max-w-none">
           கோயம்புத்தூர் சேலை கடை · பிளவுஸ் தையல் · சுடிதார் துணி · பெரிய அளவு நைட்டி

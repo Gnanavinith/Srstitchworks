@@ -6,3 +6,5 @@ dist/
 backups/
 Server/backups/
 .DS_Store
+api/_template.mjs
+Client/api/_template.mjs

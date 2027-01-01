@@ -3,23 +3,32 @@
 > Women's clothing and tailoring shop in Coimbatore, Tamil Nadu. Also welcomes enquiries from Salem, Tiruppur and Sathyamangalam (Sathy).
 
 ## Products
-- Sarees
-- Chudithar material
-- Designer blouse material
-- Nighties, including frog model, in sizes 3XL, 4XL and 5XL
-- Women's panties
+- Sarees: Chettinad cotton, linen cotton, khadi cotton, mulmul, tissue kora silk, soft silk, Maheshwari, and Kanchipuram sarees
+- Chudithar material: Unstitched Chanderi cotton silk, handloom cotton, and Kota dress materials
+- Designer blouse material: Khun, embroidered, Aari work, gold, black, and contrast blouse fabrics
+- Nighties: Everyday cotton, handloom, sleeveless, and plus-size 3XL, 4XL and 5XL nighties
+- Frock nighties: Pleated and flared frock-model nighties
+- Designer nighties: Embroidered and contrast-yoke designer nighties
+- Women's panties: Floral, high-waist, solid, and seamless styles in 85 cm to 105 cm sizes
 
 ## Tailoring
 - Chudithar, blouse, pattern blouse and designer blouse stitching
 - School uniforms and pattu pavadai
 
 ## How to order
-Add items to the cart and send the order on WhatsApp. Price, stock and delivery are confirmed in chat.
+Add items to the cart and send the order on WhatsApp. Price, stock availability, and collection or courier options are confirmed in chat.
 
 ## Pages
-- [Shop](/shop): all products
-- [Tailoring](/tailoring): stitching enquiry
-- [Contact](/contact): phone and map
+- [Shop](/shop): all collections
+- [Sarees](/shop?category=sarees): sarees in Coimbatore
+- [Chudithar Material](/shop?category=chudithar-material): unstitched dress sets
+- [Designer Blouse Material](/shop?category=designer-blouse-material): blouse fabrics
+- [Nighties](/shop?category=nighties): everyday & plus-size 3XL–5XL nighties
+- [Frock Nighties](/shop?category=frock-nighties): frock-model nighties
+- [Designer Nighties](/shop?category=designer-nighties): designer nighties
+- [Panties](/shop?category=panties): everyday panties
+- [Tailoring](/tailoring): custom ladies stitching enquiry
+- [Contact](/contact): phone, WhatsApp, and Google Maps link
 
 ## Contact
 - WhatsApp: +91 95147 21664 (https://wa.me/919514721664)

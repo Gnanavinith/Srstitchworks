@@ -17,7 +17,8 @@ import { useCart } from '../context/CartContext.jsx';
 import { ProductCard } from '../components/ProductCard.jsx';
 import { ProductDetailSkeleton, ProductGridSkeleton } from '../components/Skeletons.jsx';
 import { SEO } from '../components/SEO.jsx';
-import { buildProductJsonLd } from '../config/seoSchemas.js';
+import { buildProductAlt, buildProductSeoMeta } from '../config/seoConfig.js';
+import { buildBreadcrumbJsonLd, buildProductJsonLd } from '../config/seoSchemas.js';
 
 export function ProductPage() {
   const { idOrSlug } = useParams();
@@ -208,22 +209,70 @@ export function ProductPage() {
     return buildWhatsAppUrl(lines.join('\n'));
   }
 
+  const productSeo = buildProductSeoMeta(product);
+  const ogAvailability = isOutOfStock ? 'out of stock' : 'in stock';
+
   return (
     <div className="container-x py-3 pb-6 md:py-12 space-y-4 md:space-y-8">
       <SEO
-        title={`${product.title} | SR Stitch`}
-        description={product.description || product.fabricDetails}
+        title={productSeo.title}
+        description={productSeo.description}
         canonicalPath={`/product/${product.slug}`}
-        jsonLd={buildProductJsonLd(product)}
+        noIndex={productSeo.noIndex}
+        ogImage={currentImg.url}
+        ogImageAlt={buildProductAlt(product)}
+        ogType="product"
+        productMeta={{
+          price: Number(product.price || 0),
+          currency: 'INR',
+          availability: ogAvailability,
+          sku: product.productCode,
+        }}
+        jsonLd={[
+          buildProductJsonLd(product),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Shop', path: '/shop' },
+            ...(product.category?.slug
+              ? [{ name: product.category.name, path: `/shop?category=${product.category.slug}` }]
+              : []),
+            { name: product.title, path: `/product/${product.slug}` },
+          ]),
+        ]}
       />
 
-      <Link
-        to="/shop"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-wine hover:underline"
-      >
-        <ArrowLeft size={16} />
-        <span>Back to Shop</span>
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Link
+          to="/shop"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-wine hover:underline"
+        >
+          <ArrowLeft size={16} />
+          <span>Back to Shop</span>
+        </Link>
+
+        <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-xs text-muted">
+          <Link to="/" className="hover:text-wine hover:underline">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link to="/shop" className="hover:text-wine hover:underline">
+            Shop
+          </Link>
+          {product.category?.slug && (
+            <>
+              <span aria-hidden="true">/</span>
+              <Link
+                to={`/shop?category=${product.category.slug}`}
+                className="hover:text-wine hover:underline"
+              >
+                {product.category.name}
+              </Link>
+            </>
+          )}
+          <span aria-hidden="true">/</span>
+          <span className="text-ink font-medium truncate max-w-[26ch]">{product.title}</span>
+        </nav>
+      </div>
 
       <div className="grid gap-4 lg:grid-cols-2 lg:gap-14 items-start">
         {/* Image Gallery */}
@@ -231,7 +280,7 @@ export function ProductPage() {
           <div className="product-media rounded-sm relative">
             <img
               src={currentImg.url}
-              alt={`${currentImg.caption || product.title} — ${product.productCode}`}
+              alt={buildProductAlt(product, currentImg.caption || '')}
             />
             {product.isSample && (
               <span className="absolute top-3 left-3 rounded-full bg-cream/95 px-3 py-1 text-xs font-medium text-wine shadow">
@@ -257,7 +306,7 @@ export function ProductPage() {
                 >
                   <img
                     src={img.url}
-                    alt={`${product.title} view ${idx + 1}`}
+                    alt={buildProductAlt(product, `View ${idx + 1}`)}
                     className="h-full w-full object-cover"
                   />
                 </button>
@@ -566,6 +615,54 @@ export function ProductPage() {
                 </Link>
               </div>
             )}
+
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-md border border-gold/25 bg-white/80 p-3.5 text-xs">
+              {product.category?.name && (
+                <div>
+                  <dt className="text-muted">Category</dt>
+                  <dd className="font-medium text-ink">
+                    {product.category?.slug ? (
+                      <Link
+                        to={`/shop?category=${product.category.slug}`}
+                        className="text-wine hover:underline"
+                      >
+                        {product.category.name}
+                      </Link>
+                    ) : (
+                      product.category.name
+                    )}
+                  </dd>
+                </div>
+              )}
+              <div>
+                <dt className="text-muted">Product Code</dt>
+                <dd className="font-mono font-medium text-ink">{product.productCode}</dd>
+              </div>
+              {product.fabricDetails && (
+                <div className="col-span-2">
+                  <dt className="text-muted">Fabric Details</dt>
+                  <dd className="font-medium text-ink">{product.fabricDetails}</dd>
+                </div>
+              )}
+              {product.sizes?.length > 0 && (
+                <div>
+                  <dt className="text-muted">Sizes Listed</dt>
+                  <dd className="font-medium text-ink">{product.sizes.join(', ')}</dd>
+                </div>
+              )}
+              {product.colours?.length > 0 && (
+                <div>
+                  <dt className="text-muted">Colours Listed</dt>
+                  <dd className="font-medium text-ink">{product.colours.join(', ')}</dd>
+                </div>
+              )}
+              <div className="col-span-2 pt-1 border-t border-gold/20">
+                <dt className="text-muted">Store &amp; Enquiries</dt>
+                <dd className="font-medium text-ink">
+                  SR Stitch Works, Coimbatore · Enquire on WhatsApp (Coimbatore, Salem, Tiruppur &amp; Sathyamangalam)
+                </dd>
+              </div>
+            </dl>
 
             <p className="text-xs text-muted">
               No online payment required. {BUSINESS_CONFIG.referenceImageNote}
