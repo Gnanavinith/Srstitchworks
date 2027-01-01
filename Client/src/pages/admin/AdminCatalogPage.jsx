@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Plus, PencilSimple, Trash, X, UploadSimple } from '@phosphor-icons/react';
 import { apiRequest } from '../../lib/api.js';
 import { convertImageToWebp } from '../../lib/imageConvert.js';
@@ -345,9 +346,17 @@ export function AdminCatalogPage() {
       )}
 
       {/* Category Modal */}
-      {catModal && (
-        <div className="fixed inset-0 z-50 bg-ink/50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-          <div className="w-full max-w-lg rounded-md bg-cream p-6 border border-gold/40 shadow-xl">
+      {catModal &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 bg-ink/55 flex items-end sm:items-center justify-center sm:p-4"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setCatModal(false);
+            }}
+          >
+            <div className="w-full max-w-lg max-h-[90svh] overflow-y-auto overscroll-contain rounded-t-xl sm:rounded-md bg-cream p-5 sm:p-6 border border-gold/40 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-gold/30">
               <h2 className="font-display text-2xl text-wine">
                 {catEditId ? 'Edit Category' : 'Add Category'}
@@ -432,14 +441,23 @@ export function AdminCatalogPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Service Modal */}
-      {svcModal && (
-        <div className="fixed inset-0 z-50 bg-ink/50 flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
-          <div className="w-full max-w-lg rounded-md bg-cream p-6 border border-gold/40 shadow-xl">
+      {svcModal &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 bg-ink/55 flex items-end sm:items-center justify-center sm:p-4"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSvcModal(false);
+            }}
+          >
+            <div className="w-full max-w-lg max-h-[90svh] overflow-y-auto overscroll-contain rounded-t-xl sm:rounded-md bg-cream p-5 sm:p-6 border border-gold/40 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-gold/30">
               <h2 className="font-display text-2xl text-wine">
                 {svcEditId ? 'Edit Tailoring Service' : 'Add Tailoring Service'}
@@ -556,9 +574,10 @@ export function AdminCatalogPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

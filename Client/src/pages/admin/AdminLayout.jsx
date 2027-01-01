@@ -185,7 +185,7 @@ export function AdminLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-cream text-ink flex">
+    <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-cream text-ink flex">
       {/* Desktop Persistent Sidebar */}
       <aside className="hidden lg:block lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen">
         {renderSidebarContent(undefined, 'desktop')}
@@ -270,7 +270,7 @@ export function AdminLayout() {
           </div>
         </header>
 
-        <main className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 w-full min-w-0 max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
           <motion.div
             key={location.pathname}
             initial={reduceMotion ? false : { opacity: 0, y: 10 }}
