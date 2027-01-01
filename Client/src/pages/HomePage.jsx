@@ -7,6 +7,7 @@ import { BUSINESS_CONFIG, buildWhatsAppUrl, formatINR } from '../config/business
 import { assetUrl } from '../config/cloudinaryAssets.js';
 import { buildClothingStoreJsonLd, buildFaqJsonLd } from '../config/seoSchemas.js';
 import Hero from '../components/Hero.jsx';
+import { CategoryRow } from '../components/CategoryRow.jsx';
 import { FaqSection, HOME_FAQS } from '../components/FaqSection.jsx';
 import { ProductCard } from '../components/ProductCard.jsx';
 import {
@@ -17,28 +18,12 @@ import {
 } from '../components/Skeletons.jsx';
 import { SEO } from '../components/SEO.jsx';
 
-const CRAFT_STORY = [
-  {
-    step: '01 · Fabric',
-    title: 'Handpicked Silks & Cottons',
-    caption: 'We select breathable Coimbatore cottons, rich brocades, and zari-bordered silks suited to warm weather and festive drapes.',
-    image: assetUrl('/images/story-fabric.jpg'),
-    alt: 'Rich maroon silk fabric with antique gold zari border next to cream cotton dress material',
-  },
-  {
-    step: '02 · Stitching',
-    title: 'Measured, Chalked & Cut by Hand',
-    caption: 'Every blouse and chudithar is drafted to your exact measurements or favourite sample garment for comfortable shoulder grip.',
-    image: assetUrl('/images/story-stitching.jpg'),
-    alt: 'Tailor marking a blouse pattern with chalk and antique gold measuring tape on maroon silk',
-  },
-  {
-    step: '03 · Finished Outfit',
-    title: 'Tailored Fit Ready to Wear',
-    caption: 'Clean piping, soft cotton lining, and neat overlocking deliver a boutique finish you can rely on.',
-    image: assetUrl('/images/story-outfit.jpg'),
-    alt: 'Finished custom-tailored maroon silk chudithar outfit with gold piping on a linen dress form',
-  },
+const CATEGORY_SHOWCASE_ROWS = [
+  { slug: 'sarees', title: 'Sarees', subtitle: 'Festive drapes & soft everyday cotton-silks' },
+  { slug: 'nighties', title: 'Nighties', subtitle: 'Breathable combed cotton up to 5XL', tinted: true },
+  { slug: 'frock-nighties', title: 'Frock Nighties', subtitle: 'Front-pleated breezy cotton comfort' },
+  { slug: 'designer-nighties', title: 'Designer Nighties', subtitle: 'Embroidered yoke & motif styles', tinted: true },
+  { slug: 'panties', title: 'Panties', subtitle: 'Soft everyday combed cotton essentials' },
 ];
 
 export function HomePage() {
@@ -52,22 +37,14 @@ export function HomePage() {
   useEffect(() => {
     Promise.all([
       apiRequest('/categories'),
-      apiRequest('/products?limit=100'),
+      apiRequest('/products?newArrival=true&excludeSamples=true&inStockOnly=true&limit=4'),
+      apiRequest('/products/home-summary'),
       apiRequest('/services'),
     ])
-      .then(([catRes, prodRes, svcRes]) => {
-        const allProducts = prodRes.products || [];
+      .then(([catRes, newRes, summaryRes, svcRes]) => {
         const svcList = svcRes.services || [];
+        const pricesByKey = { ...(summaryRes?.minPrices || {}) };
 
-        const pricesByKey = {};
-        for (const p of allProducts) {
-          const slug = p.category?.slug;
-          const price = Number(p.price);
-          if (!slug || !Number.isFinite(price)) continue;
-          if (pricesByKey[slug] === undefined || price < pricesByKey[slug]) {
-            pricesByKey[slug] = price;
-          }
-        }
         const minServicePrice = svcList.reduce((min, s) => {
           const base = Number(s.basePrice);
           if (!Number.isFinite(base) || base <= 0) return min;
@@ -78,7 +55,7 @@ export function HomePage() {
         }
 
         setCategories(catRes.categories || []);
-        setNewArrivals(allProducts.filter((p) => p.isNewArrival).slice(0, 4));
+        setNewArrivals(newRes.products || []);
         setServices(svcList);
         setStartingPrices(pricesByKey);
       })
@@ -95,10 +72,10 @@ export function HomePage() {
         jsonLd={[buildClothingStoreJsonLd(), buildFaqJsonLd(HOME_FAQS)]}
       />
 
-      {/* Boutique Hero */}
+      {/* 1. Boutique Hero */}
       <Hero startingPrices={startingPrices} />
 
-      {/* Categories Showcase */}
+      {/* 2. Shop by Category */}
       <section className="section">
         <div className="container-x space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -149,84 +126,53 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* New Arrivals */}
-      <section className="section bg-white/60 border-y border-gold/25">
-        <div className="container-x space-y-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2>New Arrivals</h2>
-              <p className="text-muted mt-2">
-                Sample collection pieces — add optional stitching on sarees, chudithars, and blouses.
-              </p>
+      {/* 3. New Arrivals (non-sample, in-stock only) */}
+      {(loading || newArrivals.length > 0) && (
+        <section className="section bg-white/60 border-y border-gold/25">
+          <div className="container-x space-y-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2>New Arrivals</h2>
+                <p className="text-muted mt-2">
+                  Freshly added sarees, cotton nighties, and boutique favourites in Coimbatore.
+                </p>
+              </div>
+              <Link to="/shop" className="btn btn-outline !min-h-10 !px-5 text-sm">
+                Explore full shop
+              </Link>
             </div>
-            <Link to="/shop" className="btn btn-outline !min-h-10 !px-5 text-sm">
-              Explore full shop
-            </Link>
-          </div>
 
-          {loading ? (
-            <ProductGridSkeleton count={4} />
-          ) : newArrivals.length === 0 ? (
-            <p className="text-muted">New arrivals are being refreshed. Check back shortly.</p>
-          ) : (
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="product-grid"
-            >
-              {newArrivals.map((product) => (
-                <ProductCard key={product._id} product={product} />
-              ))}
-            </motion.div>
-          )}
-        </div>
-      </section>
-
-      {/* Visual Craft Story: Fabric -> Stitching -> Finished Outfit */}
-      <section className="section">
-        <div className="container-x space-y-8">
-          <div className="max-w-2xl">
-            <h2>From Fabric to Finished Fit</h2>
-            <p className="text-muted mt-2">
-              Choose your material online or bring your own fabric — our Coimbatore tailoring bench
-              handles everything from daily cotton chudithars to bridal designer blouses.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {CRAFT_STORY.map((item, idx) => (
-              <motion.figure
-                key={item.step}
-                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            {loading ? (
+              <ProductGridSkeleton count={4} />
+            ) : (
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col gap-3"
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="product-grid"
               >
-                <div className="product-media rounded-sm">
-                  <ImageWithSkeleton
-                    src={item.image}
-                    alt={item.alt}
-                    containerClassName="h-full w-full"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <figcaption className="space-y-1">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-gold-ink">
-                    {item.step}
-                  </span>
-                  <h3 className="font-display text-2xl text-wine">{item.title}</h3>
-                  <p className="text-sm text-muted">{item.caption}</p>
-                </figcaption>
-              </motion.figure>
-            ))}
+                {newArrivals.map((product) => (
+                  <ProductCard key={product._id} product={product} />
+                ))}
+              </motion.div>
+            )}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Stitching Services */}
+      {/* 4. Lazy-Loaded Category Showcase Rows */}
+      {CATEGORY_SHOWCASE_ROWS.map((row) => (
+        <CategoryRow
+          key={row.slug}
+          slug={row.slug}
+          title={row.title}
+          subtitle={row.subtitle}
+          tinted={Boolean(row.tinted)}
+        />
+      ))}
+
+      {/* 5. Tailoring Services */}
       <section className="section band-wine">
         <div className="container-x space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -263,7 +209,7 @@ export function HomePage() {
                   >
                     <div className="flex items-baseline justify-between gap-2">
                       <h3 className="!text-wine font-display text-2xl">{svc.name}</h3>
-                      <span className="font-semibold text-wine text-sm">
+                      <span className="font-body font-semibold text-wine text-sm lining-nums tabular-nums">
                         From {formatINR(svc.basePrice)}
                       </span>
                     </div>
@@ -280,10 +226,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SEO FAQ Section */}
+      {/* 6. SEO FAQ Section */}
       <FaqSection faqs={HOME_FAQS} />
 
-      {/* Contact / Visit Coimbatore Studio */}
+      {/* 7. Visit Us (single instance; Footer rendered once by Layout) */}
       <section className="section pt-0">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}

@@ -32,6 +32,13 @@ const productSchema = new mongoose.Schema(
       trim: true,
       maxlength: 40,
     },
+    clientUploadKey: {
+      type: String,
+      trim: true,
+      maxlength: 120,
+      unique: true,
+      sparse: true,
+    },
     category: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Category',

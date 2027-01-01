@@ -3,4 +3,5 @@ node_modules/
 .env.local
 dist/
 uploads/
+backups/
 .DS_Store

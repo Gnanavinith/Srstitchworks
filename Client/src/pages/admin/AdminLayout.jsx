@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
@@ -10,6 +10,7 @@ import {
   ArrowSquareOut,
   List,
   X,
+  CaretDown,
 } from '@phosphor-icons/react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { apiRequest } from '../../lib/api.js';
@@ -27,21 +28,40 @@ export function AdminLayout() {
   const reduceMotion = useReducedMotion();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [newEnquiriesCount, setNewEnquiriesCount] = useState(0);
+  const [adminCategories, setAdminCategories] = useState([]);
+  const [productsExpanded, setProductsExpanded] = useState(() =>
+    location.pathname.startsWith('/admin/products')
+  );
 
-  useEffect(() => {
-    if (!admin) return undefined;
-    let active = true;
-    apiRequest('/enquiries/stats', { auth: true })
-      .then((res) => {
-        if (active) {
-          setNewEnquiriesCount(res.stats?.newEnquiries || 0);
-        }
+  const refreshAdminNavStats = useCallback(() => {
+    if (!admin) return;
+    Promise.all([
+      apiRequest('/enquiries/stats', { auth: true }),
+      apiRequest('/categories/admin', { auth: true }),
+    ])
+      .then(([statsRes, catRes]) => {
+        setNewEnquiriesCount(statsRes.stats?.newEnquiries || 0);
+        setAdminCategories(catRes.categories || []);
       })
       .catch(() => {});
+  }, [admin]);
+
+  useEffect(() => {
+    refreshAdminNavStats();
+  }, [refreshAdminNavStats, location.pathname]);
+
+  useEffect(() => {
+    if (location.pathname.startsWith('/admin/products')) {
+      setProductsExpanded(true);
+    }
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.documentElement.classList.add('admin-scroll');
     return () => {
-      active = false;
+      document.documentElement.classList.remove('admin-scroll');
     };
-  }, [admin, location.pathname]);
+  }, []);
 
   useEffect(() => {
     if (!sidebarOpen) return undefined;
@@ -71,6 +91,15 @@ export function AdminLayout() {
     NAV_LINKS.find((item) =>
       item.end ? location.pathname === item.to : location.pathname.startsWith(item.to)
     ) || NAV_LINKS[0];
+
+  const totalProductsCount = adminCategories.reduce(
+    (sum, cat) => sum + Number(cat.productCount || 0),
+    0
+  );
+  const activeCategorySlug =
+    location.pathname === '/admin/products'
+      ? new URLSearchParams(location.search).get('category') || 'all'
+      : '';
 
   const closeSidebar = () => setSidebarOpen(false);
 
@@ -103,10 +132,99 @@ export function AdminLayout() {
         </button>
       </div>
 
-      <nav aria-label="Admin sidebar navigation" className="flex-1 space-y-1.5 p-4">
+      <nav aria-label="Admin sidebar navigation" className="admin-scroll flex-1 overflow-y-auto space-y-1.5 p-4">
         {NAV_LINKS.map((item) => {
           const Icon = item.icon;
+          const isProducts = item.to === '/admin/products';
           const isEnquiries = item.to === '/admin/enquiries';
+
+          if (isProducts) {
+            const onProductsRoute = location.pathname.startsWith('/admin/products');
+            return (
+              <div key={item.to} className="space-y-1">
+                <button
+                  type="button"
+                  aria-expanded={productsExpanded}
+                  onClick={() => setProductsExpanded((prev) => !prev)}
+                  className={`w-full flex items-center justify-between gap-3 rounded-md px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                    onProductsRoute
+                      ? 'bg-blush/80 text-wine font-semibold'
+                      : 'text-ink hover:bg-blush/50 hover:text-wine'
+                  }`}
+                >
+                  <span className="flex items-center gap-3 min-w-0">
+                    <Icon size={18} className="shrink-0" />
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  <span className="flex items-center gap-2 shrink-0">
+                    <span className="inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-cream border border-gold/30 px-1.5 text-[11px] font-semibold text-wine">
+                      {totalProductsCount}
+                    </span>
+                    <CaretDown
+                      size={14}
+                      weight="bold"
+                      className={`transition-transform duration-200 ${
+                        productsExpanded ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </span>
+                </button>
+
+                {productsExpanded && (
+                  <div className="ml-4 pl-3 border-l border-gold/35 space-y-1">
+                    <Link
+                      to="/admin/products"
+                      onClick={onNavigate}
+                      className={`flex items-center justify-between gap-2 rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                        activeCategorySlug === 'all'
+                          ? 'bg-wine text-cream shadow-xs'
+                          : 'text-ink hover:bg-blush/50 hover:text-wine'
+                      }`}
+                    >
+                      <span className="truncate">All Products</span>
+                      <span
+                        className={`inline-flex min-w-5 h-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold ${
+                          activeCategorySlug === 'all'
+                            ? 'bg-cream text-wine'
+                            : 'bg-cream border border-gold/25 text-muted'
+                        }`}
+                      >
+                        {totalProductsCount}
+                      </span>
+                    </Link>
+
+                    {adminCategories.map((cat) => {
+                      const isCatActive = activeCategorySlug === cat.slug;
+                      return (
+                        <Link
+                          key={cat._id}
+                          to={`/admin/products?category=${encodeURIComponent(cat.slug)}`}
+                          onClick={onNavigate}
+                          className={`flex items-center justify-between gap-2 rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                            isCatActive
+                              ? 'bg-wine text-cream shadow-xs'
+                              : 'text-ink hover:bg-blush/50 hover:text-wine'
+                          }`}
+                        >
+                          <span className="truncate">{cat.name}</span>
+                          <span
+                            className={`inline-flex min-w-5 h-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold ${
+                              isCatActive
+                                ? 'bg-cream text-wine'
+                                : 'bg-cream border border-gold/25 text-muted'
+                            }`}
+                          >
+                            {cat.productCount || 0}
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          }
+
           return (
             <NavLink
               key={item.to}
@@ -277,7 +395,7 @@ export function AdminLayout() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Outlet />
+            <Outlet context={{ refreshAdminNavStats }} />
           </motion.div>
         </main>
       </div>

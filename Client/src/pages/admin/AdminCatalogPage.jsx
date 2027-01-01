@@ -356,7 +356,7 @@ export function AdminCatalogPage() {
               if (e.target === e.currentTarget) setCatModal(false);
             }}
           >
-            <div className="w-full max-w-lg max-h-[90svh] overflow-y-auto overscroll-contain rounded-t-xl sm:rounded-md bg-cream p-5 sm:p-6 border border-gold/40 shadow-xl">
+            <div className="admin-scroll w-full max-w-lg max-h-[90svh] overflow-y-auto overscroll-contain rounded-t-xl sm:rounded-md bg-cream p-5 sm:p-6 border border-gold/40 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-gold/30">
               <h2 className="font-display text-2xl text-wine">
                 {catEditId ? 'Edit Category' : 'Add Category'}
@@ -457,7 +457,7 @@ export function AdminCatalogPage() {
               if (e.target === e.currentTarget) setSvcModal(false);
             }}
           >
-            <div className="w-full max-w-lg max-h-[90svh] overflow-y-auto overscroll-contain rounded-t-xl sm:rounded-md bg-cream p-5 sm:p-6 border border-gold/40 shadow-xl">
+            <div className="admin-scroll w-full max-w-lg max-h-[90svh] overflow-y-auto overscroll-contain rounded-t-xl sm:rounded-md bg-cream p-5 sm:p-6 border border-gold/40 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-gold/30">
               <h2 className="font-display text-2xl text-wine">
                 {svcEditId ? 'Edit Tailoring Service' : 'Add Tailoring Service'}

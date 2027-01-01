@@ -13,7 +13,7 @@ export function ScrollToTop() {
   return null;
 }
 
-export function ScrollToTopButton({ hasBottomOffset = true }) {
+export function ScrollToTopButton({ hasBottomOffset = true, hideOnMobile = false }) {
   const [visible, setVisible] = useState(false);
   const { scrollY } = useScroll();
   const reduceMotion = useReducedMotion();
@@ -46,7 +46,9 @@ export function ScrollToTopButton({ hasBottomOffset = true }) {
           whileHover={reduceMotion ? undefined : { y: -2 }}
           whileTap={reduceMotion ? undefined : { scale: 0.95 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className={`fixed right-4 md:right-5 z-30 grid size-11 md:size-12 place-items-center rounded-full border border-gold/60 bg-cream/95 text-wine shadow-md backdrop-blur-xs transition-colors hover:bg-wine hover:text-cream ${
+          className={`fixed right-4 md:right-5 z-30 ${
+            hideOnMobile ? 'hidden md:grid' : 'grid'
+          } size-11 md:size-12 place-items-center rounded-full border border-gold/60 bg-cream/95 text-wine shadow-md backdrop-blur-xs transition-colors hover:bg-wine hover:text-cream ${
             hasBottomOffset ? 'bottom-24 md:bottom-22' : 'bottom-5'
           }`}
         >

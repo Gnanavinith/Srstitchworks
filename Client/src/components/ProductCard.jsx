@@ -30,7 +30,7 @@ export function ProductCard({ product }) {
         ) : (
           discount.hasDiscount &&
           discount.percent > 0 && (
-            <span className="absolute top-2.5 right-2.5 rounded-full bg-wine px-2.5 py-0.5 text-xs font-semibold text-cream shadow-xs">
+            <span className="font-body absolute top-2.5 right-2.5 rounded-full bg-whatsapp px-2.5 py-0.5 text-xs font-semibold text-white shadow-xs lining-nums tabular-nums">
               {discount.percent}% OFF
             </span>
           )
@@ -59,7 +59,7 @@ export function ProductCard({ product }) {
           <div className="flex flex-wrap items-baseline gap-1.5 min-w-0">
             <span className="price text-base sm:text-lg tabular-nums">{formatINR(product.price)}</span>
             {discount.hasDiscount && (
-              <span className="text-xs text-muted line-through tabular-nums">
+              <span className="font-body text-xs text-muted line-through lining-nums tabular-nums">
                 {formatINR(discount.originalPrice)}
               </span>
             )}

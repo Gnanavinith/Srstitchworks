@@ -23,7 +23,8 @@ const slides = [
     tag: 'Ready to stitch',
     title: 'Chudithar Material',
     description: 'Breathable cotton and cotton-silk 3-piece sets — order unstitched or tailored to your fit.',
-    price: '₹1,480',
+    price: null,
+    priceFallbackCopy: 'Custom chudithar stitching available',
     cta: 'Shop chudithar',
     to: '/shop?category=chudithar-material',
   },
@@ -34,7 +35,8 @@ const slides = [
     tag: 'Designer picks',
     title: 'Designer Blouse Material',
     description: 'Rich brocade and zari weaves paired with boat-neck, princess, and bridal pattern cuts.',
-    price: '₹680',
+    price: null,
+    priceFallbackCopy: 'Brocade & bridal blouse tailoring',
     cta: 'Shop blouses',
     to: '/shop?category=designer-blouse-material',
   },
@@ -42,10 +44,10 @@ const slides = [
     priceKey: 'nighties',
     image: '/images/hero-nighties.jpg',
     alt: 'Pure cotton maroon block-print frog-model nighty and dusty-rose floral relaxed-fit nighty',
-    tag: 'Frog model · 3XL, 4XL & 5XL',
+    tag: 'Cotton · XL to 5XL',
     title: 'Pure Cotton Nighties',
-    description: 'Roomy front-pleated frog-model nighties and extended plus-size comfort in combed cotton.',
-    price: '₹590',
+    description: 'Roomy pleated nighties and extended plus-size comfort in breathable combed cotton.',
+    price: '₹310',
     cta: 'Shop nighties',
     to: '/shop?category=nighties',
   },
@@ -120,14 +122,20 @@ export default function Hero({ startingPrices = {} }) {
               <p className="!max-w-xl mx-auto lg:mx-0 mt-3 text-base sm:text-lg text-cream/90">
                 {s.description}
               </p>
-              <p className="!max-w-none mt-3 text-lg sm:text-xl">
-                Starting at{' '}
-                <strong className="font-display text-4xl sm:text-5xl">
-                  {Number.isFinite(startingPrices?.[s.priceKey])
-                    ? formatINR(startingPrices[s.priceKey])
-                    : s.price}
-                </strong>
-              </p>
+              {Number.isFinite(startingPrices?.[s.priceKey]) || s.price ? (
+                <p className="!max-w-none mt-3 text-lg sm:text-xl">
+                  Starting at{' '}
+                  <strong className="font-body text-3xl sm:text-4xl font-semibold lining-nums tabular-nums">
+                    {Number.isFinite(startingPrices?.[s.priceKey])
+                      ? formatINR(startingPrices[s.priceKey])
+                      : s.price}
+                  </strong>
+                </p>
+              ) : s.priceFallbackCopy ? (
+                <p className="!max-w-none mt-3 text-base sm:text-lg font-medium text-gold">
+                  {s.priceFallbackCopy}
+                </p>
+              ) : null}
               <Link
                 to={s.to}
                 tabIndex={i === index ? 0 : -1}

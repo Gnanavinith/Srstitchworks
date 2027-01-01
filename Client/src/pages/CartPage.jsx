@@ -163,7 +163,7 @@ export function CartPage() {
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
                       {item.size && <span>Size: <strong className="text-ink">{item.size}</strong></span>}
                       {item.colour && <span>Colour: <strong className="text-ink">{item.colour}</strong></span>}
-                      <span>Unit: <strong className="text-ink">{formatINR(item.price)}</strong></span>
+                      <span>Unit: <strong className="font-body text-ink lining-nums tabular-nums">{formatINR(item.price)}</strong></span>
                     </div>
 
                     {item.stitchingAdded && (
@@ -218,7 +218,7 @@ export function CartPage() {
                         );
                       })()}
 
-                      <span className="font-semibold text-wine text-lg">
+                      <span className="font-body font-semibold text-wine text-lg lining-nums tabular-nums">
                         {formatINR(lineTotal)}
                       </span>
                     </div>
@@ -235,7 +235,7 @@ export function CartPage() {
             <div className="space-y-2 text-sm border-b border-gold/25 pb-4">
               <div className="flex justify-between">
                 <span className="text-muted">Items ({itemCount})</span>
-                <span className="font-medium">{formatINR(estimatedTotal)}</span>
+                <span className="font-body font-medium lining-nums tabular-nums">{formatINR(estimatedTotal)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted">Online Payment</span>
@@ -245,7 +245,7 @@ export function CartPage() {
 
             <div className="flex items-baseline justify-between">
               <span className="font-medium text-ink">Estimated Total</span>
-              <span className="font-display text-3xl font-semibold text-wine">
+              <span className="font-body text-2xl sm:text-3xl font-semibold text-wine lining-nums tabular-nums">
                 {formatINR(estimatedTotal)}
               </span>
             </div>

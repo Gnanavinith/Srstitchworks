@@ -5,23 +5,149 @@ import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import { ensureAdminSeeded } from '../utils/seedAdmin.js';
 import { createApp } from '../app.js';
+import { Category } from '../models/Category.js';
+import { Product } from '../models/Product.js';
 import sharp from 'sharp';
 import { convertImageBufferToWebp } from '../config/cloudinary.js';
+
+function getTestMongoUri() {
+  if (process.env.TEST_MONGODB_URI) return process.env.TEST_MONGODB_URI;
+  const raw = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/sr_stitch_works_test';
+  return raw.replace(/\/([^/?]+)(\?|$)/, '/$1_test$2');
+}
 
 let server;
 let baseUrl;
 let adminToken;
 let createdCategoryId;
 let createdProductId;
+let dedupProductId;
 let createdServiceId;
 let createdEnquiryId;
 let customerToken;
 let createdCustomerEmail = `test.customer.${Date.now()}@example.com`;
 let customerEnquiryId;
+let fixtureCategoryNightiesId;
+let fixtureCategoryDesignerId;
 
 test.before(async () => {
-  await connectDB();
+  const conn = await connectDB(getTestMongoUri());
+  assert.ok(conn.name.endsWith('_test'), `Refusing to run tests on non-test DB: ${conn.name}`);
+  await Product.syncIndexes();
   await ensureAdminSeeded();
+
+  // Ensure isolated test DB has baseline categories/products for filter & alias tests
+  const nightiesCat = await Category.findOneAndUpdate(
+    { slug: 'nighties' },
+    { name: 'Nighties', slug: 'nighties', displayOrder: 4, isActive: true },
+    { upsert: true, new: true }
+  );
+  const designerNightiesCat = await Category.findOneAndUpdate(
+    { slug: 'designer-nighties' },
+    { name: 'Designer Nighties', slug: 'designer-nighties', displayOrder: 6, isActive: true },
+    { upsert: true, new: true }
+  );
+  fixtureCategoryNightiesId = nightiesCat._id;
+  fixtureCategoryDesignerId = designerNightiesCat._id;
+
+  const existingCount = await Product.countDocuments();
+  if (existingCount < 8) {
+    const seedFixtures = [
+      {
+        title: 'Fixture Saree Heritage',
+        slug: 'fixture-saree-heritage',
+        productCode: 'SR-SAR-901',
+        category: nightiesCat._id,
+        price: 2500,
+        originalPrice: 3000,
+        sizes: ['Free Size'],
+        stockStatus: 'in_stock',
+        stockQty: 5,
+        isNewArrival: true,
+        isActive: true,
+      },
+      {
+        title: 'Fixture Nighty 4XL Sample',
+        slug: 'fixture-nighty-4xl-sample',
+        productCode: 'SR-NGT-901',
+        category: nightiesCat._id,
+        price: 690,
+        originalPrice: 890,
+        sizes: ['4XL'],
+        stockStatus: 'low_stock',
+        stockQty: 2,
+        isNewArrival: true,
+        isActive: true,
+      },
+      {
+        title: 'Fixture Nighty XXL Alias',
+        slug: 'fixture-nighty-xxl-alias',
+        productCode: 'SR-NTY-902',
+        category: nightiesCat._id,
+        price: 550,
+        sizes: ['XXL'],
+        stockStatus: 'in_stock',
+        stockQty: 4,
+        isActive: true,
+      },
+      {
+        title: 'Fixture Nighty XXXL Alias',
+        slug: 'fixture-nighty-xxxl-alias',
+        productCode: 'SR-NTY-903',
+        category: nightiesCat._id,
+        price: 580,
+        sizes: ['XXXL'],
+        stockStatus: 'in_stock',
+        stockQty: 4,
+        isActive: true,
+      },
+      {
+        title: 'Fixture Cotton Tee (Special) [Test]',
+        slug: 'fixture-cotton-special-test',
+        productCode: 'SR-NTY-904',
+        category: nightiesCat._id,
+        price: 490,
+        sizes: ['M', 'L'],
+        stockStatus: 'out_of_stock',
+        stockQty: 0,
+        isActive: true,
+      },
+      {
+        title: 'Fixture Item 6',
+        slug: 'fixture-item-6',
+        productCode: 'SR-NTY-905',
+        category: nightiesCat._id,
+        price: 500,
+        sizes: ['L'],
+        isActive: true,
+      },
+      {
+        title: 'Fixture Item 7',
+        slug: 'fixture-item-7',
+        productCode: 'SR-NTY-906',
+        category: nightiesCat._id,
+        price: 510,
+        sizes: ['XL'],
+        isActive: true,
+      },
+      {
+        title: 'Fixture Item 8',
+        slug: 'fixture-item-8',
+        productCode: 'SR-NTY-907',
+        category: nightiesCat._id,
+        price: 520,
+        sizes: ['2XL'],
+        isActive: true,
+      },
+    ];
+    for (const item of seedFixtures) {
+      await Product.findOneAndUpdate({ productCode: item.productCode }, item, {
+        upsert: true,
+        new: true,
+      });
+    }
+  }
+
   const app = createApp();
   await new Promise((resolve) => {
     server = app.listen(0, () => {
@@ -41,6 +167,12 @@ test.after(async () => {
   }
   if (createdEnquiryId) {
     await fetch(`${baseUrl}/enquiries/${createdEnquiryId}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${adminToken}` },
+    }).catch(() => {});
+  }
+  if (dedupProductId) {
+    await fetch(`${baseUrl}/products/${dedupProductId}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${adminToken}` },
     }).catch(() => {});
@@ -87,6 +219,34 @@ test('GET /api/products filters by category, size, search, and price', async () 
   const nighties = await resNighties.json();
   assert.ok(nighties.products.length >= 1);
   assert.ok(nighties.products.every((p) => p.sizes.includes('4XL')));
+
+  // 2XL/XXL and 3XL/XXXL alias filtering + escaped special regex search
+  const res2xl = await fetch(`${baseUrl}/products?category=nighties&size=2XL`);
+  assert.equal(res2xl.status, 200);
+  const twoXlData = await res2xl.json();
+  assert.ok(twoXlData.products.some((p) => p.sizes.includes('XXL')));
+  assert.ok(twoXlData.products.some((p) => p.sizes.includes('2XL')));
+
+  const res3xl = await fetch(`${baseUrl}/products?category=nighties&size=3XL`);
+  assert.equal(res3xl.status, 200);
+  const threeXlData = await res3xl.json();
+  assert.ok(threeXlData.products.some((p) => p.sizes.includes('XXXL')));
+
+  const resSpecialSearch = await fetch(`${baseUrl}/products?search=${encodeURIComponent('(Special) [Test]')}`);
+  assert.equal(resSpecialSearch.status, 200);
+  const specialData = await resSpecialSearch.json();
+  assert.ok(specialData.products.some((p) => p.productCode === 'SR-NTY-904'));
+
+  const resInStockOnly = await fetch(`${baseUrl}/products?excludeSamples=true&inStockOnly=true`);
+  assert.equal(resInStockOnly.status, 200);
+  const inStockData = await resInStockOnly.json();
+  assert.ok(inStockData.products.every((p) => !p.isSample && p.stockStatus !== 'out_of_stock' && p.stockQty > 0));
+
+  const resHomeSummary = await fetch(`${baseUrl}/products/home-summary`);
+  assert.equal(resHomeSummary.status, 200);
+  const homeSummary = await resHomeSummary.json();
+  assert.equal(typeof homeSummary.minPrices, 'object');
+  assert.equal(typeof homeSummary.counts, 'object');
 
   const resPrice = await fetch(`${baseUrl}/products?minPrice=2000&maxPrice=5000`);
   assert.equal(resPrice.status, 200);
@@ -364,4 +524,92 @@ test('convertImageBufferToWebp converts JPEG buffers into valid WebP before Clou
   const webp = await convertImageBufferToWebp(sampleJpg);
   assert.equal(webp.subarray(0, 4).toString('ascii'), 'RIFF');
   assert.equal(webp.subarray(8, 12).toString('ascii'), 'WEBP');
+});
+
+test('Admin next-codes, filters, clientUploadKey deduplication, and code conflict work', async () => {
+  const unauthCodes = await fetch(
+    `${baseUrl}/products/admin/next-codes?category=${fixtureCategoryDesignerId}&count=2`
+  );
+  assert.equal(unauthCodes.status, 401);
+
+  const codesRes = await fetch(
+    `${baseUrl}/products/admin/next-codes?category=${fixtureCategoryDesignerId}&count=3`,
+    { headers: { Authorization: `Bearer ${adminToken}` } }
+  );
+  assert.equal(codesRes.status, 200);
+  const codesBody = await codesRes.json();
+  assert.equal(codesBody.prefix, 'SR-DNT-');
+  assert.equal(codesBody.codes.length, 3);
+  assert.ok(codesBody.codes.every((c) => c.startsWith('SR-DNT-')));
+
+  // Admin filter by category slug, size alias, stockStatus, pagination, and escaped search
+  const adminFilterRes = await fetch(
+    `${baseUrl}/products/admin?category=nighties&size=2XL&stockStatus=in_stock&sort=price_asc&page=1&limit=24`,
+    { headers: { Authorization: `Bearer ${adminToken}` } }
+  );
+  assert.equal(adminFilterRes.status, 200);
+  const adminFiltered = await adminFilterRes.json();
+  assert.ok(adminFiltered.products.some((p) => p.productCode === 'SR-NTY-902'));
+  assert.equal(typeof adminFiltered.totalPages, 'number');
+
+  // clientUploadKey prevents duplicate product creation on retries
+  const uploadKey = `test-upload-${Date.now()}`;
+  const firstCreate = await fetch(`${baseUrl}/products`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${adminToken}`,
+    },
+    body: JSON.stringify({
+      title: 'Dedup Guard Designer Nighty',
+      productCode: codesBody.codes[0],
+      category: String(fixtureCategoryDesignerId),
+      price: 750,
+      originalPrice: 950,
+      sizes: ['5XL'],
+      clientUploadKey: uploadKey,
+    }),
+  });
+  assert.equal(firstCreate.status, 201);
+  const firstBody = await firstCreate.json();
+  dedupProductId = firstBody.product._id;
+
+  const retryCreate = await fetch(`${baseUrl}/products`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${adminToken}`,
+    },
+    body: JSON.stringify({
+      title: 'Dedup Guard Designer Nighty',
+      productCode: codesBody.codes[0],
+      category: String(fixtureCategoryDesignerId),
+      price: 750,
+      originalPrice: 950,
+      sizes: ['5XL'],
+      clientUploadKey: uploadKey,
+    }),
+  });
+  assert.equal(retryCreate.status, 200);
+  const retryBody = await retryCreate.json();
+  assert.equal(retryBody.deduplicated, true);
+  assert.equal(retryBody.product._id, dedupProductId);
+
+  // Different clientUploadKey with colliding productCode returns 409
+  const codeConflictRes = await fetch(`${baseUrl}/products`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${adminToken}`,
+    },
+    body: JSON.stringify({
+      title: 'Another Designer Nighty',
+      productCode: codesBody.codes[0],
+      category: String(fixtureCategoryDesignerId),
+      price: 790,
+      sizes: ['5XL'],
+      clientUploadKey: `${uploadKey}-other`,
+    }),
+  });
+  assert.equal(codeConflictRes.status, 409);
 });

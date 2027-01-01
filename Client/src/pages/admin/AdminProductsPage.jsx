@@ -1,10 +1,52 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Plus, PencilSimple, Trash, UploadSimple, X } from '@phosphor-icons/react';
+import { useOutletContext, useSearchParams } from 'react-router-dom';
+import {
+  Plus,
+  PencilSimple,
+  Trash,
+  UploadSimple,
+  X,
+  Copy,
+  Images,
+  CaretLeft,
+  CaretRight,
+  CheckCircle,
+} from '@phosphor-icons/react';
 import { apiRequest } from '../../lib/api.js';
 import { convertImageToWebp } from '../../lib/imageConvert.js';
+import { optimizeCloudinaryUrl } from '../../config/cloudinaryAssets.js';
 import { formatINR, getDiscountInfo } from '../../config/business.js';
 import { SEO } from '../../components/SEO.jsx';
+import { BulkUploadModal } from '../../components/admin/BulkUploadModal.jsx';
+
+const SIZE_FILTER_OPTIONS = [
+  { value: 'all', label: 'All sizes' },
+  { value: 'Free Size', label: 'Free Size' },
+  { value: 'Unstitched', label: 'Unstitched' },
+  { value: 'M', label: 'M' },
+  { value: 'L', label: 'L' },
+  { value: 'XL', label: 'XL' },
+  { value: '2XL', label: '2XL / XXL' },
+  { value: '3XL', label: '3XL / XXXL' },
+  { value: '4XL', label: '4XL' },
+  { value: '5XL', label: '5XL' },
+];
+
+const STOCK_FILTER_OPTIONS = [
+  { value: 'all', label: 'All stock' },
+  { value: 'in_stock', label: 'In Stock' },
+  { value: 'low_stock', label: 'Low Stock' },
+  { value: 'out_of_stock', label: 'Out of Stock' },
+];
+
+const SORT_OPTIONS = [
+  { value: 'newest', label: 'Newest first' },
+  { value: 'oldest', label: 'Oldest first' },
+  { value: 'price_asc', label: 'Price: Low to High' },
+  { value: 'price_desc', label: 'Price: High to Low' },
+  { value: 'code_asc', label: 'Code: A to Z' },
+];
 
 const EMPTY_FORM = {
   title: '',
@@ -27,47 +69,88 @@ const EMPTY_FORM = {
   isActive: true,
 };
 
+function makeClientKey() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `single_${crypto.randomUUID()}`;
+  }
+  return `single_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function AdminProductsPage() {
+  const outletContext = useOutletContext() || {};
+  const { refreshAdminNavStats } = outletContext;
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const activeCategorySlug = searchParams.get('category') || 'all';
+  const activeSize = searchParams.get('size') || 'all';
+  const activeStock = searchParams.get('stockStatus') || 'all';
+  const activeSort = searchParams.get('sort') || 'newest';
+  const activeQuery = searchParams.get('q') || '';
+  const activePage = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
+
+  const [searchInput, setSearchInput] = useState(activeQuery);
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [search, setSearch] = useState('');
-  const [catFilter, setCatFilter] = useState('all');
 
   const [editingId, setEditingId] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [bulkOpen, setBulkOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
+  const [clientUploadKey, setClientUploadKey] = useState('');
   const [manualImageUrl, setManualImageUrl] = useState('');
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
+  const [formSuccess, setFormSuccess] = useState('');
 
-  async function loadData() {
+  useEffect(() => {
+    setSearchInput(activeQuery);
+  }, [activeQuery]);
+
+  const loadCategories = useCallback(async () => {
+    try {
+      const res = await apiRequest('/categories/admin', { auth: true });
+      setCategories(res.categories || []);
+    } catch {
+      // Categories error surfaces on main load if auth fails
+    }
+  }, []);
+
+  const loadProducts = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
       const params = new URLSearchParams();
-      if (search.trim()) params.set('search', search.trim());
-      if (catFilter !== 'all') params.set('category', catFilter);
+      if (activeCategorySlug !== 'all') params.set('category', activeCategorySlug);
+      if (activeSize !== 'all') params.set('size', activeSize);
+      if (activeStock !== 'all') params.set('stockStatus', activeStock);
+      if (activeSort !== 'newest') params.set('sort', activeSort);
+      if (activeQuery.trim()) params.set('search', activeQuery.trim());
+      params.set('page', String(activePage));
+      params.set('limit', '24');
 
-      const [prodRes, catRes] = await Promise.all([
-        apiRequest(`/products/admin?${params.toString()}`, { auth: true }),
-        apiRequest('/categories/admin', { auth: true }),
-      ]);
+      const prodRes = await apiRequest(`/products/admin?${params.toString()}`, { auth: true });
       setProducts(prodRes.products || []);
-      setCategories(catRes.categories || []);
+      setTotal(prodRes.total ?? (prodRes.products?.length || 0));
+      setTotalPages(prodRes.totalPages || 1);
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  }
+  }, [activeCategorySlug, activeSize, activeStock, activeSort, activeQuery, activePage]);
 
   useEffect(() => {
-    loadData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [catFilter]);
+    loadCategories();
+  }, [loadCategories]);
+
+  useEffect(() => {
+    loadProducts();
+  }, [loadProducts]);
 
   useEffect(() => {
     if (!modalOpen) return undefined;
@@ -83,19 +166,60 @@ export function AdminProductsPage() {
     };
   }, [modalOpen]);
 
-  function openNewModal() {
+  function updateQueryParam(updates) {
+    const next = new URLSearchParams(searchParams);
+    for (const [k, v] of Object.entries(updates)) {
+      if (!v || v === 'all' || (k === 'page' && String(v) === '1') || (k === 'sort' && v === 'newest')) {
+        next.delete(k);
+      } else {
+        next.set(k, String(v));
+      }
+    }
+    if (!('page' in updates)) {
+      next.delete('page');
+    }
+    setSearchParams(next);
+  }
+
+  async function fetchNextCodeForCategory(categoryId) {
+    if (!categoryId) return '';
+    try {
+      const res = await apiRequest(
+        `/products/admin/next-codes?category=${encodeURIComponent(categoryId)}&count=1`,
+        { auth: true }
+      );
+      return res.codes?.[0] || '';
+    } catch {
+      return '';
+    }
+  }
+
+  const activeCategoryObj = categories.find((c) => c.slug === activeCategorySlug);
+
+  async function openNewModal() {
+    const defaultCatId = activeCategoryObj?._id || '';
     setEditingId(null);
+    setClientUploadKey(makeClientKey());
+    setFormError('');
+    setFormSuccess('');
+    setManualImageUrl('');
     setForm({
       ...EMPTY_FORM,
-      category: catFilter !== 'all' ? catFilter : '',
+      category: defaultCatId,
+      productCode: '',
     });
-    setFormError('');
-    setManualImageUrl('');
     setModalOpen(true);
+    if (defaultCatId) {
+      const nextCode = await fetchNextCodeForCategory(defaultCatId);
+      if (nextCode) {
+        setForm((prev) => (prev.category === defaultCatId && !prev.productCode ? { ...prev, productCode: nextCode } : prev));
+      }
+    }
   }
 
   function openEditModal(product) {
     setEditingId(product._id);
+    setClientUploadKey('');
     setForm({
       title: product.title || '',
       productCode: product.productCode || '',
@@ -117,8 +241,55 @@ export function AdminProductsPage() {
       isActive: product.isActive !== false,
     });
     setFormError('');
+    setFormSuccess('');
     setManualImageUrl('');
     setModalOpen(true);
+  }
+
+  async function openDuplicateModal(product) {
+    const categoryId = product.category?._id || product.category || '';
+    setEditingId(null);
+    setClientUploadKey(makeClientKey());
+    setFormError('');
+    setFormSuccess('Duplicated details below (without photos). Review title & photos before saving.');
+    setManualImageUrl('');
+    setForm({
+      title: product.title || '',
+      productCode: '',
+      category: categoryId,
+      description: product.description || '',
+      fabricDetails: product.fabricDetails || '',
+      price: product.price ?? '',
+      originalPrice: product.originalPrice > 0 ? product.originalPrice : '',
+      images: [], // Rule: copy details, NOT the images
+      sizesText: (product.sizes || []).join(', '),
+      coloursText: (product.colours || []).join(', '),
+      stockStatus: product.stockStatus || 'in_stock',
+      stockQty: product.stockQty ?? 10,
+      stitchingAvailable: Boolean(product.stitchingAvailable),
+      stitchingCharge: product.stitchingCharge ?? 0,
+      stitchingStylesText: (product.stitchingStyles || []).join(', '),
+      isNewArrival: Boolean(product.isNewArrival),
+      isSample: false,
+      isActive: product.isActive !== false,
+    });
+    setModalOpen(true);
+    if (categoryId) {
+      const nextCode = await fetchNextCodeForCategory(categoryId);
+      if (nextCode) {
+        setForm((prev) => ({ ...prev, productCode: nextCode }));
+      }
+    }
+  }
+
+  async function handleModalCategoryChange(nextCategoryId) {
+    setForm((prev) => ({ ...prev, category: nextCategoryId }));
+    if (!editingId && nextCategoryId) {
+      const nextCode = await fetchNextCodeForCategory(nextCategoryId);
+      if (nextCode) {
+        setForm((prev) => ({ ...prev, productCode: nextCode }));
+      }
+    }
   }
 
   async function handleFileUpload(e) {
@@ -166,10 +337,10 @@ export function AdminProductsPage() {
     }));
   }
 
-  async function handleSave(e) {
-    e.preventDefault();
+  async function submitProduct({ addNext = false } = {}) {
     setSaving(true);
     setFormError('');
+    setFormSuccess('');
 
     const splitCsv = (val) =>
       val
@@ -196,16 +367,55 @@ export function AdminProductsPage() {
       isNewArrival: Boolean(form.isNewArrival),
       isSample: Boolean(form.isSample),
       isActive: Boolean(form.isActive),
+      ...(!editingId && clientUploadKey ? { clientUploadKey } : {}),
     };
 
     try {
       if (editingId) {
         await apiRequest(`/products/${editingId}`, { method: 'PUT', body: payload, auth: true });
+        setModalOpen(false);
       } else {
-        await apiRequest('/products', { method: 'POST', body: payload, auth: true });
+        let attemptPayload = { ...payload };
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            await apiRequest('/products', { method: 'POST', body: attemptPayload, auth: true });
+            break;
+          } catch (err) {
+            if (err.status === 409 && attempt === 0 && form.category) {
+              const freshCode = await fetchNextCodeForCategory(form.category);
+              if (freshCode && freshCode !== attemptPayload.productCode) {
+                attemptPayload = { ...attemptPayload, productCode: freshCode };
+                setForm((prev) => ({ ...prev, productCode: freshCode }));
+                continue;
+              }
+            }
+            throw err;
+          }
+        }
+
+        if (addNext) {
+          const nextCode = await fetchNextCodeForCategory(form.category);
+          setClientUploadKey(makeClientKey());
+          setManualImageUrl('');
+          setForm((prev) => ({
+            ...prev,
+            title: '',
+            productCode: nextCode || '',
+            coloursText: '',
+            description: '',
+            images: [],
+            isSample: false,
+          }));
+          setFormSuccess(
+            `Saved "${payload.title}" (${attemptPayload.productCode}). Ready for the next item.`
+          );
+        } else {
+          setModalOpen(false);
+        }
       }
-      setModalOpen(false);
-      await loadData();
+
+      await Promise.all([loadProducts(), loadCategories()]);
+      refreshAdminNavStats?.();
     } catch (err) {
       setFormError(err.message);
     } finally {
@@ -213,67 +423,142 @@ export function AdminProductsPage() {
     }
   }
 
+  function handleSave(e) {
+    e.preventDefault();
+    submitProduct({ addNext: false });
+  }
+
+  function handleSaveAndAddNext() {
+    const formEl = document.getElementById('admin-product-form');
+    if (formEl && !formEl.reportValidity()) return;
+    submitProduct({ addNext: true });
+  }
+
   async function handleDelete(product) {
     if (!window.confirm(`Delete "${product.title}" (${product.productCode})?`)) return;
+    setError('');
     try {
       await apiRequest(`/products/${product._id}`, { method: 'DELETE', auth: true });
-      await loadData();
+      await Promise.all([loadProducts(), loadCategories()]);
+      refreshAdminNavStats?.();
     } catch (err) {
       setError(err.message);
     }
   }
 
+  const pageTitle = activeCategoryObj ? activeCategoryObj.name : 'All Products';
+
   return (
     <div className="space-y-6">
-      <SEO title="Manage Products" />
+      <SEO title={`${pageTitle} | Admin`} />
+
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl text-wine">Products</h1>
+          <h1 className="font-display text-4xl text-wine">{pageTitle}</h1>
           <p className="text-sm text-muted mt-1">
-            Add boutique garments, fabrics, sizes, stitching charges, and Cloudinary photos.
+            {total} product(s) · Manage boutique garments, pricing, stock, and Cloudinary photos.
           </p>
         </div>
-        <button type="button" onClick={openNewModal} className="btn btn-primary !min-h-11 !px-5 text-sm">
-          <Plus size={18} />
-          <span>Add Product</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setBulkOpen(true)}
+            className="btn btn-outline !min-h-11 !px-4 text-sm"
+          >
+            <Images size={18} />
+            <span>Bulk Upload</span>
+          </button>
+          <button type="button" onClick={openNewModal} className="btn btn-primary !min-h-11 !px-5 text-sm">
+            <Plus size={18} />
+            <span>Add Product</span>
+          </button>
+        </div>
       </div>
 
+      {/* Filters & Sorting */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          loadData();
+          updateQueryParam({ q: searchInput.trim() });
         }}
-        className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:items-end rounded-md bg-white p-4 border border-gold/30"
+        className="grid gap-3 rounded-md bg-white p-4 border border-gold/30 sm:grid-cols-2 lg:grid-cols-6 items-end"
       >
-        <label className="field w-full sm:flex-1 sm:min-w-52">
+        <label className="field w-full lg:col-span-2">
           <span>Search title or code</span>
           <input
-            type="text"
+            type="search"
             className="input !min-h-11"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="e.g. SR-SAR-101 or Nighty"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="e.g. SR-NTY-053 or Frock"
           />
         </label>
-        <label className="field w-full sm:w-56">
+
+        <label className="field w-full">
           <span>Category</span>
           <select
             className="input !min-h-11"
-            value={catFilter}
-            onChange={(e) => setCatFilter(e.target.value)}
+            value={activeCategorySlug}
+            onChange={(e) => updateQueryParam({ category: e.target.value })}
           >
             <option value="all">All categories</option>
             {categories.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
+              <option key={c._id} value={c.slug}>
+                {c.name} ({c.productCount ?? 0})
               </option>
             ))}
           </select>
         </label>
-        <button type="submit" className="btn btn-outline !min-h-11 !px-5 text-sm w-full sm:w-auto">
-          Search
-        </button>
+
+        <label className="field w-full">
+          <span>Size</span>
+          <select
+            className="input !min-h-11"
+            value={activeSize}
+            onChange={(e) => updateQueryParam({ size: e.target.value })}
+          >
+            {SIZE_FILTER_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="field w-full">
+          <span>Stock</span>
+          <select
+            className="input !min-h-11"
+            value={activeStock}
+            onChange={(e) => updateQueryParam({ stockStatus: e.target.value })}
+          >
+            {STOCK_FILTER_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <div className="flex gap-2 items-end w-full">
+          <label className="field flex-1 min-w-0">
+            <span>Sort</span>
+            <select
+              className="input !min-h-11"
+              value={activeSort}
+              onChange={(e) => updateQueryParam({ sort: e.target.value })}
+            >
+              {SORT_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button type="submit" className="btn btn-primary !min-h-11 !px-4 text-sm shrink-0">
+            Go
+          </button>
+        </div>
       </form>
 
       {error && (
@@ -283,79 +568,200 @@ export function AdminProductsPage() {
       )}
 
       {loading ? (
-        <div className="space-y-3 animate-pulse">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="h-20 rounded-md bg-white border border-gold/25" />
-          ))}
-        </div>
-      ) : products.length === 0 ? (
-        <div className="rounded-md bg-white p-8 text-center border border-gold/30">
-          <p className="text-muted">No products match this filter.</p>
-        </div>
-      ) : (
-        <div className="grid gap-4">
-          {products.map((prod) => (
-            <div
-              key={prod._id}
-              className="min-w-0 rounded-md bg-white p-4 border border-gold/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
-            >
-              <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
-                <img
-                  src={prod.images?.[0]?.url || '/images/prod-saree-maroon.jpg'}
-                  alt={prod.title}
-                  className="size-16 rounded-sm object-cover bg-blush shrink-0"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                    <span className="font-medium text-ink break-words line-clamp-2">{prod.title}</span>
-                    {prod.isSample && <span className="tag text-xs py-0.5 px-2">Sample</span>}
-                    {!prod.isActive && (
-                      <span className="rounded-full bg-muted/20 px-2 py-0.5 text-xs text-muted">Hidden</span>
-                    )}
-                  </div>
-                  <p className="text-sm text-muted break-words mt-0.5">
-                    {prod.productCode} · {prod.category?.name || 'Uncategorized'} ·{' '}
-                    <strong className="text-wine">{formatINR(prod.price)}</strong>
-                    {(() => {
-                      const d = getDiscountInfo(prod.price, prod.originalPrice);
-                      return d.hasDiscount ? (
-                        <span className="ml-1.5 text-xs">
-                          <span className="line-through text-muted/80">{formatINR(d.originalPrice)}</span>{' '}
-                          <span className="font-semibold text-wine">({d.percent}% OFF)</span>
-                        </span>
-                      ) : null;
-                    })()}
-                    {prod.stitchingAvailable ? ` (+${formatINR(prod.stitchingCharge)} stitching)` : ''}
-                  </p>
-                  <p className="text-xs text-muted break-words mt-0.5">
-                    Sizes: {(prod.sizes || []).join(', ')} · Stock: {prod.stockStatus.replace('_', ' ')} ({prod.stockQty})
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex w-full sm:w-auto items-center justify-end gap-2 shrink-0 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-gold/20">
-                <button
-                  type="button"
-                  onClick={() => openEditModal(prod)}
-                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-wine/30 px-4 py-2 text-xs font-medium text-wine hover:bg-blush/50"
-                >
-                  <PencilSimple size={15} />
-                  <span>Edit</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(prod)}
-                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-wine/30 px-4 py-2 text-xs font-medium text-wine-dark hover:bg-blush"
-                >
-                  <Trash size={15} />
-                  <span>Delete</span>
-                </button>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 animate-pulse">
+          {Array.from({ length: 10 }).map((_, i) => (
+            <div key={i} className="rounded-md bg-white border border-gold/25 overflow-hidden">
+              <div className="aspect-[3/4] bg-blush/70" />
+              <div className="p-3 space-y-2">
+                <div className="h-4 w-4/5 rounded bg-blush" />
+                <div className="h-3 w-1/2 rounded bg-blush" />
               </div>
             </div>
           ))}
         </div>
+      ) : products.length === 0 ? (
+        <div className="rounded-md bg-white p-8 text-center border border-gold/30 space-y-3">
+          <p className="text-muted mx-auto">No products match these filters.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchInput('');
+              setSearchParams({});
+            }}
+            className="btn btn-outline !min-h-10 !px-5 text-sm"
+          >
+            Reset Filters
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            {products.map((prod) => {
+              const discount = getDiscountInfo(prod.price, prod.originalPrice);
+              const rawImg = prod.images?.[0]?.url || '/images/prod-saree-maroon.jpg';
+              const thumbUrl = optimizeCloudinaryUrl(rawImg, 640);
+
+              return (
+                <article
+                  key={prod._id}
+                  className="min-w-0 flex flex-col rounded-md bg-white border border-gold/30 overflow-hidden shadow-xs hover:shadow-md transition-shadow"
+                >
+                  {/* Large uncropped photo */}
+                  <div className="relative aspect-[3/4] w-full bg-cream/70 p-1.5 flex items-center justify-center overflow-hidden">
+                    <img
+                      src={thumbUrl}
+                      alt={prod.title}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                    {discount.hasDiscount && discount.percent > 0 && (
+                      <span className="absolute top-2 right-2 rounded-full bg-wine px-2 py-0.5 text-[11px] font-semibold text-cream">
+                        {discount.percent}% OFF
+                      </span>
+                    )}
+                    {prod.isSample && (
+                      <span className="absolute top-2 left-2 rounded-full bg-cream/95 border border-gold/40 px-2 py-0.5 text-[11px] font-medium text-wine">
+                        Sample
+                      </span>
+                    )}
+                    {!prod.isActive && (
+                      <span className="absolute bottom-2 left-2 rounded-full bg-ink/85 px-2 py-0.5 text-[11px] text-cream">
+                        Hidden
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Card Info */}
+                  <div className="flex flex-1 min-w-0 flex-col gap-1.5 p-3">
+                    <div className="flex items-center justify-between gap-1.5 text-[11px]">
+                      <span className="font-mono font-medium text-muted truncate">
+                        {prod.productCode}
+                      </span>
+                      <span className="text-muted truncate">
+                        {prod.category?.name || 'Uncategorized'}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-lg leading-tight text-ink line-clamp-2 min-h-[2.4em] break-words">
+                      {prod.title}
+                    </h3>
+
+                    <div className="flex flex-wrap items-baseline gap-1.5">
+                      <strong className="text-base text-wine tabular-nums">
+                        {formatINR(prod.price)}
+                      </strong>
+                      {discount.hasDiscount && (
+                        <span className="text-xs text-muted line-through tabular-nums">
+                          {formatINR(discount.originalPrice)}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="text-[11px] text-muted space-y-0.5">
+                      <p className="truncate">
+                        Size: {(prod.sizes || []).join(', ') || 'Free Size'}
+                      </p>
+                      <p>
+                        Stock:{' '}
+                        <span
+                          className={
+                            prod.stockStatus === 'out_of_stock'
+                              ? 'text-wine-dark font-semibold'
+                              : prod.stockStatus === 'low_stock'
+                              ? 'text-gold-ink font-semibold'
+                              : 'text-whatsapp font-medium'
+                          }
+                        >
+                          {prod.stockStatus.replace('_', ' ')} ({prod.stockQty})
+                        </span>
+                      </p>
+                    </div>
+
+                    {/* Card Actions: Edit, Duplicate, Delete */}
+                    <div className="mt-auto grid grid-cols-3 gap-1.5 pt-2.5 border-t border-gold/20">
+                      <button
+                        type="button"
+                        onClick={() => openEditModal(prod)}
+                        title="Edit product"
+                        className="inline-flex min-h-9 items-center justify-center gap-1 rounded border border-wine/30 px-1.5 text-[11px] font-medium text-wine hover:bg-blush/50"
+                      >
+                        <PencilSimple size={13} />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openDuplicateModal(prod)}
+                        title="Duplicate details without images"
+                        className="inline-flex min-h-9 items-center justify-center gap-1 rounded border border-gold/50 px-1.5 text-[11px] font-medium text-ink hover:bg-cream"
+                      >
+                        <Copy size={13} />
+                        <span>Copy</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(prod)}
+                        title="Delete product"
+                        className="inline-flex min-h-9 items-center justify-center gap-1 rounded border border-wine/30 px-1.5 text-[11px] font-medium text-wine-dark hover:bg-blush"
+                      >
+                        <Trash size={13} />
+                        <span>Del</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Server-Side Pagination */}
+          {totalPages > 1 && (
+            <nav
+              aria-label="Admin products pagination"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-white px-4 py-3 border border-gold/30"
+            >
+              <span className="text-xs text-muted">
+                Page <strong className="text-ink">{activePage}</strong> of{' '}
+                <strong className="text-ink">{totalPages}</strong> · {total} total products
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={activePage <= 1}
+                  onClick={() => updateQueryParam({ page: activePage - 1 })}
+                  className="btn btn-outline !min-h-9 !px-3 text-xs"
+                >
+                  <CaretLeft size={14} />
+                  <span>Prev</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={activePage >= totalPages}
+                  onClick={() => updateQueryParam({ page: activePage + 1 })}
+                  className="btn btn-outline !min-h-9 !px-3 text-xs"
+                >
+                  <span>Next</span>
+                  <CaretRight size={14} />
+                </button>
+              </div>
+            </nav>
+          )}
+        </>
       )}
 
+      {/* Bulk Upload Modal (up to 25 photos) */}
+      <BulkUploadModal
+        open={bulkOpen}
+        onClose={() => setBulkOpen(false)}
+        categories={categories}
+        defaultCategoryId={activeCategoryObj?._id || ''}
+        onPublished={() => {
+          loadProducts();
+          loadCategories();
+          refreshAdminNavStats?.();
+        }}
+      />
+
+      {/* Add / Edit / Duplicate Product Modal */}
       {modalOpen &&
         createPortal(
           <div
@@ -382,7 +788,14 @@ export function AdminProductsPage() {
                 </button>
               </div>
 
-              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5">
+              <div className="admin-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5">
+                {formSuccess && (
+                  <div className="mb-4 flex items-center gap-2 rounded-md bg-white border border-whatsapp/40 p-3 text-sm text-whatsapp">
+                    <CheckCircle size={18} weight="fill" className="shrink-0" />
+                    <span>{formSuccess}</span>
+                  </div>
+                )}
+
                 <form
                   id="admin-product-form"
                   onSubmit={handleSave}
@@ -404,7 +817,7 @@ export function AdminProductsPage() {
                     <input
                       type="text"
                       required
-                      className="input"
+                      className="input font-mono uppercase"
                       value={form.productCode}
                       onChange={(e) => setForm({ ...form, productCode: e.target.value })}
                       placeholder="SR-SAR-105"
@@ -417,7 +830,7 @@ export function AdminProductsPage() {
                       required
                       className="input"
                       value={form.category}
-                      onChange={(e) => setForm({ ...form, category: e.target.value })}
+                      onChange={(e) => handleModalCategoryChange(e.target.value)}
                     >
                       <option value="">Select category</option>
                       {categories.map((c) => (
@@ -609,7 +1022,7 @@ export function AdminProductsPage() {
                             <img
                               src={img.url}
                               alt={`Product ${idx + 1}`}
-                              className="size-20 rounded object-cover border border-gold/30"
+                              className="size-20 rounded object-contain bg-cream border border-gold/30"
                             />
                             <button
                               type="button"
@@ -664,7 +1077,7 @@ export function AdminProductsPage() {
                     {formError}
                   </div>
                 )}
-                <div className="flex justify-end gap-3">
+                <div className="flex flex-wrap justify-end gap-2.5">
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
@@ -672,6 +1085,16 @@ export function AdminProductsPage() {
                   >
                     Cancel
                   </button>
+                  {!editingId && (
+                    <button
+                      type="button"
+                      disabled={saving}
+                      onClick={handleSaveAndAddNext}
+                      className="btn btn-outline !min-h-11 !px-5 text-sm"
+                    >
+                      {saving ? 'Saving...' : 'Save & Add Next'}
+                    </button>
+                  )}
                   <button
                     type="submit"
                     form="admin-product-form"

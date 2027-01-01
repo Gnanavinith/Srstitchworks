@@ -152,7 +152,7 @@ export default function CartDrawer() {
                               </div>
                             );
                           })()}
-                          <span className="font-semibold text-wine text-sm">
+                          <span className="font-body font-semibold text-wine text-sm lining-nums tabular-nums">
                             {formatINR(lineTotal)}
                           </span>
                         </div>
@@ -167,7 +167,7 @@ export default function CartDrawer() {
               <div className="border-t border-gold/30 bg-white p-5 space-y-3">
                 <div className="flex items-baseline justify-between">
                   <span className="text-sm text-muted">Estimated Total</span>
-                  <span className="font-display text-3xl font-semibold text-wine">
+                  <span className="font-body text-2xl font-semibold text-wine lining-nums tabular-nums">
                     {formatINR(estimatedTotal)}
                   </span>
                 </div>

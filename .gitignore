@@ -3,4 +3,6 @@ node_modules/
 .env.*
 !.env.example
 dist/
+backups/
+Server/backups/
 .DS_Store

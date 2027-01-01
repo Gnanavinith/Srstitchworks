@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
-import { MagnifyingGlass, FunnelSimple, X } from '@phosphor-icons/react';
+import { MagnifyingGlass, FunnelSimple, SlidersHorizontal, X } from '@phosphor-icons/react';
 import { apiRequest } from '../lib/api.js';
 import { ProductCard } from '../components/ProductCard.jsx';
 import { ProductCardSkeleton, ProductGridSkeleton } from '../components/Skeletons.jsx';
@@ -56,6 +57,22 @@ const CATEGORY_FALLBACKS = {
     description:
       'Pure cotton everyday comfort including frog-model pleated nighties and extended 3XL, 4XL & 5XL sizes.',
   },
+  'frock-nighties': {
+    name: 'Frock Nighties',
+    seoTitle: 'Cotton Frock Nighties Coimbatore | SR Stitch Works',
+    seoDescription:
+      'Shop breathable pure cotton frock-model pleated nighties in XL and XXL at SR Stitch Works Coimbatore. Order via WhatsApp.',
+    description:
+      'Breezy front-pleated pure cotton frock-model nighties in vibrant floral and ikat prints.',
+  },
+  'designer-nighties': {
+    name: 'Designer Nighties',
+    seoTitle: 'Designer Cotton Nighties 5XL Coimbatore | SR Stitch',
+    seoDescription:
+      'Shop designer yoke and motif-patch pure cotton nighties up to 5XL at SR Stitch Works Coimbatore. Order directly on WhatsApp.',
+    description:
+      'Embroidered yoke, floral patch, and motif cotton nighties tailored for generous all-day comfort.',
+  },
   panties: {
     name: 'Panties',
     seoTitle: 'Cotton Women’s Panties Coimbatore | SR Stitch',
@@ -84,6 +101,29 @@ export function ShopPage() {
   const [error, setError] = useState('');
   const loadMoreRef = useRef(null);
 
+  // Mobile-only filter bottom sheet state
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [draftSize, setDraftSize] = useState(activeSize);
+  const [draftPriceId, setDraftPriceId] = useState(activePriceId);
+  const [previewTotal, setPreviewTotal] = useState(null);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const pushedHistoryRef = useRef(false);
+
+  const buildFilterParams = useCallback((cat, sizeVal, priceId, qVal, pageNum = 1, limitVal = 24) => {
+    const params = new URLSearchParams();
+    if (cat !== 'all') params.set('category', cat);
+    if (sizeVal !== 'all') params.set('size', sizeVal);
+    if (qVal.trim()) params.set('search', qVal.trim());
+
+    const priceCfg = PRICE_RANGES.find((p) => p.id === priceId);
+    if (priceCfg?.min) params.set('minPrice', priceCfg.min);
+    if (priceCfg?.max) params.set('maxPrice', priceCfg.max);
+
+    params.set('page', String(pageNum));
+    params.set('limit', String(limitVal));
+    return params.toString();
+  }, []);
+
   useEffect(() => {
     apiRequest('/categories')
       .then((res) => setCategories(res.categories || []))
@@ -91,21 +131,9 @@ export function ShopPage() {
   }, []);
 
   const buildProductsQuery = useCallback(
-    (pageNum) => {
-      const params = new URLSearchParams();
-      if (activeCategory !== 'all') params.set('category', activeCategory);
-      if (activeSize !== 'all') params.set('size', activeSize);
-      if (initialQuery.trim()) params.set('search', initialQuery.trim());
-
-      const priceCfg = PRICE_RANGES.find((p) => p.id === activePriceId);
-      if (priceCfg?.min) params.set('minPrice', priceCfg.min);
-      if (priceCfg?.max) params.set('maxPrice', priceCfg.max);
-
-      params.set('page', String(pageNum));
-      params.set('limit', '24');
-      return params.toString();
-    },
-    [activeCategory, activeSize, activePriceId, initialQuery]
+    (pageNum) =>
+      buildFilterParams(activeCategory, activeSize, activePriceId, initialQuery, pageNum, 24),
+    [buildFilterParams, activeCategory, activeSize, activePriceId, initialQuery]
   );
 
   useEffect(() => {
@@ -191,6 +219,97 @@ export function ShopPage() {
     setSearchParams({});
   }
 
+  const closeSheet = useCallback(() => {
+    if (pushedHistoryRef.current) {
+      pushedHistoryRef.current = false;
+      window.history.back();
+    } else {
+      setSheetOpen(false);
+    }
+  }, []);
+
+  function openSheet() {
+    setDraftSize(activeSize);
+    setDraftPriceId(activePriceId);
+    setPreviewTotal(total);
+    if (!sheetOpen) {
+      window.history.pushState({ ...(window.history.state || {}), shopFilterSheet: true }, '');
+      pushedHistoryRef.current = true;
+      setSheetOpen(true);
+    }
+  }
+
+  useEffect(() => {
+    if (!sheetOpen) return undefined;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        closeSheet();
+      }
+    };
+    const onPopState = () => {
+      pushedHistoryRef.current = false;
+      setSheetOpen(false);
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, [sheetOpen, closeSheet]);
+
+  useEffect(() => {
+    if (!sheetOpen) return undefined;
+    let cancelled = false;
+    setPreviewLoading(true);
+    const qs = buildFilterParams(activeCategory, draftSize, draftPriceId, initialQuery, 1, 1);
+    apiRequest(`/products?${qs}`)
+      .then((res) => {
+        if (!cancelled) {
+          setPreviewTotal(res.total ?? (res.products?.length || 0));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setPreviewTotal(null);
+      })
+      .finally(() => {
+        if (!cancelled) setPreviewLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [sheetOpen, activeCategory, draftSize, draftPriceId, initialQuery, buildFilterParams]);
+
+  function handleResetSheetFilters() {
+    setDraftSize('all');
+    setDraftPriceId('all');
+  }
+
+  function handleApplySheetFilters() {
+    const next = new URLSearchParams(searchParams);
+    if (draftSize === 'all') next.delete('size');
+    else next.set('size', draftSize);
+
+    if (draftPriceId === 'all') next.delete('price');
+    else next.set('price', draftPriceId);
+
+    const replaceCurrent = pushedHistoryRef.current;
+    pushedHistoryRef.current = false;
+    setSearchParams(next, { replace: replaceCurrent });
+    setSheetOpen(false);
+  }
+
+  const sheetFilterCount = (activeSize !== 'all' ? 1 : 0) + (activePriceId !== 'all' ? 1 : 0);
+
   const hasFilters =
     activeCategory !== 'all' || activeSize !== 'all' || activePriceId !== 'all' || Boolean(initialQuery);
 
@@ -215,20 +334,104 @@ export function ShopPage() {
     activeCategory !== 'all' ? `/shop?category=${activeCategory}` : '/shop';
 
   return (
-    <div className="container-x pb-10">
+    <div className="container-x pb-8 md:pb-10">
       <SEO title={seoTitle} description={seoDescription} canonicalPath={canonicalPath} />
 
-      <div className="pt-6 pb-4">
-        <h1 className="!text-[clamp(2rem,3.5vw,3rem)] leading-tight lg:whitespace-nowrap">
-          {pageTitle}
-        </h1>
-        <p className="mt-2 !max-w-[90ch] text-sm md:text-base text-muted line-clamp-2">
+      {/* Heading: compact with item count on mobile, unchanged on desktop */}
+      <div className="pt-3 pb-2 md:pt-6 md:pb-4">
+        <div className="flex items-baseline justify-between gap-2 md:block">
+          <h1 className="!text-[clamp(1.625rem,5.5vw,2.1rem)] md:!text-[clamp(2rem,3.5vw,3rem)] leading-tight lg:whitespace-nowrap">
+            {pageTitle}
+          </h1>
+          <span className="shrink-0 text-xs font-medium text-muted md:hidden">
+            {loading ? '...' : `${total} item${total === 1 ? '' : 's'}`}
+          </span>
+        </div>
+        <p className="sr-only md:not-sr-only md:mt-2 md:!max-w-[90ch] text-sm md:text-base text-muted line-clamp-2">
           {pageDescription}
         </p>
       </div>
 
-      {/* Filters */}
-      <div className="mb-5 space-y-3 rounded-md bg-white p-4 border border-gold/30">
+      {/* Mobile (< md): one-row Search + Filters button, plus standalone horizontal category chips */}
+      <div className="md:hidden space-y-2.5 mb-4">
+        <div className="flex items-center gap-2">
+          <form onSubmit={handleSearchSubmit} className="relative flex-1 min-w-0">
+            <MagnifyingGlass
+              size={17}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none"
+            />
+            <input
+              type="search"
+              enterKeyHint="search"
+              aria-label="Search products"
+              className="input w-full min-w-0 !min-h-10 !pl-9 !pr-3 text-sm"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder="Search sarees, code..."
+            />
+          </form>
+          <button
+            type="button"
+            onClick={openSheet}
+            aria-expanded={sheetOpen}
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md border border-wine/35 bg-white px-3 text-sm font-medium text-wine"
+          >
+            <SlidersHorizontal size={16} />
+            <span>Filters</span>
+            {sheetFilterCount > 0 && (
+              <span className="grid size-5 place-items-center rounded-full bg-wine text-[11px] font-semibold text-cream">
+                {sheetFilterCount}
+              </span>
+            )}
+          </button>
+        </div>
+
+        <ChipScrollRow
+          activeKey={activeCategory}
+          fadeFrom="from-cream"
+          role="group"
+          aria-label="Filter by category"
+        >
+          <button
+            type="button"
+            aria-pressed={activeCategory === 'all'}
+            onClick={() => updateFilter('category', 'all')}
+            className="chip !min-h-9 !px-4 text-sm font-medium"
+          >
+            All Categories
+          </button>
+          {categories.map((cat) => (
+            <button
+              key={cat._id}
+              type="button"
+              aria-pressed={activeCategory === cat.slug}
+              onClick={() => updateFilter('category', cat.slug)}
+              className="chip !min-h-9 !px-4 text-sm font-medium"
+            >
+              {cat.name}
+            </button>
+          ))}
+        </ChipScrollRow>
+
+        {hasFilters && (
+          <div className="flex items-center justify-between text-xs text-muted px-0.5">
+            <span>
+              {products.length} of {total} shown
+            </span>
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="inline-flex items-center gap-1 text-wine font-medium hover:underline"
+            >
+              <X size={13} />
+              Reset filters
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Desktop (>= md): full filter card unchanged */}
+      <div className="hidden md:block mb-5 space-y-3 rounded-md bg-white p-4 border border-gold/30">
         <div className="flex flex-col md:flex-row gap-3">
           <form onSubmit={handleSearchSubmit} className="flex flex-1 gap-2">
             <div className="relative flex-1">
@@ -376,6 +579,90 @@ export function ShopPage() {
           )}
         </>
       )}
+
+      {/* Mobile Filters Bottom Sheet (z-50 sits cleanly above sticky mobile CTA bar) */}
+      {sheetOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 bg-ink/55 flex items-end justify-center md:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter products"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) closeSheet();
+            }}
+          >
+            <div className="flex w-full max-h-[85svh] flex-col overflow-hidden rounded-t-2xl bg-cream border-t border-gold/40 shadow-2xl">
+              <div className="flex shrink-0 items-center justify-between gap-4 px-4 py-3.5 border-b border-gold/30">
+                <h2 className="font-display text-2xl text-wine">Filter Products</h2>
+                <button
+                  type="button"
+                  onClick={closeSheet}
+                  aria-label="Close filters"
+                  className="size-10 grid place-items-center rounded-full text-wine hover:bg-blush/60"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 space-y-5">
+                <div className="space-y-2.5">
+                  <span className="text-sm font-semibold text-wine block">Size</span>
+                  <div className="flex flex-wrap gap-2">
+                    {SIZE_OPTIONS.map((sz) => (
+                      <button
+                        key={sz}
+                        type="button"
+                        aria-pressed={draftSize === sz}
+                        onClick={() => setDraftSize(sz)}
+                        className="chip !min-h-10 !px-4 text-sm font-medium"
+                      >
+                        {sz === 'all' ? 'All sizes' : sz}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-2.5">
+                  <span className="text-sm font-semibold text-wine block">Price Range</span>
+                  <div className="grid grid-cols-2 gap-2">
+                    {PRICE_RANGES.map((pr) => (
+                      <button
+                        key={pr.id}
+                        type="button"
+                        aria-pressed={draftPriceId === pr.id}
+                        onClick={() => setDraftPriceId(pr.id)}
+                        className="chip !min-h-10 !px-3 text-sm font-medium text-center"
+                      >
+                        {pr.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="shrink-0 border-t border-gold/30 bg-cream px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleResetSheetFilters}
+                  className="btn btn-outline !min-h-11 !px-5 text-sm shrink-0"
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  onClick={handleApplySheetFilters}
+                  className="btn btn-primary !min-h-11 flex-1 text-sm"
+                >
+                  {previewLoading
+                    ? 'Updating count...'
+                    : `Show ${previewTotal ?? total} item${(previewTotal ?? total) === 1 ? '' : 's'}`}
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

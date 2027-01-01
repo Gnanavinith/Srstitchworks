@@ -23,6 +23,11 @@ export const productSchema = z
   .object({
     title: z.string().trim().min(2, 'Product title is required').max(140),
     productCode: z.string().trim().min(2, 'Product code is required').max(40),
+    clientUploadKey: z
+      .preprocess(
+        (v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined),
+        z.string().max(120).optional()
+      ),
     category: z.string().trim().min(1, 'Category is required'),
     description: z.string().trim().max(2000).optional().default(''),
     fabricDetails: z.string().trim().max(300).optional().default(''),

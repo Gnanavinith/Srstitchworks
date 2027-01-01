@@ -127,7 +127,7 @@ export function CustomerAuthPage() {
               setMode('login');
               setError('');
             }}
-            className={`chip text-sm font-medium ${mode === 'login' ? '' : 'bg-white'}`}
+            className="chip text-sm font-medium"
           >
             Sign In
           </button>
@@ -139,7 +139,7 @@ export function CustomerAuthPage() {
               setMode('register');
               setError('');
             }}
-            className={`chip text-sm font-medium ${mode === 'register' ? '' : 'bg-white'}`}
+            className="chip text-sm font-medium"
           >
             Create Account
           </button>

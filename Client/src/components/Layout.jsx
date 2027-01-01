@@ -14,6 +14,7 @@ export function Layout() {
   const location = useLocation();
   const reduceMotion = useReducedMotion();
   const isCartPage = location.pathname === '/cart';
+  const isProductPage = location.pathname.startsWith('/product/');
 
   const generalWhatsApp = buildWhatsAppUrl(
     `Vanakkam ${BUSINESS_CONFIG.shopName}! I would like to enquire about your boutique collection / tailoring services.`
@@ -102,8 +103,8 @@ export function Layout() {
         </div>
       </footer>
 
-      {/* Floating Back to Top button */}
-      <ScrollToTopButton hasBottomOffset={!isCartPage} />
+      {/* Floating Back to Top button (hidden on mobile product detail pages) */}
+      <ScrollToTopButton hasBottomOffset={!isCartPage} hideOnMobile={isProductPage} />
 
       {/* Floating WhatsApp button on desktop (>= 768px), hidden on /cart */}
       {!isCartPage && (
@@ -119,8 +120,8 @@ export function Layout() {
         </a>
       )}
 
-      {/* Sticky mobile CTA bar (< 768px), hidden on /cart */}
-      {!isCartPage && (
+      {/* Sticky mobile CTA bar (< 768px), hidden on /cart and replaced by product sticky bar on /product/:slug */}
+      {!isCartPage && !isProductPage && (
         <div className="mobile-cta" role="region" aria-label="Quick actions">
           <a
             href={generalWhatsApp}

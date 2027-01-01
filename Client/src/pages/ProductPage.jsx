@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import {
   ShoppingBag,
@@ -13,7 +14,8 @@ import { apiRequest } from '../lib/api.js';
 import { BUSINESS_CONFIG, buildWhatsAppUrl, formatINR, getDiscountInfo } from '../config/business.js';
 import { assetUrl } from '../config/cloudinaryAssets.js';
 import { useCart } from '../context/CartContext.jsx';
-import { ProductDetailSkeleton } from '../components/Skeletons.jsx';
+import { ProductCard } from '../components/ProductCard.jsx';
+import { ProductDetailSkeleton, ProductGridSkeleton } from '../components/Skeletons.jsx';
 import { SEO } from '../components/SEO.jsx';
 import { buildProductJsonLd } from '../config/seoSchemas.js';
 
@@ -38,12 +40,15 @@ export function ProductPage() {
   const [stitchingNotes, setStitchingNotes] = useState('');
 
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [relatedProducts, setRelatedProducts] = useState([]);
+  const [relatedLoading, setRelatedLoading] = useState(false);
 
   useEffect(() => {
     setLoading(true);
     setError('');
     setActiveImageIdx(0);
     setAddedFeedback(false);
+    setRelatedProducts([]);
     apiRequest(`/products/${idOrSlug}`)
       .then((res) => {
         const p = res.product;
@@ -60,6 +65,54 @@ export function ProductPage() {
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, [idOrSlug]);
+
+  useEffect(() => {
+    if (!product?._id) return undefined;
+    let cancelled = false;
+    setRelatedLoading(true);
+
+    const catSlug = product.category?.slug;
+    const catRequest = catSlug
+      ? apiRequest(`/products?category=${encodeURIComponent(catSlug)}&limit=6`)
+      : Promise.resolve({ products: [] });
+
+    catRequest
+      .then(async (catRes) => {
+        const seen = new Set([String(product._id)]);
+        const combined = [];
+
+        for (const item of catRes.products || []) {
+          if (seen.has(String(item._id))) continue;
+          seen.add(String(item._id));
+          combined.push(item);
+          if (combined.length >= 4) break;
+        }
+
+        if (combined.length < 4) {
+          const fallbackRes = await apiRequest('/products?limit=8').catch(() => ({ products: [] }));
+          for (const item of fallbackRes.products || []) {
+            if (seen.has(String(item._id))) continue;
+            seen.add(String(item._id));
+            combined.push(item);
+            if (combined.length >= 4) break;
+          }
+        }
+
+        if (!cancelled) {
+          setRelatedProducts(combined);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setRelatedProducts([]);
+      })
+      .finally(() => {
+        if (!cancelled) setRelatedLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [product?._id, product?.category?.slug]);
 
   if (loading) return <ProductDetailSkeleton />;
 
@@ -122,6 +175,10 @@ export function ProductPage() {
   }
 
   function buildProductWhatsAppUrl() {
+    const productLink =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}/product/${product.slug}`
+        : `/product/${product.slug}`;
     const lines = [
       `Vanakkam ${BUSINESS_CONFIG.shopName}!`,
       `I am interested in: ${product.title} (${product.productCode})`,
@@ -129,6 +186,7 @@ export function ProductPage() {
       selectedSize ? `Size: ${selectedSize}` : '',
       selectedColour ? `Colour: ${selectedColour}` : '',
       `Quantity: ${effectiveQty}`,
+      `Link: ${productLink}`,
     ].filter(Boolean);
 
     if (stitchingAdded && product.stitchingAvailable) {
@@ -151,7 +209,7 @@ export function ProductPage() {
   }
 
   return (
-    <div className="container-x py-8 md:py-12 space-y-8">
+    <div className="container-x py-3 pb-6 md:py-12 space-y-4 md:space-y-8">
       <SEO
         title={`${product.title} | SR Stitch`}
         description={product.description || product.fabricDetails}
@@ -161,15 +219,15 @@ export function ProductPage() {
 
       <Link
         to="/shop"
-        className="inline-flex items-center gap-2 text-sm font-medium text-wine hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-wine hover:underline"
       >
         <ArrowLeft size={16} />
         <span>Back to Shop</span>
       </Link>
 
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-14 items-start">
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-14 items-start">
         {/* Image Gallery */}
-        <div className="space-y-3 min-w-0">
+        <div className="space-y-2 md:space-y-3 min-w-0">
           <div className="product-media rounded-sm relative">
             <img
               src={currentImg.url}
@@ -209,17 +267,20 @@ export function ProductPage() {
         </div>
 
         {/* Details & Stitching Add-on */}
-        <div className="space-y-6 min-w-0">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
+        <div className="space-y-3.5 md:space-y-6 min-w-0">
+          <div className="space-y-1.5 md:space-y-2">
+            <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 min-w-0 overflow-x-auto md:flex-wrap md:gap-2">
               {product.category?.name && (
-                <span className="tag inline-flex items-center">{product.category.name}</span>
+                <span className="tag inline-flex shrink-0 max-w-[44%] truncate items-center !py-0.5 !px-2.5 !text-[11px] md:!py-1 md:!px-3 md:!text-sm">
+                  {product.category.name}
+                </span>
               )}
-              <span className="inline-flex items-center rounded-full border border-gold/30 bg-white px-2.5 py-0.5 font-mono text-xs font-medium text-muted">
-                Code: {product.productCode}
+              <span className="inline-flex shrink-0 items-center rounded-full border border-gold/30 bg-white px-2 py-0.5 md:px-2.5 font-mono text-[11px] md:text-xs font-medium text-muted">
+                <span className="hidden md:inline">Code:&nbsp;</span>
+                {product.productCode}
               </span>
               <span
-                className={`inline-flex items-center text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                className={`inline-flex shrink-0 whitespace-nowrap items-center text-[11px] md:text-xs font-semibold px-2 py-0.5 md:px-2.5 rounded-full ${
                   isOutOfStock ? 'bg-ink text-cream' : 'bg-white border border-gold/40 text-wine'
                 }`}
               >
@@ -227,28 +288,29 @@ export function ProductPage() {
               </span>
             </div>
 
-            <h1 className="!text-3xl md:!text-5xl break-words">{product.title}</h1>
+            <h1 className="!text-2xl md:!text-5xl leading-snug line-clamp-3 md:line-clamp-none break-words">
+              {product.title}
+            </h1>
 
-            <div className="flex flex-wrap items-baseline gap-3 pt-1">
-              <span className="font-display text-3xl font-semibold text-wine tabular-nums">
+            <div className="flex flex-wrap items-baseline gap-2.5 pt-0.5">
+              <span className="font-body text-2xl sm:text-3xl font-semibold text-wine lining-nums tabular-nums">
                 {formatINR(product.price)}
               </span>
               {(() => {
                 const discount = getDiscountInfo(product.price, product.originalPrice);
                 return discount.hasDiscount ? (
                   <>
-                    <span className="text-lg text-muted line-through tabular-nums">
+                    <span className="font-body text-base sm:text-lg text-muted line-through lining-nums tabular-nums">
                       {formatINR(discount.originalPrice)}
                     </span>
-                    <span className="rounded-full bg-blush px-3 py-0.5 text-xs font-semibold text-wine">
-                      Save {formatINR(discount.savings)}
-                      {discount.percent > 0 ? ` (${discount.percent}% OFF)` : ''}
+                    <span className="rounded-full bg-whatsapp/12 px-2.5 py-0.5 font-body text-xs font-semibold text-whatsapp lining-nums tabular-nums">
+                      {discount.percent > 0 ? `${discount.percent}% OFF` : `Save ${formatINR(discount.savings)}`}
                     </span>
                   </>
                 ) : null;
               })()}
               {stitchFee > 0 && (
-                <span className="text-sm text-gold-ink font-medium">
+                <span className="font-body text-xs sm:text-sm text-gold-ink font-medium lining-nums tabular-nums">
                   + {formatINR(stitchFee)} stitching = {formatINR(unitTotal)} each
                 </span>
               )}
@@ -256,16 +318,16 @@ export function ProductPage() {
           </div>
 
           {product.fabricDetails && (
-            <p className="text-sm font-medium text-ink bg-white px-4 py-2.5 rounded border border-gold/30">
+            <p className="text-xs sm:text-sm font-medium text-ink bg-white px-3.5 py-2 rounded border border-gold/30">
               {product.fabricDetails}
             </p>
           )}
 
-          {product.description && <p className="text-muted">{product.description}</p>}
+          {product.description && <p className="text-sm md:text-base text-muted">{product.description}</p>}
 
           {/* Sizes */}
           {product.sizes?.length > 0 && (
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <span className="text-sm font-medium block">Select Size</span>
               <div className="flex flex-wrap gap-2">
                 {product.sizes.map((sz) => (
@@ -273,8 +335,11 @@ export function ProductPage() {
                     key={sz}
                     type="button"
                     aria-pressed={selectedSize === sz}
-                    onClick={() => setSelectedSize(sz)}
-                    className="chip text-sm font-medium !min-h-10 !px-4"
+                    onClick={() => {
+                      setSelectedSize(sz);
+                      setAddedFeedback(false);
+                    }}
+                    className="chip text-sm font-medium !min-h-9 md:!min-h-10 !px-3.5 md:!px-4"
                   >
                     {sz}
                   </button>
@@ -285,7 +350,7 @@ export function ProductPage() {
 
           {/* Colours */}
           {product.colours?.length > 0 && (
-            <div className="space-y-2">
+            <div className="space-y-1.5 md:space-y-2">
               <span className="text-sm font-medium block">Colour</span>
               <div className="flex flex-wrap gap-2">
                 {product.colours.map((col) => (
@@ -293,8 +358,11 @@ export function ProductPage() {
                     key={col}
                     type="button"
                     aria-pressed={selectedColour === col}
-                    onClick={() => setSelectedColour(col)}
-                    className="chip text-sm font-medium !min-h-10 !px-4"
+                    onClick={() => {
+                      setSelectedColour(col);
+                      setAddedFeedback(false);
+                    }}
+                    className="chip text-sm font-medium !min-h-9 md:!min-h-10 !px-3.5 md:!px-4"
                   >
                     {col}
                   </button>
@@ -304,43 +372,59 @@ export function ProductPage() {
           )}
 
           {/* Quantity */}
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-medium">Quantity</span>
-              {!isOutOfStock && product.stockQty > 0 && product.stockQty <= 5 && (
-                <span className="text-xs text-muted">
-                  ({product.stockQty === 1 ? 'Only 1 available' : `Max ${product.stockQty} available`}
-                  {inCartQty > 0 ? ` · ${inCartQty} already in cart` : ''})
-                </span>
-              )}
-            </div>
-            <div className="inline-flex items-center rounded-full border border-wine/30 bg-white">
-              <button
-                type="button"
-                aria-label="Decrease quantity"
-                disabled={effectiveQty <= 1 || remainingAvailable === 0}
-                onClick={() => setQuantity((q) => Math.max(1, Math.min(q, remainingAvailable) - 1))}
-                className="size-11 grid place-items-center text-wine disabled:opacity-35 disabled:cursor-not-allowed"
-              >
-                <Minus size={16} />
-              </button>
-              <span className="w-10 text-center font-semibold">{effectiveQty}</span>
-              <button
-                type="button"
-                aria-label="Increase quantity"
-                disabled={effectiveQty >= remainingAvailable || remainingAvailable === 0}
-                onClick={() =>
-                  setQuantity((q) => Math.min(remainingAvailable, Math.max(1, q) + 1))
-                }
-                className="size-11 grid place-items-center text-wine disabled:opacity-35 disabled:cursor-not-allowed"
-              >
-                <Plus size={16} />
-              </button>
-            </div>
-            {!isOutOfStock && remainingAvailable === 0 && (
-              <p className="text-xs font-medium text-wine">
-                You already have the maximum available quantity ({maxStock}) in your cart.
+          <div className="space-y-1.5">
+            {isOutOfStock ? (
+              <p className="text-sm font-semibold text-wine-dark">Currently out of stock</p>
+            ) : maxStock === 1 ? (
+              <p className="text-sm font-medium text-wine">
+                {remainingAvailable === 0 ? 'Only 1 left · already in your cart' : 'Only 1 left'}
               </p>
+            ) : (
+              <>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium">Quantity</span>
+                  {product.stockQty > 0 && product.stockQty <= 5 && (
+                    <span className="text-xs text-muted">
+                      (Max {product.stockQty} available
+                      {inCartQty > 0 ? ` · ${inCartQty} already in cart` : ''})
+                    </span>
+                  )}
+                </div>
+                <div className="inline-flex items-center rounded-full border border-wine/30 bg-white">
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    disabled={effectiveQty <= 1 || remainingAvailable === 0}
+                    onClick={() => {
+                      setQuantity((q) => Math.max(1, Math.min(q, remainingAvailable) - 1));
+                      setAddedFeedback(false);
+                    }}
+                    className="size-10 md:size-11 grid place-items-center text-wine disabled:opacity-35 disabled:cursor-not-allowed"
+                  >
+                    <Minus size={16} />
+                  </button>
+                  <span className="w-10 text-center font-body font-semibold lining-nums tabular-nums">
+                    {effectiveQty}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    disabled={effectiveQty >= remainingAvailable || remainingAvailable === 0}
+                    onClick={() => {
+                      setQuantity((q) => Math.min(remainingAvailable, Math.max(1, q) + 1));
+                      setAddedFeedback(false);
+                    }}
+                    className="size-10 md:size-11 grid place-items-center text-wine disabled:opacity-35 disabled:cursor-not-allowed"
+                  >
+                    <Plus size={16} />
+                  </button>
+                </div>
+                {remainingAvailable === 0 && (
+                  <p className="text-xs font-medium text-wine">
+                    You already have the maximum available quantity ({maxStock}) in your cart.
+                  </p>
+                )}
+              </>
             )}
           </div>
 
@@ -438,14 +522,14 @@ export function ProductPage() {
             </div>
           )}
 
-          {/* Action Buttons */}
-          <div className="space-y-3 pt-2">
-            <div className="cta-row">
+          {/* Desktop Action Buttons (on mobile replaced by sticky bar below) */}
+          <div className="space-y-3 pt-1 md:pt-2">
+            <div className="hidden md:flex cta-row">
               <button
                 type="button"
                 disabled={isOutOfStock || remainingAvailable === 0}
                 onClick={handleAddToCart}
-                className="btn btn-primary flex-1"
+                className="btn btn-primary flex-1 font-body lining-nums tabular-nums"
               >
                 <ShoppingBag size={20} />
                 <span>
@@ -489,6 +573,88 @@ export function ProductPage() {
           </div>
         </div>
       </div>
+
+      {/* Related Products */}
+      {(relatedLoading || relatedProducts.length > 0) && (
+        <section aria-labelledby="related-heading" className="pt-6 space-y-6">
+          <div className="stitch opacity-40" />
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="related-heading" className="font-display text-3xl text-wine">
+                Related Products
+              </h2>
+              <p className="text-sm text-muted mt-1">
+                {product.category?.name
+                  ? `More from ${product.category.name} and our boutique collection.`
+                  : 'More handpicked pieces from SR Stitch Works.'}
+              </p>
+            </div>
+            <Link
+              to={product.category?.slug ? `/shop?category=${product.category.slug}` : '/shop'}
+              className="text-sm font-semibold text-wine hover:underline"
+            >
+              View all →
+            </Link>
+          </div>
+
+          {relatedLoading ? (
+            <ProductGridSkeleton count={4} />
+          ) : (
+            <div className="product-grid">
+              {relatedProducts.map((item) => (
+                <ProductCard key={item._id} product={item} />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+      {/* Mobile Sticky Bottom Bar (< md): WhatsApp icon button + wide Add to Cart / View cart */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2.5 border-t border-gold/40 bg-cream px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
+            role="region"
+            aria-label="Product actions"
+          >
+            <a
+              href={buildProductWhatsAppUrl()}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Enquire on WhatsApp"
+              title="Enquire on WhatsApp"
+              className="grid size-12 shrink-0 place-items-center rounded-full bg-whatsapp text-white shadow-sm hover:brightness-90"
+            >
+              <WhatsappLogo size={22} weight="fill" />
+            </a>
+
+            {addedFeedback ? (
+              <Link
+                to="/cart"
+                className="btn btn-primary flex-1 !min-h-12 !px-5 text-sm font-semibold"
+              >
+                <ShoppingBag size={18} />
+                <span>View cart</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                disabled={isOutOfStock || remainingAvailable === 0}
+                onClick={handleAddToCart}
+                className="btn btn-primary flex-1 !min-h-12 !px-5 font-body text-sm font-semibold lining-nums tabular-nums"
+              >
+                <ShoppingBag size={18} />
+                <span>
+                  {isOutOfStock
+                    ? 'Out of Stock'
+                    : remainingAvailable === 0
+                    ? 'View cart limit reached'
+                    : `Add to Cart · ${formatINR(totalEstimate)}`}
+                </span>
+              </button>
+            )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
